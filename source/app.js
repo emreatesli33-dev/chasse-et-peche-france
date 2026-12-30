@@ -236,6 +236,8 @@ function events(){
 const names=e=>{const G={};for(const [n,T] of e.L){const a1=n==='Autres poissons',k=T.has('')?'':T.size>1?'1re et 2e catégorie':T.has('c1')?'1re catégorie':'2e catégorie';G[k]??=[];a1?G[k].push(n):G[k].splice(G[k].includes('Autres poissons')?G[k].length-1:G[k].length,0,n)}return Object.entries(G)};
 function nextCard(){const e=events()[0];const b=el('button','next');b.append(el('i','','Prochaines dates'));
   if(e){const [k,a]=names(e)[0];b.append(el('b','',(a.length>3?a.slice(0,2).join(', ')+' et '+(a.length-2)+' autres':a.length>1?a.slice(0,-1).join(', ')+' et '+a[a.length-1]:a[0])+' : '+soon(inDays(e.d),e.op)))}else b.append(el('b','','Voir le calendrier'));
+  // pêche : dire tout de suite si la date n'est pas sûre
+  if(e&&mode==='fish'){const D=depFish(),w=D?.projet||D?.suite&&e.d>D.annee+'-12-31'?'Projet de la préfecture, pas encore signé':!D||D.old?'Date nationale, à vérifier':'';if(w)b.append(el('span','',w))}
   b.onclick=()=>datesPage();return b}
 function datesPage(){
   const box=el('div','in'),h=el('h2','','Prochaines dates');h.id='dt';const T=el('div','pickd'),l=el('div');box.append(h,el('p','big',dep()),T,l);
