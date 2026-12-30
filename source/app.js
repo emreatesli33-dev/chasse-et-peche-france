@@ -520,7 +520,7 @@ async function studyCoin(c,date){
     // ouvert ou fermé, ce jour-là
     const sp=(mode==='hunt'?HUNT:FISH).map(([g,n,s])=>({g,n,s,c:count(r.F,s)})).filter(x=>x.c),B=dep()?sp.map(badge).filter(Boolean):[];
     r.open=B.length?B.filter(b=>b[1]).length:null;
-    r.checked=mode==='hunt'?!!R.chasse.dep[depCode()]&&!oldHunt():fishSet('Brochet').sure;
+    r.checked=mode==='hunt'?!!R.chasse.dep[depCode()]&&!oldHunt():fishSet('Brochet').sure;r.proj=mode==='fish'&&!!depFish()?.projet;
     // météo pendant les heures légales
     const [u,v]=sun(date,c.a,c.o),o=(mode==='hunt'?60:30)*6e4,A=(w?.properties?.timeseries||[]).map(x=>({t:new Date(x.time),...x.data})).filter(x=>u&&x.t>=+u-o-36e5&&x.t<=+v+o);
     if(A.length){const d=A.map(x=>x.instant.details),c=A.map(x=>(x.next_1_hours||x.next_6_hours)?.summary.symbol_code||'');r.wx={wind:Math.max(...d.map(x=>x.wind_speed)),mm:rain(A),lo:Math.round(Math.min(...d.map(x=>x.air_temperature))),hi:Math.round(Math.max(...d.map(x=>x.air_temperature))),storm:c.some(x=>/thunder/.test(x)),fog:c.some(x=>/fog/.test(x))}}
@@ -554,7 +554,7 @@ function satPage(back){
     for(const r of A.sort((a,b)=>!!a.stop-!!b.stop||b.pts-a.pts)){const e=el('div','row');e.append(el('b','',r.n+(r.com&&r.com.nom!==r.n?' ('+r.com.nom+')':'')));
       if(r.stop)e.append(flag(['Non : '+r.stop,0]));
       e.append(el('span','',r.open==null?'Ouvert ou fermé : inconnu ici':r.open?r.open+(hunt?' gibier':' poisson')+(r.open>1?'s':'')+' en période ouverte':'Rien d\'ouvert parmi '+(hunt?'le gibier vu':'les poissons vus')+' ici'));
-      if(r.open!=null&&!r.checked)e.append(el('span','small','Dates nationales : l\'arrêté du département n\'est pas vérifié pour ce jour.'));
+      if(r.open!=null&&!r.checked)e.append(el('span','small',r.proj?'Dates du projet de la préfecture, pas encore signé : demandez à la fédération de pêche.':'Dates nationales : l\'arrêté du département n\'est pas vérifié pour ce jour.'));
       e.append(el('span','',r.wx?(r.wx.lo===r.wx.hi?r.wx.lo+' °C, ':'De '+r.wx.lo+' à '+r.wx.hi+' °C, ')+wet(r.wx.mm).toLowerCase()+', '+force(r.wx.wind).toLowerCase()+' ('+kmh(r.wx.wind)+' km/h)':'Pas de météo pour ce jour'));
       if(!hunt)e.append(el('span','',r.h?r.h.n+', à '+r.h.km+' km : '+(r.h.d>=3?'+ '+r.h.d+' cm en 24 h':r.h.d<=-3?r.h.d+' cm en 24 h':'niveau stable'):'Pas de mesure d\'eau à côté'));
       out.append(e)}
