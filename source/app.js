@@ -190,6 +190,7 @@ function draw(){
   const duo=el('div','duo'),w=el('button'),H=el('button','day'),[hr,left]=legal();w.id='wx';w.onclick=weatherPage;
   H.append(el('span','','Heures légales'),el('b','',hr),el('span','lf',left));H.onclick=()=>{const b=el('div','in'),h=el('h2','','Heures légales');h.id='dt';b.append(h,el('p','',$('place').textContent),dayPanel());open(b)};if(hr)duo.append(H);duo.append(w);out.append(duo);wxBox();
   if(dep()&&!far())out.append(nextCard());
+  if(!(sea&&hunt))out.append(tiles());
   if(sea&&hunt)out.append(el('p','note','Ce point est en mer ou hors de France. Appuyez sur Pêche, ou touchez la terre.'));
   const keys=()=>{if(dep())out.append(rules());if(!hunt){const w=el('button','go alt','Niveau des rivières');w.onclick=waterPage;out.append(w)}const t=el('button','tipc');t.id='day1';t.onclick=()=>tipPage(dayTip()[0]);out.append(t);tipBox()};let first=1;if(!rows.length)keys();
   for(const g of new Set(rows.map(x=>x.g))){
@@ -254,7 +255,7 @@ function datesPage(){
       x.append(el('b','',s[0].toUpperCase()+s.slice(1)));for(const [k,a] of names(e))x.append(el('span','',(k?k+' : ':'')+a.join(', ')));r.append(c,x);l.append(r)}
     l.append(el('p','note','« Ferme » donne le dernier jour ouvert. '+(mode==='hunt'?'Battue, affût, jours de la semaine : regardez aussi les règles.':'1re catégorie : surtout les rivières à truites. 2e catégorie : les autres rivières, les canaux et beaucoup d\'étangs.')),rules())}
   list();open(box)}
-const ICON={sat:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4',tip:'M9 18h6M10 21h4M8.500 14.500a6 6 0 1 1 7 0c-.7.600-1 1.300-1 2.500h-5c0-1.200-.3-1.900-1-2.500',eye:'M12 3v2M12 19v2M4.200 4.200l1.500 1.500M18.300 18.300l1.500 1.500M3 12h2M19 12h2M4.200 19.800l1.500-1.500M18.300 5.700l1.500-1.500M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8',yes:'M4 12.500l5 5L20 6.500',no:'M6 6l12 12M18 6L6 18',book:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6',star:'M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 7.500v4M10 9.500h4'};
+const ICON={sat:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4',tip:'M9 18h6M10 21h4M8.500 14.500a6 6 0 1 1 7 0c-.7.600-1 1.300-1 2.500h-5c0-1.200-.3-1.900-1-2.500',eye:'M12 3v2M12 19v2M4.200 4.200l1.500 1.500M18.300 18.300l1.500 1.500M3 12h2M19 12h2M4.200 19.800l1.500-1.500M18.300 5.700l1.500-1.500M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8',yes:'M4 12.500l5 5L20 6.500',no:'M6 6l12 12M18 6L6 18',wind:'M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h6',fish:'M3 12q7-8 14-1l4-3v8l-4-3q-7 7-14-1zM7 11.500v.1',bag:'M5 8h14l1 12H4zM9 8V6a3 3 0 0 1 6 0v2M9 12h6',pot:'M4 10h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM2 10h20M9 3v3M13 3v3',save:'M12 3v11M8 10l4 4 4-4M4 16v4h16v-4',book:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6',star:'M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 7.500v4M10 9.500h4'};
 const icon=(i,z=30,w=2.200)=>'<svg viewBox="0 0 24 24" width="'+z+'" height="'+z+'" fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ICON[i]+'"/></svg>';
 $('nav').append(...[['tip','Conseils',()=>tipsPage()],['star','Mes coins',()=>coinsPage()],['sat','Où aller ?',()=>satPage()],['book','Carnet',()=>bookPage()]].map(([i,t,f])=>{const b=el('button');b.innerHTML=icon(i);b.append(el('span','',t));b.onclick=f;return b}));
 // la journée : course du soleil, et heures où la loi permet de chasser (1 h avant et après) ou de pêcher (30 min)
@@ -433,7 +434,7 @@ const morph=(a,f,b)=>{if(!a||!document.startViewTransition||matchMedia('(prefers
   v.ready.catch(()=>{});v.finished.catch(()=>{}).then(()=>{if(z)z.style.viewTransitionName='';dlg.classList.remove('vt')})};
 const zoomTo=(i,x)=>{morph(i,()=>detail(x,i?.src),()=>document.querySelector('#photo img'));from=i};
 // fermé exprès : la saisie reste, mais l'appli ne se rouvre pas dessus
-addEventListener('popstate',()=>{if(!dlg.open)return;{const k=draft();if(k)try{localStorage.setItem('cp-brouillon',JSON.stringify({...k,at:0}))}catch{}}const s=stack.pop();if(s){$('body').replaceChildren(...s[0]);dlg.scrollTop=s[1];return}
+addEventListener('popstate',()=>{if(poste&&!dlg.open)return closePoste();if(!dlg.open)return;{const k=draft();if(k)try{localStorage.setItem('cp-brouillon',JSON.stringify({...k,at:0}))}catch{}}const s=stack.pop();if(s){$('body').replaceChildren(...s[0]);dlg.scrollTop=s[1];return}
   const i=from,v=document.querySelector('#photo img');from=null;if(i?.isConnected&&v&&dlg.scrollTop<200)morph(v,()=>dlg.close(),()=>i);else dlg.close()});
 async function detail(x,src){
   const ph=el('div');ph.id='photo';const p=PHOTO[x.s[0]],box=el('div','in'),h=el('h2','',x.n);h.id='dt';
@@ -567,8 +568,10 @@ function lookPage(){
   const c=el('button','go alt','Sources et photos');c.onclick=()=>$('info').click();box.append(c);open(box)}
 applyLook();$('look').onclick=()=>lookPage();$('look2').onclick=()=>lookPage();
 
+/*PLUS*/
+
 // --- position et recherche
-map.on('click',e=>pick(e.latlng));
+map.on('click',e=>{if(!poste)return pick(e.latlng);const c=poste.c,d=Math.atan2((e.latlng.lng-c.o)*Math.cos(c.a*Math.PI/180),e.latlng.lat-c.a)*180/Math.PI;if(poste.W)setSide(Math.round((d+360)%360))});
 const loc=el('button','');loc.id='loc';$('tools').prepend(loc);
 const locSay=x=>{loc.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg>';loc.append(x);$('me').textContent=x};
 function locate(){
