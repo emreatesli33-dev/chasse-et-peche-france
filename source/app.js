@@ -19,7 +19,8 @@ const FICHE=/*FICHES*/{};
 // conseils, dangers et dessins : conseils.js
 const {ART,KNOT,TIPS,box:fig}=/*CONSEILS*/{};
 const $=i=>document.getElementById(i), GB='https://api.gbif.org/v1/occurrence/search', YEAR=new Date().getFullYear();
-let mode='hunt',pt=null,km=8,found=null,commune=null,run=0,ring,pin;
+let mode='hunt';try{if(localStorage.getItem('cp-mode')==='fish')mode='fish'}catch{}
+let pt=null,km=8,found=null,commune=null,run=0,ring,pin;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 const link=(t,h,c)=>{const a=el('a',c,t);a.href=h;a.target='_blank';a.rel='noopener';return a};
 // une réponse gardée par sw.js porte l'heure où elle a été reçue
@@ -177,7 +178,7 @@ function fishPage(){
   box.append(el('p','note',"Des rivières ont leurs propres règles : réserves, parcours sans tuer, tailles différentes. Regardez les panneaux et le texte officiel."));
   sources(box,[...(D?D.sources:[]),...c.sources],D?D.verifie:c.verifie);open(box)}
 function draw(){
-  document.body.classList.toggle('fish',mode==='fish');
+  document.body.classList.toggle('fish',mode==='fish');try{localStorage.setItem('cp-mode',mode)}catch{}
   for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.m===mode);
   if(!found)return;const out=$('out'),sea=commune===null,hunt=mode==='hunt';out.replaceChildren();
   $('place').textContent=commune?commune.nom:sea?'En mer':'Votre zone';
@@ -304,7 +305,11 @@ async function shrink(file){const u=URL.createObjectURL(file),i=new Image;try{i.
   return await new Promise((f,x)=>c.toBlob(b=>b?f(b):x(Error('photo')),'image/jpeg',.82))}finally{URL.revokeObjectURL(u)}}
 const unit=x=>x.m==='hunt'?' kg':' cm',num=t=>String(t).replace('.',',');
 const title=x=>x.e?(x.n>1?x.n+' × ':'')+x.e+(x.t?', '+num(x.t)+unit(x):''):'Sortie sans prise';
+// saisie en cours, gardée si la page se recharge (l'appareil photo peut fermer le navigateur)
+const draft=()=>{try{return JSON.parse(localStorage.getItem('cp-brouillon'))}catch{return null}};
+const BIN='brouillon';
 function bookPage(first){
+  const dr=first?null:draft();if(dr&&dr.m!==mode){mode=dr.m;draw()}
   const hunt=mode==='hunt',box=el('div','in'),h=el('h2','','Mon carnet');h.id='dt';let n=1,pic=null,many=12;
   const lab=(t,x)=>{const l=el('label','fld',t);l.append(x);return l},inp=(id,ty,at={})=>{const i=el('input','txt');i.id=id;i.type=ty;for(const k in at)i.setAttribute(k,at[k]);return i};
   const sp=el('select','txt');sp.id='bk-e';const L=hunt?HUNT:FISH,near=found?L.filter(x=>count(found,x[2])):[],opt=(p,a)=>a.forEach(x=>p.append(new Option(x[1],x[1])));
@@ -312,38 +317,46 @@ function bookPage(first){
   const da=inp('bk-d','date',{max:dayKey(new Date)});da.value=dayKey(new Date);
   const nb=el('div','stp'),v=el('b','','1'),mi=el('button','','−'),pl=el('button','','+');mi.setAttribute('aria-label','Un de moins');pl.setAttribute('aria-label','Un de plus');mi.onclick=()=>{n=Math.max(1,n-1);v.textContent=n};pl.onclick=()=>{n++;v.textContent=n};nb.append(mi,v,pl);
   const ta=inp('bk-t','number',{inputmode:'decimal',step:'any',min:0,max:hunt?500:300,placeholder:hunt?'kg':'cm'}),no=inp('bk-x','text',{maxlength:120,placeholder:hunt?'Poste, chien, temps…':'Appât, montage, coin…'}),here=pt&&found?$('place').textContent:'',li=inp('bk-l','text',{maxlength:60,placeholder:'Nom du coin, de la rivière…'});li.value=here;
+  const kind=el('div','pickd');for(const [m,t] of [['hunt','Chasse'],['fish','Pêche']]){const b=el('button','',t);b.setAttribute('aria-pressed',mode===m);b.onclick=()=>{if(mode===m)return;const k={...now1(),m,e:'',n:1,t:'',q:1};try{localStorage.setItem('cp-brouillon',JSON.stringify(k))}catch{}mode=m;draw();history.back();setTimeout(()=>bookPage(),80)};kind.append(b)}
   // photo : le téléphone propose l'appareil ou la galerie
   const fi=el('input');fi.type='file';fi.accept='image/*';fi.id='bk-p';fi.className='hid';const pb=el('label','go alt pho'),pv=el('img');pv.alt='Votre photo';pv.hidden=true;const pt1=el('span','','Ajouter une photo');pb.append(fi,pv,pt1);
   const clearPic=()=>{pic=null;fi.value='';if(pv.src)URL.revokeObjectURL(pv.src);pv.removeAttribute('src');pv.hidden=true;pt1.textContent='Ajouter une photo'};
-  fi.onchange=async()=>{const f=fi.files[0];if(!f)return;pt1.textContent='Un instant…';try{pic=await shrink(f);if(pv.src)URL.revokeObjectURL(pv.src);pv.src=URL.createObjectURL(pic);pv.hidden=false;pt1.textContent='Changer la photo'}catch{clearPic();pt1.textContent='Photo illisible, essayez-en une autre'}};
+  const showPic=b=>{pic=b;if(pv.src)URL.revokeObjectURL(pv.src);pv.src=URL.createObjectURL(b);pv.hidden=false;pt1.textContent='Changer la photo'};
+  fi.onchange=async()=>{const f=fi.files[0];if(!f)return;pt1.textContent='Un instant…';try{showPic(await shrink(f));hold();pix('readwrite',s=>s.put(pic,BIN)).catch(()=>{})}catch{clearPic();pt1.textContent='Photo illisible, essayez-en une autre'}};
   const nl=lab('Combien ?',nb),tl=lab(hunt?'Poids du plus gros, en kg':'Taille du plus grand, en cm',ta),sv=el('button','go','Enregistrer'),said=el('p','note','');said.hidden=true;said.setAttribute('role','status');
-  const sync=()=>{nl.hidden=tl.hidden=!sp.value};sp.onchange=sync;sync();
+  const now1=()=>({m:mode,d:da.value,e:sp.value,n,t:ta.value,l:li.value,x:no.value,at:Date.now()}),hold=()=>{try{if(pic||sp.value||ta.value||no.value)localStorage.setItem('cp-brouillon',JSON.stringify(now1()));else localStorage.removeItem('cp-brouillon')}catch{}},drop=()=>{try{localStorage.removeItem('cp-brouillon')}catch{}pix('readwrite',s=>s.delete(BIN)).catch(()=>{})};
+  const sync=()=>{nl.hidden=tl.hidden=!sp.value};sp.onchange=sync;
+  if(dr){da.value=dr.d;sp.value=dr.e;if(sp.selectedIndex<0)sp.value='';n=dr.n||1;v.textContent=n;ta.value=dr.t;li.value=dr.l;no.value=dr.x;pix('readonly',s=>s.get(BIN)).then(b=>b&&!pic&&showPic(b)).catch(()=>{})}sync();
   sv.onclick=async()=>{sv.disabled=true;const e={d:da.value||dayKey(new Date),m:mode,e:sp.value,n:sp.value?n:0,t:sp.value&&Math.max(0,+ta.value)||0,l:li.value.trim(),w:da.value===dayKey(new Date)&&wx?.length?$('wx')?.querySelector('b')?.textContent||'':'',x:no.value.trim()};let lost=false;
     if(pic)try{e.p=Date.now();await pix('readwrite',s=>s.put(pic,e.p));navigator.storage?.persist?.().catch(()=>{})}catch{delete e.p;lost=true}
-    said.hidden=false;sv.disabled=false;if(putBook([e,...book()])){said.textContent=lost?'C\'est noté, mais ce téléphone a refusé la photo. Il manque peut-être de place.':'C\'est noté.';n=1;v.textContent=1;ta.value=no.value='';clearPic();list();said.scrollIntoView({block:'center',behavior:'smooth'})}else said.textContent='Impossible : ce téléphone refuse de garder les données.'};
-  const l=el('div'),form=el('div'),add=el('button','go','Noter une sortie');form.append(pb,lab('Date',da),lab(hunt?'Gibier':'Poisson',sp),nl,tl,lab('Lieu',li),lab('Note',no),sv);
+    sv.disabled=false;said.hidden=false;const was=book().length;
+    if(putBook([e,...book()])&&book().length===was+1){drop();said.className='note okk';said.textContent=lost?'C\'est noté, mais ce téléphone a refusé la photo. Il manque peut-être de place.':'C\'est noté dans votre carnet.';n=1;v.textContent=1;ta.value=no.value=sp.value='';da.value=dayKey(new Date);sync();clearPic();year=e.d.slice(0,4);fresh=e;list();form.hidden=true;add.hidden=false;add.textContent='Noter une autre sortie';dlg.scrollTop=0}
+    else{said.className='note';said.textContent='Ce navigateur refuse de garder les données. Ouvrez l\'appli dans Chrome ou Safari, hors navigation privée.'}};
+  const l=el('div'),form=el('div'),add=el('button','go','Noter une sortie');form.append(kind,pb,lab('Date',da),lab(hunt?'Gibier':'Poisson',sp),nl,tl,lab('Lieu',li),lab('Note',no),sv);
   // carnet déjà commencé : le bilan d'abord, le formulaire sur demande
-  form.hidden=!first&&book().some(x=>x.m===mode);add.hidden=!form.hidden;add.onclick=()=>{form.hidden=false;add.hidden=true;said.hidden=true};box.append(h,add,form,said,l);
+  form.hidden=!first&&!dr&&book().length>0;add.hidden=!form.hidden;add.onclick=()=>{form.hidden=false;add.hidden=true;said.hidden=true};form.addEventListener('input',hold);nb.addEventListener('click',hold);
+  if(dr&&!dr.q){said.hidden=false;said.textContent='Votre saisie en cours a été gardée. Touchez Enregistrer quand c\'est bon.'}box.append(h,said,add,form,l);
   if(hunt)box.append(el('p','note','Ce carnet est pour vous. Il ne remplace pas le carnet officiel ni ChassAdapt, obligatoires pour la bécasse et d\'autres espèces.'));
   box.append(el('p','note','Votre carnet et vos photos restent sur ce téléphone. Personne d\'autre ne les voit. Si vous changez de téléphone ou effacez les données du navigateur, ils sont perdus.'));
-  let year=dayKey(new Date).slice(0,4),urls=[];
+  let year=dayKey(new Date).slice(0,4),urls=[],fresh=null;
   async function photo(x,i){try{const b=await pix('readonly',s=>s.get(x.p));if(!b)throw 0;const u=URL.createObjectURL(b);urls.push(u);i.src=u}catch{i.closest('button')?.remove()}}
   // le bilan d'une année
   function sumUp(a){const Y=[...new Set([year,...a.map(x=>x.d.slice(0,4))])].sort().reverse(),A=a.filter(x=>x.d.startsWith(year)),b=el('div','bilan');b.append(el('h3','','Mon année '+year));
     if(Y.length>1){const T=el('div','yrs');for(const y of Y){const k=el('button','',y);k.setAttribute('aria-pressed',y===year);k.onclick=()=>{year=y;list()};T.append(k)}b.append(T)}
-    const S={},P={};let big=null;for(const x of A){if(x.e){S[x.e]=(S[x.e]||0)+x.n;if(x.t&&(!big||x.t>big.t))big=x}if(x.l)P[x.l]=(P[x.l]||0)+1}
+    const S={},P={},big={};for(const x of A){if(x.e){S[x.e]=(S[x.e]||0)+x.n;if(x.t&&!(x.t<=big[x.m]?.t))big[x.m]=x}if(x.l)P[x.l]=(P[x.l]||0)+1}
     const s=el('div','sun'),days=new Set(A.map(x=>x.d)).size,tot=A.reduce((q,x)=>q+x.n,0);for(const [t,c] of [['Jours dehors',days],['Prises',tot]]){const p=el('p','',t);p.append(el('b','',c+''));s.append(p)}b.append(s);
     const top=Object.entries(S).sort((p,q)=>q[1]-p[1]).slice(0,5);for(const [e,c] of top){const r=el('div','bar');r.append(el('span','',e),el('b','',c+''));r.style.setProperty('--w',c/top[0][1]*100+'%');b.append(r)}
-    if(big)b.append(el('p','',(hunt?'Le plus lourd : ':'Le plus grand : ')+big.e+', '+num(big.t)+unit(big)+(big.l?' ('+big.l+')':'')+'.'));
+    for(const m of ['fish','hunt']){const g=big[m];if(g)b.append(el('p','',(m==='hunt'?'Le plus lourd : ':'Le plus grand : ')+g.e+', '+num(g.t)+unit(g)+(g.l?' ('+g.l+')':'')+'.'))}
     const best=Object.entries(P).sort((p,q)=>q[1]-p[1])[0];if(best&&best[1]>1)b.append(el('p','','Votre coin de l\'année : '+best[0]+', '+best[1]+' sorties.'));return b}
-  function list(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];const a=book().map((x,k)=>({...x,k})).filter(x=>x.m===mode).sort((p,q)=>p.d<q.d?1:-1);if(!a.length)return l.replaceChildren(el('h3','','Rien de noté pour le moment'));
-    l.replaceChildren(sumUp(a),el('h3','','Mes sorties'));
+  function list(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];const a=book().map((x,k)=>({...x,k})).sort((p,q)=>p.d<q.d?1:p.d>q.d?-1:p.k-q.k);if(!a.length)return l.replaceChildren(el('h3','','Rien de noté pour le moment'));
+    l.replaceChildren(...(fresh?[]:[sumUp(a)]),el('h3','','Mes sorties'));
     for(const x of a.slice(0,many)){const r=el('div','row lg'),c=el('div'),b=el('button','','Effacer');
       if(x.p){const g=el('button','snap'),i=el('img');i.alt='Photo : '+title(x);g.append(i);g.onclick=()=>{const q=el('div','in'),j=el('img','full'),t=el('h2','',title(x));t.id='dt';j.alt=i.alt;j.src=i.src;q.append(t,el('p','',day(x.d,1)+(x.l?', '+x.l:'')),j);open(q)};r.append(g);photo(x,i)}
-      c.append(el('b','',title(x)),el('span','',day(x.d,1)+(x.l?', '+x.l:'')));if(x.w)c.append(el('span','small',x.w));if(x.x)c.append(el('span','',x.x));
+      c.append(el('b','',title(x)),el('span','',(x.m==='hunt'?'Chasse, ':'Pêche, ')+day(x.d,1)+(x.l?', '+x.l:'')));if(x.w)c.append(el('span','small',x.w));if(x.x)c.append(el('span','',x.x));
       b.onclick=()=>{if(b.dataset.sure){if(x.p)pix('readwrite',s=>s.delete(x.p)).catch(()=>{});putBook(book().filter((_,j)=>j!==x.k));list()}else{b.dataset.sure=1;b.textContent='Vraiment ?'}};r.append(c,b);l.append(r)}
+    if(fresh)l.append(sumUp(a));
     if(a.length>many){const m=el('button','go alt','Voir les '+(a.length-many)+' autres');m.onclick=()=>{many=1e4;list()};l.append(m)}
-    const sh=el('button','go alt','Envoyer mon carnet, sans les photos');sh.onclick=async()=>{const t='Mon carnet de '+(hunt?'chasse':'pêche')+'\n'+a.map(x=>day(x.d,1)+' : '+title(x)+(x.l?', '+x.l:'')+(x.x?', '+x.x:'')).join('\n');
+    const sh=el('button','go alt','Envoyer mon carnet, sans les photos');sh.onclick=async()=>{const t='Mon carnet de chasse et pêche\n'+a.map(x=>day(x.d,1)+' : '+title(x)+(x.l?', '+x.l:'')+(x.x?', '+x.x:'')).join('\n');
       if(navigator.share)try{return await navigator.share({text:t})}catch(e){if(e.name==='AbortError')return}
       try{await navigator.clipboard.writeText(t);sh.textContent='Copié, collez-le où vous voulez'}catch{sh.textContent='Impossible ici'}};l.append(sh)}
   list();open(box)}
@@ -419,7 +432,8 @@ const morph=(a,f,b)=>{if(!a||!document.startViewTransition||matchMedia('(prefers
   dlg.classList.add('vt');a.style.viewTransitionName='ph';let z;const v=document.startViewTransition(()=>{a.style.viewTransitionName='';f();z=b();if(z)z.style.viewTransitionName='ph'});
   v.ready.catch(()=>{});v.finished.catch(()=>{}).then(()=>{if(z)z.style.viewTransitionName='';dlg.classList.remove('vt')})};
 const zoomTo=(i,x)=>{morph(i,()=>detail(x,i?.src),()=>document.querySelector('#photo img'));from=i};
-addEventListener('popstate',()=>{if(!dlg.open)return;const s=stack.pop();if(s){$('body').replaceChildren(...s[0]);dlg.scrollTop=s[1];return}
+// fermé exprès : la saisie reste, mais l'appli ne se rouvre pas dessus
+addEventListener('popstate',()=>{if(!dlg.open)return;{const k=draft();if(k)try{localStorage.setItem('cp-brouillon',JSON.stringify({...k,at:0}))}catch{}}const s=stack.pop();if(s){$('body').replaceChildren(...s[0]);dlg.scrollTop=s[1];return}
   const i=from,v=document.querySelector('#photo img');from=null;if(i?.isConnected&&v&&dlg.scrollTop<200)morph(v,()=>dlg.close(),()=>i);else dlg.close()});
 async function detail(x,src){
   const ph=el('div');ph.id='photo';const p=PHOTO[x.s[0]],box=el('div','in'),h=el('h2','',x.n);h.id='dt';
@@ -582,4 +596,5 @@ function hello(){const H=$('hello');H.hidden=false;offline();for(const [n,at] of
 snap(1);draw();showCoins();
 if(location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').catch(()=>{});
 try{const l=JSON.parse(localStorage.getItem('cp-last'));if(l)pick(l);else hello()}catch{hello()}
+{const k=draft();if(k&&Date.now()-k.at<9e5){$('hello').hidden=true;bookPage()}}
 }
