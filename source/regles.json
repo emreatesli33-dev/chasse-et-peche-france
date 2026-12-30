@@ -1,0 +1,292 @@
+{
+ "chasse": {
+  "saison": "2026-2027",
+  "fin": "2027-06-30",
+  "dep": {
+   "11": {
+    "nom": "Aude",
+    "general": ["2026-09-13", "2027-02-28", "à partir de 7 h"],
+    "lignes": [
+     ["Sanglier", "2026-06-01", "2026-08-14", "Affût ou approche tous les jours ; battue mercredi, samedi, dimanche et jours fériés, finie à 11 h. Pour le détenteur du droit de chasse."],
+     ["Sanglier", "2026-08-15", "2027-03-31", "Affût ou approche tous les jours ; battue mercredi, samedi, dimanche et jours fériés."],
+     ["Sanglier", "2027-04-01", "2027-05-31", "Seulement pour protéger les semis."],
+     ["Chevreuil, Daim", "2026-06-01", "2026-09-12", "Plan de chasse. Affût ou approche, mâles seulement."],
+     ["Chevreuil, Daim", "2026-09-13", "2027-02-28", "Plan de chasse. Affût ou approche tous les jours ; battue mercredi, samedi, dimanche et jours fériés."],
+     ["Cerf", "2026-09-01", "2027-02-28", "Plan de chasse. Affût ou approche tous les jours ; battue mercredi, samedi, dimanche et jours fériés."],
+     ["Mouflon", "2026-09-01", "2027-02-28", "Plan de chasse. Affût ou approche, sans chien."],
+     ["Isard", "2026-09-13", "2027-02-28", "Plan de chasse. Affût ou approche, sans chien."],
+     ["Lièvre", "2026-09-13", "2026-11-11", "Zone 1 de l'arrêté (carte en annexe). Mercredi, samedi, dimanche et jours fériés. 1 par jour, 8 par saison."],
+     ["Lièvre", "2026-10-11", "2026-12-20", "Reste du département. Mercredi, samedi, dimanche et jours fériés. 1 par jour, 8 par saison."],
+     ["Perdrix rouge", "2026-10-11", "2026-12-13", "Samedi, dimanche et jours fériés. 2 par jour, 14 par saison."],
+     ["Perdrix grise", "2026-10-04", "2026-10-25", "Zone 1 (perdrix des Pyrénées). Mercredi, samedi, dimanche et jours fériés. 2 par jour, 6 par saison."],
+     ["Perdrix grise", "2026-09-13", "2026-12-13", "Reste du département. Samedi, dimanche et jours fériés."],
+     ["Lapin de garenne", "2026-09-13", "2027-01-31", "Tous les jours sauf mardi et vendredi, et les jours fériés. Furet interdit."],
+     ["Faisan", "2026-09-13", "2027-02-28", "Tous les jours sauf mardi et vendredi, et les jours fériés."],
+     ["Renard", "2026-09-13", "2027-02-28", "Aussi depuis juin, dans les conditions du sanglier ou du chevreuil."],
+     ["Bécasse des bois", "2026-09-13", "2027-02-20", "3 par jour, 6 par semaine, 30 par saison. Dans les bois de plus de 3 ha, seulement avec chien d'arrêt ou chien leveur."],
+     ["Caille des blés", "2026-08-29", "2027-02-20", "Seulement avec chien d'arrêt ou chien leveur."],
+     ["Pigeon ramier (palombe), Grive musicienne, Grive draine, Grive litorne, Grive mauvis, Merle noir", "2026-09-13", "2027-02-20", "Du 10 au 20 février : seulement à un poste fixe construit."]
+    ],
+    "regles": ["Petit gibier et oiseaux de passage : chasse interdite le soir après une heure fixée par l'arrêté (17 h 45 en décembre, 17 h 55 du 1er au 10 janvier, 18 h 05 du 11 au 20 janvier, 18 h 15 fin janvier).", "Neige : chasse interdite, sauf gibier d'eau, sanglier, gibier à plan de chasse et ragondin, sous conditions.", "Dans les vignes : ouverture le 11 octobre 2026, sauf sangliers sous conditions."],
+    "sources": [
+     ["Arrêté préfectoral DDTM-SAFEB-UFCB-2026-064 du 29 mai 2026", "https://www.chasse-nature-occitanie.fr/aude/documents/AP-ouv-clot-2026-2027-signA-.pdf"],
+     ["Arrêté modificatif 2026-120 (tir à grenaille, dates inchangées)", "https://www.chasse-nature-occitanie.fr/aude/documents/APmodif-ouv-clot-2026-2027-sig1.pdf"]
+    ],
+    "verifie": "2026-12-30"
+   },
+   "12": {
+    "nom": "Aveyron",
+    "general": ["2026-09-13", "2027-03-31"],
+    "lignes": [
+     ["Sanglier", "2026-08-15", "2026-09-12", "Battues selon l'unité de gestion ; affût ou approche."],
+     ["Sanglier", "2026-09-13", "2027-01-03", "Tous modes de chasse."],
+     ["Sanglier", "2027-01-04", "2027-03-31", "En battue, selon l'unité de gestion."],
+     ["Sanglier", "2027-04-01", "2027-05-31", "Seulement pour protéger les semis, avec autorisation du préfet."],
+     ["Chevreuil", "2026-09-13", "2027-02-28", "Plan de chasse. Affût, approche ou battue."],
+     ["Cerf", "2026-10-01", "2027-02-28", "Plan de chasse. Affût ou approche ; battue à partir du 17 octobre."],
+     ["Mouflon", "2026-09-01", "2026-09-12", "Affût ou approche, avec autorisation individuelle."],
+     ["Mouflon", "2026-09-13", "2027-02-28", "Affût, approche ou battue."],
+     ["Lièvre", "2026-09-27", "2026-12-13", "Dans les territoires à plan de chasse : seulement si vous en avez un."],
+     ["Perdrix rouge, Perdrix grise", "2026-09-13", "2026-12-31", ""],
+     ["Faisan", "2026-09-13", "2027-01-31", ""],
+     ["Lapin de garenne", "2026-09-13", "2027-01-31", ""],
+     ["Renard", "2026-09-13", "2027-02-28", "Au petit gibier : jusqu'au 20 février seulement."],
+     ["Bécasse des bois", "2026-09-13", "2027-02-20", "2 par jour et par chasseur."],
+     ["Grive musicienne, Grive draine, Grive litorne, Grive mauvis, Merle noir", "2026-09-13", "2027-02-10", ""]
+    ],
+    "regles": ["Pas de chasse à tir les mardis, jeudis et vendredis du 13 septembre au 31 mars, sauf jours fériés. Exceptions : gibier à plan de chasse, gibier d'eau, pigeons et grives à poste fixe, sanglier à l'affût pour défendre les cultures.", "Neige : chasse interdite, sauf exceptions de l'arrêté (sanglier en battue, plan de chasse, gibier d'eau...)."],
+    "sources": [
+     ["Arrêté préfectoral 12-2026-07-16-00005 du 16 juillet 2026", "https://www.chasse-nature-occitanie.fr/aveyron/documents/ArrA-tA-12-2026-07-16-00005-ou.pdf"],
+     ["Arrêté modificatif du 29 octobre 2026", "https://www.chasse-nature-occitanie.fr/aveyron/documents/ARR-modificatif-ouverture-ferm.pdf"]
+    ],
+    "verifie": "2026-12-30"
+   },
+   "32": {
+    "nom": "Gers",
+    "general": ["2026-09-13", "2027-02-28", "à partir de 8 h"],
+    "lignes": [
+     ["Sanglier", "2026-06-01", "2027-03-31", "Plan de gestion. Affût, approche ou battue, organisés par le détenteur du droit de chasse."],
+     ["Sanglier", "2027-04-01", "2027-05-31", "Seulement pour protéger les semis, avec autorisation du préfet."],
+     ["Chevreuil", "2026-06-01", "2026-09-12", "Plan de chasse. Mâles à l'affût ou à l'approche."],
+     ["Chevreuil", "2026-09-13", "2027-02-28", "Plan de chasse. Affût, approche ou battue."],
+     ["Cerf", "2026-09-01", "2026-09-12", "Plan de chasse. Affût ou approche."],
+     ["Cerf", "2026-09-13", "2027-02-28", "Plan de chasse. Affût, approche ou battue."],
+     ["Daim", "2026-06-01", "2026-09-12", "Plan de chasse. Affût ou approche."],
+     ["Daim", "2026-09-13", "2027-02-28", "Plan de chasse. Affût, approche ou battue."],
+     ["Lièvre", "2026-10-11", "2027-01-10", "3 par an et par chasseur, sauf territoires à plan de chasse ou de gestion. Carnet ou ChassAdapt obligatoire."],
+     ["Lapin de garenne", "2026-09-13", "2026-12-27", "Jusqu'au 11 octobre : mercredi et dimanche seulement."],
+     ["Faisan", "2026-09-13", "2026-12-13", "Jusqu'au 11 octobre : mercredi et dimanche seulement. Plan de gestion ou de chasse selon le territoire."],
+     ["Perdrix rouge", "2026-09-13", "2026-12-13", "Jusqu'au 11 octobre : mercredi et dimanche seulement. Plan de gestion ou de chasse selon le territoire."],
+     ["Renard", "2026-06-01", "2026-09-12", "Dans les mêmes conditions que le sanglier."],
+     ["Renard", "2026-09-13", "2027-02-28", ""]
+    ],
+    "regles": ["Bécasse : 2 par jour pour un chasseur seul, 6 par semaine, 30 par saison."],
+    "sources": [
+     ["Arrêté préfectoral 32-2026-05-29-00006", "https://www.chasse-nature-occitanie.fr/gers/documents/32-2026-05-29-00006-AP-ouvertu.pdf"]
+    ],
+    "verifie": "2026-12-30"
+   },
+   "34": {
+    "nom": "Hérault",
+    "general": ["2026-09-13", "2027-02-28"],
+    "lignes": [
+     ["Sanglier", "2026-06-01", "2026-08-14", "Tous les jours, avec autorisation du préfet."],
+     ["Sanglier", "2026-08-15", "2027-02-28", "Battue : mercredi, samedi, dimanche et jours fériés. Affût ou approche : autorisation du préfet jusqu'au 12 septembre, puis mercredi, samedi, dimanche et jours fériés."],
+     ["Sanglier", "2027-03-01", "2027-03-31", "Battue : mercredi, samedi, dimanche et jours fériés. Affût ou approche : tous les jours près des cultures. Autorisation nécessaire dans certaines communes."],
+     ["Sanglier", "2027-04-01", "2027-05-31", "Seulement pour protéger les semis, avec autorisation du préfet."],
+     ["Chevreuil", "2026-06-01", "2026-09-12", "Affût ou approche, avec bracelet spécial d'été."],
+     ["Chevreuil", "2026-09-13", "2027-02-28", "Battue : mercredi, samedi, dimanche et jours fériés."],
+     ["Cerf, Mouflon", "2026-09-01", "2027-02-28", "Battue : mercredi, samedi, dimanche et jours fériés."],
+     ["Daim", "2026-06-01", "2027-02-28", "Battue : mercredi, samedi, dimanche et jours fériés."],
+     ["Renard", "2026-06-01", "2026-09-12", "Seulement avec une autorisation chevreuil ou sanglier, et pas dans toutes les communes."],
+     ["Renard", "2026-09-13", "2027-02-28", "Battue : mercredi, samedi et dimanche."],
+     ["Lièvre", "2026-09-13", "2026-12-25", ""],
+     ["Faisan", "2026-09-13", "2027-01-31", "Pas à Roqueredonde. À Agde, tir de la poule interdit."],
+     ["Perdrix rouge", "2026-10-04", "2026-11-22", ""],
+     ["Lapin de garenne", "2026-09-13", "2027-01-31", "Jusqu'au 28 février dans certaines communes : voir l'arrêté."]
+    ],
+    "regles": ["Pas de chasse à tir le mardi, sauf jour férié et exceptions de l'arrêté.", "Bécasse : 3 par jour, 6 par semaine, 30 par saison."],
+    "sources": [
+     ["Arrêté préfectoral DDTM34-2026-05-17047 du 18 mai 2026", "https://www.chasse-nature-occitanie.fr/herault/documents/AP-OuvertureFermetureChasse-201.pdf"]
+    ],
+    "verifie": "2026-12-30"
+   },
+   "46": {
+    "nom": "Lot",
+    "general": ["2026-09-13", "2027-02-28"],
+    "lignes": [
+     ["Sanglier", "2026-06-01", "2026-08-14", "Affût ou approche avec autorisation du préfet, interdit de 9 h à 18 h. En août, battue dans le maïs jusqu'à 9 h."],
+     ["Sanglier", "2026-08-15", "2026-09-13", "Battue : samedi, dimanche, lundi, mercredi et jours fériés. Affût ou approche tous les jours, interdit de 9 h à 18 h."],
+     ["Sanglier", "2026-09-13", "2027-03-31", "Samedi, dimanche, lundi, mercredi et jours fériés."],
+     ["Chevreuil", "2026-06-01", "2026-09-12", "Affût ou approche, avec autorisation du préfet."],
+     ["Chevreuil", "2026-09-13", "2027-02-28", "Plan de chasse. Tous modes de chasse."],
+     ["Cerf", "2026-10-25", "2027-02-28", "Plan de chasse."],
+     ["Daim, Mouflon", "2026-09-13", "2027-02-28", "Plan de chasse."],
+     ["Perdrix rouge", "2026-09-20", "2026-10-25", "Les six dimanches seulement."],
+     ["Perdrix grise", "2026-09-13", "2027-02-28", ""],
+     ["Lièvre", "2026-09-13", "2027-01-03", ""],
+     ["Lapin de garenne", "2026-09-13", "2027-01-31", "Au furet : du 6 décembre au 31 janvier, avec autorisation."],
+     ["Faisan", "2026-09-13", "2027-02-28", ""],
+     ["Renard", "2026-06-01", "2026-09-13", "Seulement avec une autorisation chevreuil ou sanglier."],
+     ["Renard", "2026-09-13", "2027-02-28", ""]
+    ],
+    "regles": ["Pas de chasse à tir les mardis, jeudis et vendredis, sauf jours fériés. Exceptions : gibier à plan de chasse, gibier d'eau, oiseaux de passage (mais pas la bécasse), renard, ragondin.", "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, sanglier, renard et ragondin.", "Ragondin : toute l'année, avec permis et autorisation du détenteur du droit."],
+    "sources": [
+     ["Arrêté préfectoral E-2026-115 du 18 mai 2026", "https://www.chasse-nature-occitanie.fr/lot/documents/AP-ouvert-ferm-2026-2027-signe.pdf"]
+    ],
+    "verifie": "2026-12-30"
+   },
+   "65": {
+    "nom": "Hautes-Pyrénées",
+    "general": ["2026-09-13", "2027-02-28"],
+    "lignes": [
+     ["Sanglier", "2026-06-01", "2026-08-14", "Avec autorisation. Affût, approche ou battue."],
+     ["Sanglier", "2026-08-15", "2026-09-12", "Plaine : affût, approche ou battue. Montagne : avec autorisation."],
+     ["Sanglier", "2026-09-13", "2027-03-31", "En mars : affût, approche ou battue seulement."],
+     ["Sanglier", "2027-04-01", "2027-05-31", "Plaine seulement, pour protéger les semis, avec autorisation."],
+     ["Chevreuil", "2026-06-01", "2026-09-12", "Mâles à l'affût ou à l'approche, avec bracelet tir d'été."],
+     ["Chevreuil", "2026-09-13", "2027-02-28", ""],
+     ["Cerf", "2026-09-01", "2026-09-12", "Plaine, au nord de l'A64 : affût ou approche avec bracelet spécial."],
+     ["Cerf", "2026-09-13", "2027-02-28", ""],
+     ["Mouflon", "2026-09-13", "2027-02-28", "Deux chasseurs au maximum par équipe."],
+     ["Lièvre", "2026-10-04", "2027-01-31", "Plaine. Samedi, dimanche, mercredi et jours fériés. Bracelet obligatoire."],
+     ["Lièvre", "2026-10-04", "2027-01-03", "Montagne. Samedi, dimanche, mercredi et jours fériés."],
+     ["Faisan, Perdrix rouge, Lapin de garenne", "2026-09-13", "2027-01-31", "Plaine. Samedi, dimanche, mercredi et jours fériés."],
+     ["Faisan, Perdrix rouge, Lapin de garenne", "2026-10-04", "2026-11-29", "Montagne. Samedi, dimanche, mercredi et jours fériés."],
+     ["Perdrix grise", "2026-09-13", "2027-01-31", "Plaine. Samedi, dimanche, mercredi et jours fériés."],
+     ["Renard", "2026-09-13", "2027-02-28", "Avant : seulement avec une autorisation chevreuil ou sanglier."],
+     ["Ragondin", "2026-09-13", "2027-02-28", "Plaine."]
+    ],
+    "regles": ["Plaine et montagne : la limite est marquée sur le terrain par des panneaux « Z.M ».", "Bécasse : 3 par jour jusqu'au 31 décembre, 2 par jour à partir du 1er janvier, 30 par saison.", "Isard et perdrix de montagne : dates et conditions à part, voir l'arrêté.", "En zone de montagne, les oiseaux de passage ouvrent plus tard : voir l'arrêté."],
+    "sources": [
+     ["Arrêté préfectoral 65-2026-05-22-00006 du 22 mai 2026", "https://www.chasse-nature-occitanie.fr/hautes-pyrenees/documents/arrete-chasse-2026-2027.pdf"]
+    ],
+    "verifie": "2026-12-30"
+   }
+  },
+  "national": {
+   "lignes": [
+    ["Canard colvert, Sarcelle d'hiver, Canard siffleur, Canard souchet", "2026-08-21", "2027-01-31", "Avant l'ouverture générale : seulement sur les marais, étangs, lacs et cours d'eau. Au bord de la mer, dès le 1er août."],
+    ["Foulque macroule, Poule d'eau", "2026-09-15", "2027-01-31", "Au bord de la mer : dès le 1er août dans certaines zones."],
+    ["Bécassine des marais", "2026-08-21", "2027-01-31", "Avant l'ouverture générale : seulement sur les marais et zones humides."],
+    ["Pigeon ramier (palombe)", "", "2027-02-10", ""],
+    ["Pigeon ramier (palombe)", "2027-02-11", "2027-02-20", "Seulement à un poste fixe construit. Règles plus strictes dans le Sud-Ouest."],
+    ["Grive musicienne, Grive draine, Grive litorne, Grive mauvis, Merle noir", "", "2027-02-10", "Jusqu'au 20 février à poste fixe construit dans certains départements du Sud."],
+    ["Bécasse des bois", "", "2027-02-20", "30 par saison et par chasseur. Carnet ou application ChassAdapt obligatoire. Souvent un nombre par jour en plus."],
+    ["Caille des blés", "2026-08-29", "2027-02-20", "5 par jour et 45 par saison. Carnet ou ChassAdapt."],
+    ["Tourterelle turque", "", "2027-02-20", ""]
+   ],
+   "sources": [
+    ["Arrêté ministériel du 24 mars 2006 (ouverture)", "https://aida.ineris.fr/reglementation/arrete-240306-relatif-a-louverture-chasse-oiseaux-passage-gibier-deau"],
+    ["Arrêté ministériel du 19 janvier 2009 (fermeture)", "https://aida.ineris.fr/reglementation/arrete-190109-relatif-dates-fermeture-chasse-oiseaux-passage-gibier-deau"],
+    ["Fédération des chasseurs : ouvertures 2026-2027", "https://www.chasse-nature-occitanie.fr/haute-garonne/documents/2026-FNC-FDC31-OUVERTURES-MIGR.pdf"]
+   ],
+   "verifie": "2026-12-30"
+  }
+ },
+ "peche": {
+  "dep": {
+   "11": {
+    "nom": "Aude",
+    "annee": 2026,
+    "lignes": [
+     {
+      "e": "Truite fario, Omble de fontaine",
+      "c1": [
+       ["2026-03-14", "2026-09-20"]
+      ],
+      "c2": [
+       ["2026-03-14", "2026-09-20"]
+      ],
+      "t": "20 cm, ou 23 cm sur certaines rivières (carte de la fédération)"
+     },
+     {
+      "e": "Truite arc-en-ciel",
+      "c1": [
+       ["2026-03-14", "2026-09-20"]
+      ],
+      "c2": [
+       ["2026-01-01", "2026-12-31"]
+      ],
+      "t": "20 cm"
+     },
+     {
+      "e": "Ombre commun",
+      "c1": [
+       ["2026-05-16", "2026-09-20"]
+      ],
+      "c2": [
+       ["2026-05-16", "2026-12-31"]
+      ],
+      "t": "35 cm",
+      "c1n": "Jusqu'au 11 octobre 2026 sur une partie de l'Aude."
+     },
+     {
+      "e": "Brochet",
+      "c1": [
+       ["2026-04-25", "2026-09-20"]
+      ],
+      "c2": [
+       ["2026-01-01", "2026-01-25"],
+       ["2026-04-25", "2026-12-31"]
+      ],
+      "t": "60 cm"
+     },
+     {
+      "e": "Sandre",
+      "c1": [
+       ["2026-04-25", "2026-09-20"]
+      ],
+      "c2": [
+       ["2026-01-01", "2026-01-25"],
+       ["2026-04-25", "2026-12-31"]
+      ],
+      "t": "50 cm"
+     },
+     {
+      "e": "Perche",
+      "c1": [
+       ["2026-04-25", "2026-09-20"]
+      ],
+      "c2": [
+       ["2026-01-01", "2026-01-25"],
+       ["2026-04-25", "2026-12-31"]
+      ]
+     },
+     {
+      "e": "Black-bass",
+      "c1": [
+       ["2026-06-27", "2026-09-20"]
+      ],
+      "c2": [
+       ["2026-01-01", "2026-01-25"],
+       ["2026-06-27", "2026-12-31"]
+      ],
+      "t": "30 cm"
+     },
+     {
+      "e": "*",
+      "c1": [
+       ["2026-03-14", "2026-09-20"]
+      ],
+      "c2": [
+       ["2026-01-01", "2026-12-31"]
+      ]
+     }
+    ],
+    "regles": ["Quand le brochet, la perche, le sandre ou le black-bass est fermé : pas de pêche au vif, au poisson mort ou au leurre en 2e catégorie, sauf sur certaines parties de l'Aude."],
+    "sources": [
+     ["Fédération de pêche de l'Aude : règles et arrêtés 2026", "https://www.fedepeche11.fr/4184-reglementation.htm"]
+    ],
+    "verifie": "2026-12-30"
+   }
+  },
+  "national": {
+   "regles": ["Carte de pêche obligatoire dans les rivières, canaux et la plupart des étangs.", "Heures : d'une demi-heure avant le lever du soleil à une demi-heure après le coucher. Exceptions pour la carpe de nuit, sur certains parcours."],
+   "sources": [
+    ["Service-public : pêche de loisir en eau douce", "https://www.service-public.gouv.fr/particuliers/vosdroits/F2117"]
+   ],
+   "verifie": "2026-12-30"
+  }
+ }
+}

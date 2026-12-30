@@ -12,6 +12,8 @@ const FISH=[
 ['Autres','Anguille',['Anguilla anguilla'],'Règles très strictes'],['Autres','Poisson-chat',['Ameiurus melas'],'Ne pas remettre à l\'eau'],['Autres','Perche soleil',['Lepomis gibbosus'],'Ne pas remettre à l\'eau'],
 ['En mer et estuaire','Bar (loup)',['Dicentrarchus labrax']],['En mer et estuaire','Dorade royale',['Sparus aurata']],['En mer et estuaire','Sar commun',['Diplodus sargus']],['En mer et estuaire','Mulet',['Chelon','Liza','Mugil cephalus']],['En mer et estuaire','Maquereau',['Scomber scombrus']],['En mer et estuaire','Lieu jaune',['Pollachius pollachius']]];
 const PHOTO=/*PHOTOS*/{};
+// dates et règles : tout est dans regles.json, à refaire chaque année
+const R=/*REGLES*/{};
 const $=i=>document.getElementById(i), GB='https://api.gbif.org/v1/occurrence/search', YEAR=new Date().getFullYear();
 let mode='hunt',pt=null,km=8,found=null,commune=null,run=0,ring,pin;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
@@ -80,8 +82,70 @@ async function pick(ll,r=8){
     const b=el('button','go','Réessayer');b.onclick=()=>pick(pt,km);$('out').replaceChildren(b)}
 }
 const dep=()=>commune?.departement?.nom;
-const rules=()=>{const s=new Date().getMonth()>=5?YEAR:YEAR-1,h=mode==='hunt';
-  return link((h?'Dates de chasse : ':'Règles de pêche : ')+dep(),'https://www.google.com/search?q='+encodeURIComponent(h?'arrêté préfectoral ouverture chasse '+s+'-'+(s+1)+' '+dep():'fédération de pêche réglementation '+YEAR+' '+dep()),'go')};
+const depCode=()=>commune?.departement?.code;
+const rules=()=>{const b=el('button','go',(mode==='hunt'?'Dates de chasse : ':'Règles de pêche : ')+dep());b.onclick=()=>mode==='hunt'?huntPage():fishPage();return b};
+// site de l'État dans le département
+const pref=()=>{const n=dep(),k={'Territoire de Belfort':'territoire-belfort','La Réunion':'reunion'}[n]||n.normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').replace(/ /g,'-').toLowerCase();return n==='Paris'?'https://www.service-public.gouv.fr/':'https://www.'+k+'.gouv.fr/'};
+const today=()=>dayKey(new Date());
+const day=(s,y)=>new Date(s+'T12:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'long',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).replace(/^1 /,'1er ');
+const span=(a,b)=>'Du '+day(a,a.slice(0,4)!==b.slice(0,4))+' au '+day(b,1);
+// état du jour à partir des périodes [début, fin, remarque]
+function state(ps){const t=today(),on=ps.find(p=>(!p[0]||p[0]<=t)&&t<=p[1]),nx=ps.filter(p=>p[0]>t).sort((a,b)=>a[0]<b[0]?-1:1)[0];
+  return on?['Ouvert en ce moment',1]:nx?['Fermé, ouvre le '+day(nx[0],1),0]:['Fermé depuis le '+day(ps.map(p=>p[1]).sort().at(-1),1),0]}
+const flag=([t,on])=>el('span','flag'+(on?' on':''),t);
+// lignes du département d'abord, dates nationales pour les oiseaux que l'arrêté ne cite pas
+function huntRows(n){const has=(l,x)=>x[0].split(', ').includes(n),c=R.chasse,D=c.dep[depCode()],own=D?D.lignes.filter(x=>has(0,x)):[],l=own.length?own:c.national.lignes.filter(x=>has(0,x)).map(x=>[x[0],x[1]||D?.general[0]||'',x[2],x[3]]);
+  return {ps:l.map(x=>x.slice(1)),nat:!own.length}}
+const oldHunt=()=>today()>R.chasse.fin;
+function huntRow(n,title){const {ps,nat}=huntRows(n);if(!ps.length)return null;const r=el('div','row'),t=today(),live=ps.filter(p=>p[1]>=t);r.append(el('b','',title||n));
+  if(oldHunt()){r.append(el('span','','Dates de la saison '+R.chasse.saison+', dépassées.'));return r}
+  r.append(flag(state(ps)));
+  for(const p of live){r.append(el('span','',p[0]?span(p[0],p[1]):"De l'ouverture générale au "+day(p[1],1)));if(p[2])r.append(el('span','small',p[2]))}
+  if(!live.length&&ps.at(-1)[2])r.append(el('span','small',ps.at(-1)[2]));
+  return r}
+function sources(box,l,v){box.append(el('h3','','Source officielle'));for(const [t,u] of l)box.append(link(t,u,'go alt'));box.append(el('p','small','Vérifié le '+day(v,1)+'. Le texte officiel compte plus que ce résumé.'))}
+function huntPage(){
+  const c=R.chasse,D=c.dep[depCode()],box=el('div','in'),h=el('h2','','Dates de chasse');h.id='dt';box.append(h,el('p','big',dep()+', saison '+c.saison));
+  if(oldHunt())box.append(el('p','note',"Attention : cette saison est finie. Ces dates ne sont plus à jour. Regardez le site officiel."));
+  if(D){box.append(el('p','','Chasse à tir : '+span(D.general[0],D.general[1]).toLowerCase()+(D.general[2]?', '+D.general[2]:'')+'. Chaque gibier a ses propres dates.'));
+    if(D.regles.length){const u=el('ul','note rule');u.append(...D.regles.map(x=>el('li','',x)));box.append(u)}}
+  else{box.append(el('p','note',"Nous n'avons pas encore vérifié les dates de ce département pour le sanglier, le chevreuil, le lièvre et les autres gibiers qui ne voyagent pas. Regardez le site officiel."),link('Site officiel : '+dep(),pref(),'go'))}
+  let nat=false;for(const g of new Set(HUNT.map(x=>x[0]))){const rs=HUNT.filter(x=>x[0]===g).map(x=>{const r=huntRow(x[1]);if(r&&huntRows(x[1]).nat)nat=true;return r}).filter(Boolean);if(rs.length)box.append(el('h3','',g),...rs)}
+  box.append(el('p','note',"Un gibier n'est pas dans la liste ? Regardez le texte officiel. Votre société de chasse peut être plus stricte. Les réserves et certaines communes ont d'autres règles."+(nat?" Oiseaux de passage et gibier d'eau : dates nationales, sauf si l'arrêté du département est plus strict.":'')));
+  sources(box,[...(D?D.sources:[]),...(nat?c.national.sources:[])],D?D.verifie:c.national.verifie);open(box)}
+// --- pêche : dates nationales calculées pour chaque année, remplacées par l'arrêté du département quand il est vérifié
+const nth=(y,m,w,n)=>{const d=new Date(Date.UTC(y,m-1,1,12)),k=(w-d.getUTCDay()+7)%7+1+(n-1)*7;return y+'-'+String(m).padStart(2,'0')+'-'+String(k).padStart(2,'0')}; // n-ième jour w (0 = dimanche) du mois
+const last=(y,m,w)=>{const a=nth(y,m,w,5);return +a.slice(8)<=new Date(Date.UTC(y,m,0)).getUTCDate()?a:nth(y,m,w,4)};
+const SEA='En mer et estuaire',BAN=['Anguille'];
+function natFish(n){const y=+today().slice(0,4),c1=[],c2=[];for(const k of [y,y+1]){const a=nth(k,3,6,2),z=nth(k,9,0,3),o=nth(k,5,6,3),b=last(k,4,6),e=k+'-12-31';
+    c1.push([n==='Ombre commun'?o:n==='Brochet'?b:a,z]);
+    if(n==='Brochet')c2.push([k+'-01-01',last(k,1,0)],[b,e]);else if(n==='Ombre commun')c2.push([o,e]);else if(['Truite fario','Omble de fontaine'].includes(n))c2.push([a,z]);else c2.push([k+'-01-01',e])}
+  return {c1,c2}}
+const depFish=()=>{const D=R.peche.dep[depCode()];return D&&{...D,old:today()>D.annee+'-12-31'}};
+function fishRow(n,title){
+  const f=FISH.find(x=>x[1]===n);if(!f)return null;const r=el('div','row');r.append(el('b','',title||n));
+  if(f[0]===SEA){r.append(el('span','','En mer, les tailles et le nombre de poissons changent selon la zone. Regardez le site officiel.'),link('Pêche de loisir en mer : règles officielles','https://www.mer.gouv.fr/peche-de-loisir-en-mer','go alt'));return r}
+  if(BAN.includes(n)){r.append(flag(['Pêche interdite',0]),el('span','',"Pêche de loisir à la ligne interdite en eau douce. Remettez-la à l'eau tout de suite."));return r}
+  if(n==='Saumon atlantique'){r.append(el('span','','Règles spéciales par rivière, souvent interdit. Demandez à la fédération de pêche.'));return r}
+  const D=depFish(),L=D&&(D.lignes.find(x=>x.e.split(', ').includes(n))||D.lignes.find(x=>x.e==='*')),N=natFish(n),u=L&&!D.old?L:{...N,c1n:n==='Brochet'?"Avant cette date : remettre tout brochet à l'eau.":''},t=today();
+  for(const [k,lab] of [['c1','1re catégorie'],['c2','2e catégorie']]){const p=u[k];if(typeof p==='string'){r.append(el('span','',lab+' : '+p));continue}if(!p)continue;
+    const live=p.filter(x=>x[1]>=t).sort((a,b)=>a[0]<b[0]?-1:1),all=live.length&&live[0][0].slice(5)==='01-01'&&live[0][1].slice(5)==='12-31';
+    r.append(flag([lab+' : '+(all?'ouvert toute l\'année':live.length?live[0][0]<=t?'ouvert':'fermé, ouvre le '+day(live[0][0],1):'fermé'),live.length&&live[0][0]<=t]));
+    if(!all)for(const x of live.slice(0,2))r.append(el('span','',span(x[0],x[1])));if(u[k+'n'])r.append(el('span','small',u[k+'n']))}
+  if(L?.t)r.append(el('span','','Taille minimale : '+L.t+(D.old?' (règle '+D.annee+', à vérifier)':'')));
+  if(L?.n)r.append(el('span','','Nombre : '+L.n+(D.old?' (règle '+D.annee+', à vérifier)':'')));
+  return r}
+function fishPage(){
+  const D=depFish(),c=R.peche.national,box=el('div','in'),h=el('h2','','Règles de pêche');h.id='dt';box.append(h,el('p','big',dep()+(D&&!D.old?', année '+D.annee:'')));
+  if(!D)box.append(el('p','note',"Voici les règles nationales. Nous n'avons pas encore vérifié l'arrêté de ce département : il peut changer des dates et fixe les tailles et le nombre de poissons."),link('Site officiel : '+dep(),pref(),'go'));
+  else if(D.old)box.append(el('p','note',"Attention : l'arrêté "+D.annee+" de ce département est fini. Les dates ci-dessous sont les dates nationales. Vérifiez le nouvel arrêté."));
+  else if(D.annee+''===today().slice(0,4)&&today()>D.annee+'-12-01')box.append(el('p','note',"Ces règles s'arrêtent le 31 décembre "+D.annee+". Nous n'avons pas trouvé l'arrêté "+(D.annee+1)+"."));
+  box.append(el('p','',"1re catégorie : surtout les rivières à truites. 2e catégorie : les autres rivières, les canaux et beaucoup d'étangs. Demandez à votre association de pêche si vous ne savez pas."));
+  const u=el('ul','note rule');u.append(...[...(D?.regles||[]),...c.regles].map(x=>el('li','',x)));box.append(u);
+  for(const g of new Set(FISH.map(x=>x[0])))if(g!==SEA)box.append(el('h3','',g),...FISH.filter(x=>x[0]===g).map(x=>fishRow(x[1])));
+  box.append(el('h3','',SEA),fishRow('Bar (loup)','Pêche en mer'));
+  box.append(el('p','note',"Des rivières ont leurs propres règles : réserves, parcours sans tuer, tailles différentes. Regardez les panneaux et le texte officiel."));
+  sources(box,[...(D?D.sources:[]),...c.sources],D?D.verifie:c.verifie);open(box)}
 function draw(){
   document.body.classList.toggle('fish',mode==='fish');
   for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.m===mode);
@@ -175,7 +239,7 @@ async function detail(x){
   const when=el('p','big','On cherche la date…');
   box.append(h,when,el('p','',x.c+(x.c>1?' signalements':' signalement')+' depuis 2015, à moins de '+km+' km.'));
   if(x.r)box.append(el('p','note',x.r));
-  if(dep())box.append(rules());
+  if(dep()){const r=(mode==='hunt'?huntRow:fishRow)(x.n,mode==='hunt'?'Période de chasse':'Règles de pêche');if(r){r.classList.add('note');box.append(r)}box.append(rules())}
   box.append(el('p','note',"Voir un animal ici ne donne pas le droit de le "+(mode==='hunt'?'chasser.':'pêcher.')));
   if(p){const c=el('p','small','Photo : ');c.append(link(p.a,p.p),', '+p.l);box.append(c)}
   open(ph,box);

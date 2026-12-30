@@ -4,10 +4,10 @@ const MET=()=>{const t0=Math.floor(Date.now()/36e5)*36e5,ts=[];for(let i=0;i<60;
 const E=(t,k)=>({time:new Date(t).toISOString(),data:{instant:{details:{air_temperature:11.6,wind_speed:12,wind_from_direction:314}},['next_'+k+'_hours']:{summary:{symbol_code:'lightrain'},details:{precipitation_amount:.5}}}});
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
 for(const [s,n] of [[192,'192'],[512,'512']]){const q=await b.newPage({viewport:{width:s,height:s}});await q.goto('file://'+process.cwd()+'/icon.html');await q.evaluate(s=>{const v=document.querySelector('svg');v.setAttribute('width',s);v.setAttribute('height',s)},s);await q.screenshot({path:'../icone-'+n+'.png'});await q.close()}
-const c=await b.newContext({viewport:{width:390,height:780},hasTouch:true,isMobile:true}),p=await c.newPage();let sea=false,nowx=false,down=false,errs=[];p.on('pageerror',e=>errs.push(e.message));
+const c=await b.newContext({viewport:{width:390,height:780},hasTouch:true,isMobile:true}),p=await c.newPage();let DEP=['11','Aude'],sea=false,nowx=false,down=false,errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.route(/^https?:/,r=>{const u=new URL(r.request().url()),j=o=>r.fulfill({json:o,headers:{'access-control-allow-origin':'*'}});
 if(u.host==='api.gbif.org'){if(down)return r.abort();if(u.pathname.includes('/dataset/'))return j({title:'Jeu test',doi:'10.1/x'});A.equal(u.searchParams.get('license'),'CC_BY_4_0');const f=u.searchParams.get('facet');return j({facets:[{counts:f==='year'?[{name:'2019',count:9},{name:'2021',count:2}]:f==='datasetKey'?[{name:'k',count:1}]:F}]})}
-if(u.host==='geo.api.gouv.fr')return j(u.searchParams.has('nom')?[{nom:'Moussan',centre:{coordinates:[2.9583,43.2303]},departement:{nom:'Aude'}}]:sea?[]:[{nom:'Moussan',departement:{nom:'Aude'}}]);
+if(u.host==='geo.api.gouv.fr')return j(u.searchParams.has('nom')?[{nom:'Moussan',centre:{coordinates:[2.9583,43.2303]},departement:{nom:DEP[1],code:DEP[0]}}]:sea?[]:[{nom:'Moussan',departement:{nom:DEP[1],code:DEP[0]}}]);
 if(u.host==='api.met.no'){if(nowx)return r.abort();A(/^-?\d+\.\d{1,4}$/.test(u.searchParams.get('lat')));return j(MET())}
 return r.abort()});
 const Y=()=>p.evaluate(()=>document.getElementById('sheet').getBoundingClientRect().top);
@@ -24,6 +24,22 @@ await p.click('[data-m=hunt]');await p.click('.card:has-text("Sanglier")');await
 await p.goBack();A(!(await p.locator('#dlg').evaluate(d=>d.open)),'retour ferme');
 await p.locator('#info').click();await p.click('text=Qui a fourni');await p.waitForSelector('text=Jeu test');await p.click('#back');await p.waitForTimeout(200);A(!(await p.locator('#dlg').evaluate(d=>d.open)));
 A(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+// dates et règles
+const R=JSON.parse(require('fs').readFileSync('regles.json')),iso=/^20\d\d-\d\d-\d\d$/,src=x=>{A(x.sources.length&&x.sources.every(([t,u])=>t&&u.startsWith('https://')));A.match(x.verifie,iso)};
+const body=await p.evaluate(()=>document.documentElement.innerHTML);A(!/Cerf (&amp;|&|et) Truite/.test(body));A.equal(await p.title(),'Chasse & Pêche près de chez toi');
+const names=require('fs').readFileSync('app.js','utf8');for(const D of [R.chasse.national,...Object.values(R.chasse.dep),...Object.values(R.peche.dep)])for(const l of D.lignes)for(const n of (l.e||l[0]).split(', '))A(n==='*'||names.includes("'"+n+"'")||names.includes('"'+n+'"'),'nom inconnu : '+n);
+for(const D of [R.chasse.national,...Object.values(R.chasse.dep)]){src(D);for(const [e,a,b] of D.lignes){A(e);A(!a||iso.test(a)&&a<b,e+a+b);A.match(b,iso);A(b<=R.chasse.fin)}}
+for(const D of Object.values(R.peche.dep)){src(D);for(const l of D.lignes)for(const c of [l.c1,l.c2])if(Array.isArray(c))for(const [a,b] of c)A(iso.test(a)&&iso.test(b)&&a<b&&a.startsWith(D.annee))}
+const page=async(m,n)=>{await p.click('[data-m='+m+']');await p.click('#out .go:has-text("'+n+'")');await p.waitForTimeout(400);const t=await p.innerText('#body');await p.screenshot({path:O+m+DEP[0]+'.png'});await p.click('#back');await p.waitForTimeout(200);return t};
+await p.click('#bar');await p.waitForTimeout(500);
+t=await page('hunt','Dates de chasse');A(/Aude, saison 2026-2027/.test(t)&&/Source officielle/.test(t)&&/Vérifié le/.test(t)&&/Sanglier/.test(t)&&!/undefined|Invalid|NaN/.test(t));
+t=await page('fish','Règles de pêche');A(/Brochet/.test(t)&&/1re catégorie/.test(t)&&!/undefined|Invalid|NaN/.test(t));
+DEP=['99','Nulle-Part'];await p.reload();await p.waitForSelector('.card');await p.click('#bar');await p.waitForTimeout(500);
+t=await page('hunt','Dates de chasse');A(/pas encore vérifié/.test(t)&&/Bécasse/.test(t)&&!/Sanglier/.test(t));t=await page('fish','Règles de pêche');A(/règles nationales/.test(t));
+// date avancée : les vieilles dates ne doivent plus s'afficher
+{const c2=await b.newContext({viewport:{width:390,height:780}}),q=await c2.newPage();await q.clock.setFixedTime(new Date('2027-08-01T10:00:00Z'));DEP=['11','Aude'];await q.route(/^https?:/,r=>{const u=new URL(r.request().url());return u.host==='api.gbif.org'?r.fulfill({json:{facets:[{counts:F}]},headers:{'access-control-allow-origin':'*'}}):u.host==='geo.api.gouv.fr'?r.fulfill({json:[{nom:'Moussan',departement:{nom:'Aude',code:'11'}}],headers:{'access-control-allow-origin':'*'}}):r.abort()});
+await q.goto('file://'+process.cwd()+'/../index.html');await q.waitForTimeout(400);await q.mouse.click(120,200);await q.waitForSelector('.card');await q.click('#bar');await q.waitForTimeout(500);await q.click('#out .go:has-text("Dates de chasse")');const z=await q.innerText('#body');A(/ne sont plus à jour/.test(z)&&/dépassées/.test(z)&&!/Période ouverte|Ouvert en ce/.test(z));await c2.close()}
+await p.click('[data-m=hunt]');await p.reload();await p.waitForSelector('.card');
 // carte
 const L1=()=>p.evaluate(()=>[...document.querySelectorAll('#map img')].map(i=>decodeURIComponent(i.src)).join());
 await p.click('#view');await p.waitForTimeout(400);await p.screenshot({path:O+'e.png'});await p.click('.opt:has-text("Limites")');await p.waitForTimeout(600);A((await L1()).includes('PARCELLAIRE_EXPRESS&STYLE=PCI vecteur'));A.match(await p.innerText('#tip'),/droit de chasse/);await p.screenshot({path:O+'f.png'});
