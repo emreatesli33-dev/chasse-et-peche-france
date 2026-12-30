@@ -47,7 +47,7 @@ h3{font-size:25px;margin:22px 0 10px;color:var(--mode)}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
 .card img.ok{opacity:1}
 .card b{position:absolute;inset:auto 0 0;padding:34px 12px 10px;color:#fff;font:700 25px/1.02 "Barlow Condensed","Arial Narrow",sans-serif;background:linear-gradient(#0000,#000c)}
-.fish .card{aspect-ratio:3/2}.card.top img{object-position:50% 0}
+.fish .card{aspect-ratio:3/2}.fish .card:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:2/1}.card.top img{object-position:50% 0}
 .wait{aspect-ratio:1/1.02;border-radius:18px;background:var(--moss);animation:w 1s infinite alternate}@keyframes w{to{opacity:.45}}
 .note{background:var(--moss);border-radius:16px;padding:14px 16px;margin:18px 0 0}
 dialog{border:0;padding:0;margin:0 auto;width:100%;max-width:640px;height:100dvh;max-height:none;background:#fff;color:inherit;overflow-y:auto;overscroll-behavior:contain}

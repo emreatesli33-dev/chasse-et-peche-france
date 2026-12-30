@@ -83,7 +83,7 @@ function draw(){
   for(const g of new Set(rows.map(x=>x.g))){
     out.append(el('h3','',g));const box=el('div','grid');
     for(const x of rows.filter(x=>x.g===g).sort((a,b)=>b.c-a.c)){
-      const b=el('button',x.n==='Perdrix grise'?'card top':'card'),p=PHOTO[x.s[0]];
+      const b=el('button',['Perdrix grise','Sandre'].includes(x.n)?'card top':'card'),p=PHOTO[x.s[0]];
       if(p){const i=el('img');i.alt='';i.loading='lazy';i.decoding='async';i.onload=()=>i.classList.add('ok');i.onerror=()=>i.remove();i.src=p.u;b.append(i)}
       b.append(el('b','',x.n));b.onclick=()=>detail(x);box.append(b)}
     out.append(box)}
