@@ -28,7 +28,7 @@ A(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 const R=JSON.parse(require('fs').readFileSync('regles.json')),iso=/^20\d\d-\d\d-\d\d$/,src=x=>{A(x.sources.length&&x.sources.every(([t,u])=>t&&u.startsWith('https://')));A.match(x.verifie,iso)};
 const body=await p.evaluate(()=>document.documentElement.innerHTML);A(!/Cerf (&amp;|&|et) Truite/.test(body));A.equal(await p.title(),'Chasse & Pêche près de chez toi');
 const names=require('fs').readFileSync('app.js','utf8');for(const D of [R.chasse.national,...Object.values(R.chasse.dep),...Object.values(R.peche.dep)])for(const l of D.lignes)for(const n of (l.e||l[0]).split(', '))A(n==='*'||names.includes("'"+n+"'")||names.includes('"'+n+'"'),'nom inconnu : '+n);
-for(const D of [R.chasse.national,...Object.values(R.chasse.dep)]){src(D);for(const [e,a,b] of D.lignes){A(e);A(!a||iso.test(a)&&a<b,e+a+b);A.match(b,iso);A(b<=R.chasse.fin)}}
+for(const D of [R.chasse.national,...Object.values(R.chasse.dep)]){src(D);for(const [e,a,b] of D.lignes){A(e);A(!a||iso.test(a)&&a<=b,e+a+b);A.match(b,iso);A(b<=R.chasse.fin)}}
 for(const D of Object.values(R.peche.dep)){src(D);for(const l of D.lignes)for(const c of [l.c1,l.c2])if(Array.isArray(c))for(const [a,b] of c)A(iso.test(a)&&iso.test(b)&&a<b&&a.startsWith(D.annee))}
 const page=async(m,n)=>{await p.click('[data-m='+m+']');await p.click('#out .go:has-text("'+n+'")');await p.waitForTimeout(400);const t=await p.innerText('#body');await p.screenshot({path:O+m+DEP[0]+'.png'});await p.click('#back');await p.waitForTimeout(200);return t};
 await p.click('#bar');await p.waitForTimeout(500);
@@ -56,4 +56,13 @@ nowx=true;await p.reload();await p.waitForSelector('text=Météo indisponible');
 await p.click('#bar');await p.waitForTimeout(500);if(await Y()<half-50){await p.click('#bar');await p.waitForTimeout(500)}
 sea=true;await p.touchscreen.tap(120,200);await p.waitForSelector('text=En mer');
 down=true;await p.touchscreen.tap(150,220);await p.waitForSelector('text=Pas de réponse');down=false;sea=false;await p.click('text=Réessayer');await p.waitForSelector('text=Sanglier');
+// hors ligne : vrai serveur local, réseau coupé ensuite
+{const h=require('http').createServer((q,r)=>{const f='..'+(q.url.split('?')[0]==='/'?'/index.html':q.url.split('?')[0]);try{const b=require('fs').readFileSync(f);r.setHeader('content-type',f.endsWith('js')?'text/javascript':f.endsWith('json')?'application/json':f.endsWith('png')?'image/png':'text/html');r.end(b)}catch{r.statusCode=404;r.end()}});
+await new Promise(f=>h.listen(0,f));const c3=await b.newContext({viewport:{width:390,height:780}}),px=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==','base64');
+await c3.route(u=>u.hostname!=='localhost',r=>{const u=new URL(r.request().url()),H={'access-control-allow-origin':'*'};if(u.host==='api.gbif.org')return r.fulfill({json:{facets:[{counts:F}]},headers:H});if(u.host==='geo.api.gouv.fr')return r.fulfill({json:[{nom:'Moussan',departement:{nom:'Aude',code:'11'}}],headers:H});if(u.host==='api.met.no')return r.fulfill({json:MET(),headers:H});if(u.host==='data.geopf.fr')return r.fulfill({body:px,contentType:'image/png',headers:H});return r.abort()});
+const q=await c3.newPage(),U='http://localhost:'+h.address().port+'/';await q.goto(U);await q.evaluate(()=>navigator.serviceWorker.ready);await q.waitForFunction(()=>navigator.serviceWorker.controller);await q.waitForTimeout(300);
+await q.mouse.click(120,200);await q.waitForSelector('.card');await q.waitForSelector('text=12 °C');await q.waitForTimeout(1500);
+await c3.unroute(()=>true).catch(()=>{});await c3.unrouteAll();await c3.setOffline(true);await new Promise(f=>{h.close(f);h.closeAllConnections()});
+await q.goto(U+'?v=9');await q.waitForSelector('.card');await q.waitForSelector('text=Pas de réseau');await q.waitForSelector('text=12 °C');A.match(await q.innerText('#place'),/Moussan/);
+A(await q.evaluate(async()=>(await (await caches.open('images-1')).keys()).length>0),'tuiles gardées');await c3.close()}
 A.deepEqual(errs,[]);console.log('OK');await b.close()})().catch(e=>{console.error(e);process.exit(1)});

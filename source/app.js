@@ -63,7 +63,7 @@ const count=(facets,names)=>facets.reduce((n,c)=>n+(names.some(s=>c.name===s||c.
 function show(){ // cadre la zone dans la partie visible, au-dessus du panneau
   const wide=innerWidth>=900;map.flyToBounds(ring.getBounds(),{duration:.7,paddingTopLeft:[wide?470:20,90],paddingBottomRight:[20,wide?20:sheet.offsetHeight-stops()[1]+16]})}
 async function pick(ll,r=8){
-  pt=L.latLng(ll);km=r;const me=++run;found=null;commune=null;$('hits').replaceChildren();navigator.vibrate?.(12);
+  pt=L.latLng(ll);pt=L.latLng(+pt.lat.toFixed(5),+pt.lng.toFixed(5));km=r;const me=++run;found=null;commune=null;$('hits').replaceChildren();navigator.vibrate?.(12);
   ring?.remove();pin?.remove();
   ring=L.circle(pt,{radius:km*1000,color:'#fff',weight:5,fillColor:'#f5b700',fillOpacity:.2,interactive:false}).addTo(map);
   pin=L.marker(pt,{icon:L.divIcon({className:'pin'}),interactive:false}).addTo(map);
@@ -75,10 +75,10 @@ async function pick(ll,r=8){
       get('https://geo.api.gouv.fr/communes?lat='+pt.lat+'&lon='+pt.lng+'&fields=nom,code,departement').catch(()=>undefined)]);
     if(me!==run)return;
     found=g.facets?.[0]?.counts||[];commune=c===undefined?undefined:c[0]||null;draw();
-    try{localStorage.setItem('cp-last',JSON.stringify([pt.lat,pt.lng]))}catch{}
+    try{localStorage.setItem('cp-last',JSON.stringify([pt.lat,pt.lng]));localStorage.setItem('cp-vus',JSON.stringify([{n:$('place').textContent,a:pt.lat,o:pt.lng},...seen().filter(c=>c.n!==$('place').textContent)].slice(0,6)))}catch{}
   }catch{
     if(me!==run)return;
-    $('place').textContent='Pas de réponse';$('sub').textContent='Vérifiez votre connexion internet.';
+    $('place').textContent='Pas de réponse';$('sub').textContent=navigator.onLine?'Vérifiez votre connexion internet.':"Pas de réseau, et cet endroit n'a pas été gardé.";
     const b=el('button','go','Réessayer');b.onclick=()=>pick(pt,km);$('out').replaceChildren(b)}
 }
 const dep=()=>commune?.departement?.nom;
@@ -90,8 +90,8 @@ const today=()=>dayKey(new Date());
 const day=(s,y)=>new Date(s+'T12:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'long',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).replace(/^1 /,'1er ');
 const span=(a,b)=>'Du '+day(a,a.slice(0,4)!==b.slice(0,4))+' au '+day(b,1);
 // état du jour à partir des périodes [début, fin, remarque]
-function state(ps){const t=today(),on=ps.find(p=>(!p[0]||p[0]<=t)&&t<=p[1]),nx=ps.filter(p=>p[0]>t).sort((a,b)=>a[0]<b[0]?-1:1)[0];
-  return on?['Ouvert en ce moment',1]:nx?['Fermé, ouvre le '+day(nx[0],1),0]:['Fermé depuis le '+day(ps.map(p=>p[1]).sort().at(-1),1),0]}
+function state(ps,cond){const t=today(),on=ps.find(p=>(!p[0]||p[0]<=t)&&t<=p[1]),nx=ps.filter(p=>p[0]>t).sort((a,b)=>a[0]<b[0]?-1:1)[0];
+  return on?[on[2]||cond?'Période ouverte, sous conditions':'Période ouverte',1]:nx?['Fermé, ouvre le '+day(nx[0],1),0]:['Fermé depuis le '+day(ps.map(p=>p[1]).sort().pop(),1),0]}
 const flag=([t,on])=>el('span','flag'+(on?' on':''),t);
 // lignes du département d'abord, dates nationales pour les oiseaux que l'arrêté ne cite pas
 function huntRows(n){const has=(l,x)=>x[0].split(', ').includes(n),c=R.chasse,D=c.dep[depCode()],own=D?D.lignes.filter(x=>has(0,x)):[],l=own.length?own:c.national.lignes.filter(x=>has(0,x)).map(x=>[x[0],x[1]||D?.general[0]||'',x[2],x[3]]);
@@ -99,9 +99,9 @@ function huntRows(n){const has=(l,x)=>x[0].split(', ').includes(n),c=R.chasse,D=
 const oldHunt=()=>today()>R.chasse.fin;
 function huntRow(n,title){const {ps,nat}=huntRows(n);if(!ps.length)return null;const r=el('div','row'),t=today(),live=ps.filter(p=>p[1]>=t);r.append(el('b','',title||n));
   if(oldHunt()){r.append(el('span','','Dates de la saison '+R.chasse.saison+', dépassées.'));return r}
-  r.append(flag(state(ps)));
-  for(const p of live){r.append(el('span','',p[0]?span(p[0],p[1]):"De l'ouverture générale au "+day(p[1],1)));if(p[2])r.append(el('span','small',p[2]))}
-  if(!live.length&&ps.at(-1)[2])r.append(el('span','small',ps.at(-1)[2]));
+  const D=R.chasse.dep[depCode()];r.append(flag(state(ps,!D||D.regles.length)));
+  for(const p of live){r.append(el('span','',p[0]===p[1]?'Le '+day(p[0],1):p[0]?span(p[0],p[1]):"De l'ouverture générale au "+day(p[1],1)));if(p[2])r.append(el('span','small',p[2]))}
+  if(!live.length&&ps[ps.length-1][2])r.append(el('span','small',ps[ps.length-1][2]));
   return r}
 function sources(box,l,v){box.append(el('h3','','Source officielle'));for(const [t,u] of l)box.append(link(t,u,'go alt'));box.append(el('p','small','Vérifié le '+day(v,1)+'. Le texte officiel compte plus que ce résumé.'))}
 function huntPage(){
@@ -154,6 +154,7 @@ function draw(){
   const rows=(hunt?(sea?[]:HUNT):FISH).map(([g,n,s,r])=>({g,n,s,r,c:count(found,s)})).filter(x=>x.c);
   $('sub').textContent=(rows.length?rows.length+(hunt?' gibiers':' poissons')+' à moins de ':'Rien de signalé à moins de ')+km+' km';
   if(rows.length===1)$('sub').textContent='1 '+(hunt?'gibier':'poisson')+' à moins de '+km+' km';
+  if(!navigator.onLine)out.append(el('p','note','Pas de réseau. Voici ce que le téléphone a gardé de votre dernière visite ici.'));
   const w=el('button');w.id='wx';w.onclick=weatherPage;out.append(w);wxBox();
   if(sea&&hunt)out.append(el('p','note','Ce point est en mer ou hors de France. Appuyez sur Pêche, ou touchez la terre.'));
   if(rows.length&&dep())out.append(rules());
@@ -184,10 +185,10 @@ const wind=o=>o.wind_speed<1.6?force(o.wind_speed):force(o.wind_speed)+', '+kmh(
 const sky=c=>!c?'':/thunder/.test(c)?'Orages':/snow/.test(c)?'Neige':/sleet/.test(c)?'Pluie et neige':/heavyrain/.test(c)?'Forte pluie':/lightrain/.test(c)?'Petite pluie':/rain/.test(c)?'Pluie':/fog/.test(c)?'Brouillard':/^cloudy/.test(c)?'Ciel couvert':/partly/.test(c)?'Soleil et nuages':'Beau temps';
 let wx=null;
 async function weather(me){wx=null;
-  try{const r=await get('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+pt.lat.toFixed(3)+'&lon='+pt.lng.toFixed(3));if(me!==run)return;wx=r.properties.timeseries.map(x=>({t:new Date(x.time),...x.data}))}
+  try{const r=await get('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+pt.lat.toFixed(3)+'&lon='+pt.lng.toFixed(3));if(me!==run)return;wx=r.properties.timeseries.map(x=>({t:new Date(x.time),...x.data}));wx.at=new Date(r.properties.meta?.updated_at||wx[0].t);if(wx.length&&+wx[wx.length-1].t<Date.now()-216e5)wx=false}
   catch{if(me!==run)return;wx=false}
   wxBox()}
-const now=()=>wx.filter(x=>x.t<=Date.now()+18e5).at(-1)||wx[0];
+const now=()=>wx.filter(x=>x.t<=Date.now()+18e5).pop()||wx[0];
 function wxBox(){const b=$('wx');if(!b)return;b.replaceChildren();
   if(wx===null)return b.append(el('b','','Météo'),'On cherche…');
   if(!wx||!wx.length)return b.append(el('b','','Météo indisponible'),'Touchez pour réessayer.');
@@ -201,6 +202,7 @@ function weatherPage(){
   const part=a=>{const w=a.reduce((m,x)=>x.instant.details.wind_speed>m.wind_speed?x.instant.details:m,a[0].instant.details),T=a.map(x=>x.instant.details.air_temperature),lo=Math.round(Math.min(...T)),hi=Math.round(Math.max(...T));return [lo===hi?lo+' °C':'De '+lo+' à '+hi+' °C',wet(rain(a)),wind(w)]};
   const sb=el('div','sun');for(const [a,d] of [['Lever du soleil',up],['Coucher du soleil',dn]]){const p=el('p','',a);p.append(el('b','',hm(d)));sb.append(p)}
   box.append(h,el('p','',$('place').textContent),el('p','big',Math.round(o.air_temperature)+' °C, '+sky((n.next_1_hours||n.next_6_hours)?.summary.symbol_code).toLowerCase()),el('p','',wind(o)+'.'),sb);
+  if(Date.now()-wx.at>864e5)box.append(el('p','note','Prévision ancienne, du '+wx.at.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+'. Elle peut être fausse.'));
   if(o.wind_speed>=10.8)box.append(el('p','note',"Vent fort : attention aux arbres et aux branches, et au bord de l'eau."));
   const hour=x=>+x.t.toLocaleTimeString('en-GB',{timeZone:zone(),hour:'2-digit'}).slice(0,2),days=new Map;for(const x of wx){const k=dayKey(x.t);days.has(k)||days.set(k,[]);days.get(k).push(x)}
   let i=0;for(const [k,a] of days){if(k<today||i>6)continue;const nm=new Date(k+'T12:00Z').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}),t=(k===today?"Aujourd'hui, ":i===1?'Demain, ':'')+nm;
@@ -214,8 +216,9 @@ function weatherPage(){
 // --- mes coins : gardés sur ce téléphone seulement
 const coins=()=>{try{const a=JSON.parse(localStorage.getItem('cp-coins'));return Array.isArray(a)?a:[]}catch{return []}};
 const keep=a=>{try{localStorage.setItem('cp-coins',JSON.stringify(a));return true}catch{return false}};
+const seen=()=>{try{const a=JSON.parse(localStorage.getItem('cp-vus'));return Array.isArray(a)?a:[]}catch{return []}};
 let marks=L.layerGroup().addTo(map);
-function showCoins(){marks.clearLayers();for(const c of coins())L.marker([c.a,c.o],{icon:L.divIcon({className:'coin'}),title:c.n,alt:c.n}).on('click',()=>pick([c.a,c.o])).addTo(marks);$('mine').hidden=!!pt||!coins().length}
+function showCoins(){marks.clearLayers();for(const c of coins())L.marker([c.a,c.o],{icon:L.divIcon({className:'coin'}),title:c.n,alt:c.n}).on('click',()=>pick([c.a,c.o])).addTo(marks);$('mine').hidden=!!pt||!(coins().length||seen().length)}
 function coinsPage(){
   const box=el('div','in'),h=el('h2','','Mes coins');h.id='dt';box.append(h);const said=el('p','note','');said.hidden=true;said.setAttribute('role','status');
   if(pt){const i=el('input');i.id='nm';i.maxLength=40;i.value=$('place').textContent==='Pas de réponse'?'':$('place').textContent;i.setAttribute('aria-label','Nom du coin');const b=el('button','go',"Garder l'endroit affiché");
@@ -225,7 +228,8 @@ function coinsPage(){
   function list(){const a=coins();l.replaceChildren(el('h3','',a.length?'Mes endroits':'Aucun endroit gardé pour le moment'));
     a.forEach((c,k)=>{const r=el('div','two'),g=el('button','go',c.n),x=el('button','go del','Effacer');g.onclick=()=>{history.back();pick([c.a,c.o])};
       x.onclick=()=>{if(x.dataset.sure){keep(coins().filter((_,j)=>j!==k));list()}else{x.dataset.sure=1;x.textContent='Vraiment ?'}};r.append(g,x);l.append(r)});showCoins()}
-  list();open(box)}
+  list();const v=seen();if(v.length){box.append(el('h3','','Derniers endroits vus'),el('p','',"Vous pouvez les revoir même sans réseau."));for(const c of v){const b=el('button','go alt',c.n);b.onclick=()=>{history.back();pick([c.a,c.o])};box.append(b)}}
+  open(box)}
 $('mine').onclick=coinsPage;
 
 // --- fiche : le bouton retour du téléphone la ferme aussi
@@ -239,7 +243,7 @@ async function detail(x){
   const when=el('p','big','On cherche la date…');
   box.append(h,when,el('p','',x.c+(x.c>1?' signalements':' signalement')+' depuis 2015, à moins de '+km+' km.'));
   if(x.r)box.append(el('p','note',x.r));
-  if(dep()){const r=(mode==='hunt'?huntRow:fishRow)(x.n,mode==='hunt'?'Période de chasse':'Règles de pêche');if(r){r.classList.add('note');box.append(r)}box.append(rules())}
+  if(dep()){const r=(mode==='hunt'?huntRow:fishRow)(x.n,mode==='hunt'?'Période de chasse':'Règles de pêche');if(r){r.classList.add('note');const D=mode==='hunt'&&!oldHunt()&&R.chasse.dep[depCode()];if(D)for(const t of D.regles)r.append(el('span','small',t));box.append(r)}box.append(rules())}
   box.append(el('p','note',"Voir un animal ici ne donne pas le droit de le "+(mode==='hunt'?'chasser.':'pêcher.')));
   if(p){const c=el('p','small','Photo : ');c.append(link(p.a,p.p),', '+p.l);box.append(c)}
   open(ph,box);
@@ -272,5 +276,6 @@ async function search(){const q=$('q').value.trim(),me=++sn;if(q.length<2)return
 $('q').oninput=()=>{clearTimeout(t);t=setTimeout(search,250)};
 $('top').onsubmit=e=>{e.preventDefault();clearTimeout(t);search()};
 snap(1);draw();showCoins();
+if(location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').catch(()=>{});
 try{const l=JSON.parse(localStorage.getItem('cp-last'));if(l)pick(l)}catch{}
 }
