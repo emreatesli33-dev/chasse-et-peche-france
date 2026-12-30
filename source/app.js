@@ -22,7 +22,7 @@ const $=i=>document.getElementById(i), GB='https://api.gbif.org/v1/occurrence/se
 let mode='hunt';try{if(localStorage.getItem('cp-mode')==='fish')mode='fish'}catch{}
 let pt=null,km=8,found=null,commune=null,run=0,ring,pin;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=fr(x);return e};
-const fr=x=>String(x).replace(/ (?=[:;?!»])/g,'\u00a0').replace(/« /g,'«\u00a0'); // jamais un « : » ou un « » » seul au début d'une ligne
+const fr=x=>String(x).replace(/ (?=[:;?!»])/g,'\u00a0').replace(/« /g,'«\u00a0').replace(/(\d) (?=(?:km\/h|km|mm|cm|m|°C|h)(?![\wà-ü]))/g,'$1\u00a0').replace(/(^|\D)1 (?=(?:janv|févr|mars|avr|mai|juin|juil|août|sept|oct|nov|déc))/g,'$11er '); // jamais un « : » ou un « » » seul au début d'une ligne
 const link=(t,h,c)=>{const a=el('a',c,t);a.href=h;a.target='_blank';a.rel='noopener';return a};
 // une réponse gardée par sw.js porte l'heure où elle a été reçue
 const AGE=new WeakMap,get=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error(r.status);const j=await r.json(),t=+r.headers.get('x-garde');if(t&&j&&typeof j==='object')AGE.set(j,t);return j};
@@ -374,7 +374,7 @@ const dayKey=d=>d.toLocaleDateString('sv-SE',{timeZone:zone()});
 function sun(day,la,lo){const r=Math.PI/180,n=Math.round(Date.parse(day+'T12:00Z')/864e5-10957.5),j=n-lo/360,M=(357.5291+.98560028*j)%360,C=1.9148*Math.sin(M*r)+.02*Math.sin(2*M*r)+.0003*Math.sin(3*M*r),l=(M+C+282.9372)%360,
   t=j+.0053*Math.sin(M*r)-.0069*Math.sin(2*l*r),sd=Math.sin(l*r)*Math.sin(23.44*r),w=(Math.sin(-.833*r)-Math.sin(la*r)*sd)/(Math.cos(la*r)*Math.cos(Math.asin(sd)));
   if(Math.abs(w)>1)return [];const H=Math.acos(w)/r/360,ms=x=>new Date((x+10957.5)*864e5);return [ms(t-H),ms(t+H)]}
-const kmh=v=>Math.round(v*3.6/5)*5,force=v=>v<1.6?'Presque pas de vent':v<5.5?'Vent léger':v<10.8?'Vent moyen':v<17.2?'Vent fort':'Vent très fort';
+const kmh=v=>Math.round(v*3.6/5)*5,gale=v=>v<1.6?0:kmh(v)<20?1:kmh(v)<40?2:kmh(v)<60?3:4,force=v=>['Presque pas de vent','Vent léger','Vent moyen','Vent fort','Vent très fort'][gale(v)]; // le mot suit toujours le chiffre affiché
 const SIDE=['du nord','du nord-est',"de l'est",'du sud-est','du sud','du sud-ouest',"de l'ouest",'du nord-ouest'];
 const wind=o=>o.wind_speed<1.6?force(o.wind_speed):force(o.wind_speed)+', '+kmh(o.wind_speed)+' km/h, vient '+SIDE[Math.round(o.wind_from_direction/45)%8];
 const sky=c=>!c?'':/thunder/.test(c)?'Orages':/snow/.test(c)?'Neige':/sleet/.test(c)?'Pluie et neige':/heavyrain/.test(c)?'Forte pluie':/lightrain/.test(c)?'Petite pluie':/rain/.test(c)?'Pluie':/fog/.test(c)?'Brouillard':/^cloudy/.test(c)?'Ciel couvert':/partly/.test(c)?/night/.test(c)?'Quelques nuages':'Soleil et nuages':/night/.test(c)?'Ciel dégagé':'Beau temps';
@@ -389,7 +389,7 @@ function wxBox(){tipBox();const b=$('wx');if(!b)return;b.replaceChildren();
   if(!wx||!wx.length)return b.append(el('b','','Météo indisponible'),'Touchez pour réessayer.');
   const n=now(),o=n.instant.details;b.append(el('b','',Math.round(o.air_temperature)+' °C, '+sky((n.next_1_hours||n.next_6_hours)?.summary.symbol_code).toLowerCase()),o.wind_speed<1.6?force(0):force(o.wind_speed)+', '+SIDE[Math.round(o.wind_from_direction/45)%8]);if(wx.old||Date.now()-wx.at>432e5)b.append(el('span','small','Prévision du '+day(dayKey(wx.at))))}
 function rain(a){let s=0,end=0;for(const x of a){if(x.t<end)continue;const k=x.next_1_hours?1:6,p=x['next_'+k+'_hours'];if(p){s+=p.details.precipitation_amount;end=+x.t+k*36e5}}return s}
-const wet=v=>v<.2?'Pas de pluie':v<2?'Un peu de pluie':v<10?'Pluie ('+Math.round(v)+' mm)':'Beaucoup de pluie ('+Math.round(v)+' mm)';
+const wet=v=>v<.2?'Pas de pluie':v<4?'Un peu de pluie'+(v>=1?' ('+Math.round(v)+' mm)':''):v<10?'Pluie ('+Math.round(v)+' mm)':'Beaucoup de pluie ('+Math.round(v)+' mm)';
 function weatherPage(){
   if(!wx){if(wx===false){wx=null;wxBox();weather(run)}return}
   const box=el('div','in'),h=el('h2','','Météo');h.id='dt';const n=now(),o=n.instant.details,today=dayKey(new Date()),[up,dn]=sun(today,pt.lat,pt.lng);
@@ -398,7 +398,7 @@ function weatherPage(){
   const sb=el('div','sun');for(const [a,d] of [['Lever du soleil',up],['Coucher du soleil',dn]]){const p=el('p','',a);p.append(el('b','',hm(d)));sb.append(p)}
   box.append(h,el('p','',$('place').textContent),el('p','big',Math.round(o.air_temperature)+' °C, '+sky((n.next_1_hours||n.next_6_hours)?.summary.symbol_code).toLowerCase()),el('p','',wind(o)+'.'),sb);
   if(Date.now()-wx.at>864e5)box.append(el('p','note','Prévision ancienne, du '+wx.at.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+'. Elle peut être fausse.'));
-  if(o.wind_speed>=10.8)box.append(el('p','note',"Vent fort : attention aux arbres et aux branches, et au bord de l'eau."));
+  if(gale(o.wind_speed)>2)box.append(el('p','note',"Vent fort : attention aux arbres et aux branches, et au bord de l'eau."));
   const hour=x=>+x.t.toLocaleTimeString('en-GB',{timeZone:zone(),hour:'2-digit'}).slice(0,2),days=new Map;for(const x of wx){const k=dayKey(x.t);days.has(k)||days.set(k,[]);days.get(k).push(x)}
   let i=0;for(const [k,a] of days){if(k<today||i>6)continue;const nm=new Date(k+'T12:00Z').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}),t=(k===today?"Aujourd'hui, ":i===1?'Demain, ':'')+nm;
     if(i<2){box.append(el('h3','',t[0].toUpperCase()+t.slice(1)));for(const [p,f,g] of [['Nuit',0,6],['Matin',6,12],['Après-midi',12,18],['Soir',18,24]]){const q=a.filter(x=>hour(x)>=f&&hour(x)<g);if(q.length>1||q.length&&k!==today)box.append(line(p,...part(q)))}
@@ -515,7 +515,7 @@ const flow=d=>d>=3?'Ça monte : + '+d+' cm en 24 h':d<=-3?'Ça baisse : '+Math.a
 async function studyCoin(c,date){
   const la=(+c.a).toFixed(3),lo=(+c.o).toFixed(3),p=new URLSearchParams({geoDistance:(+c.a).toFixed(4)+','+(+c.o).toFixed(4)+',8km',country:'FR',license:'CC_BY_4_0',year:'2015,'+YEAR,phylumKey:44,limit:0,facet:'scientificName',facetLimit:1000});
   const [g,co,w,h]=await Promise.all([get(GB+'?'+p).catch(()=>0),get('https://geo.api.gouv.fr/communes?lat='+(+c.a).toFixed(5)+'&lon='+(+c.o).toFixed(5)+'&fields=nom,code,departement').catch(()=>0),get('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+la+'&lon='+lo).catch(()=>0),mode==='fish'?river(c.a,c.o).catch(()=>null):null]);
-  const r={...c,F:g?.facets?.[0]?.counts||[],com:co?.[0]||null,h,why:[],bad:[],pts:0};
+  const r={...c,F:g?.facets?.[0]?.counts||[],com:co?.[0]||null,h,why:[],mid:[],bad:[],pts:0};
   asIf(r,date,()=>{
     // ouvert ou fermé, ce jour-là
     const sp=(mode==='hunt'?HUNT:FISH).map(([g,n,s])=>({g,n,s,c:count(r.F,s)})).filter(x=>x.c),B=dep()?sp.map(badge).filter(Boolean):[];
@@ -525,10 +525,10 @@ async function studyCoin(c,date){
     const [u,v]=sun(date,c.a,c.o),o=(mode==='hunt'?60:30)*6e4,A=(w?.properties?.timeseries||[]).map(x=>({t:new Date(x.time),...x.data})).filter(x=>u&&x.t>=+u-o-36e5&&x.t<=+v+o);
     if(A.length){const d=A.map(x=>x.instant.details),c=A.map(x=>(x.next_1_hours||x.next_6_hours)?.summary.symbol_code||'');r.wx={wind:Math.max(...d.map(x=>x.wind_speed)),mm:rain(A),lo:Math.round(Math.min(...d.map(x=>x.air_temperature))),hi:Math.round(Math.max(...d.map(x=>x.air_temperature))),storm:c.some(x=>/thunder/.test(x)),fog:c.some(x=>/fog/.test(x))}}
   });
-  const W=r.wx,say=(p,t)=>{r.pts+=p;(p<0?r.bad:r.why).push(t)};
-  if(r.open===0)r.stop='tout y est fermé ce jour-là';else if(W?.storm)r.stop='orage prévu';else if(W?.wind>=17.2)r.stop='vent très fort prévu';else if(h?.d>=30)r.stop='l\'eau monte vite';
-  if(W){if(W.wind<5.5)say(2,'vent léger');else if(W.wind<10.8)say(0,'vent moyen');else say(-3,'vent fort');
-    if(W.mm<.5)say(2,'pas de pluie');else if(W.mm<4)say(0,'un peu de pluie');else say(-2,'pluie');if(W.fog)say(-1,'brouillard possible')}
+  const W=r.wx,say=(p,t)=>{r.pts+=p;(p<0?r.bad:r.why).push(t);if(!p)r.mid.push(t)};
+  if(r.open===0)r.stop='tout y est fermé ce jour-là';else if(W?.storm)r.stop='orage prévu';else if(W&&gale(W.wind)>3)r.stop='vent très fort prévu';else if(h?.d>=30)r.stop='l\'eau monte vite';
+  if(W){if(gale(W.wind)<2)say(2,'vent léger');else if(gale(W.wind)<3)say(0,'vent moyen');else say(-3,'vent fort');
+    if(W.mm<.2)say(2,'pas de pluie');else if(W.mm<4)say(0,'un peu de pluie');else say(-2,'pluie');if(W.fog)say(-1,'brouillard possible')}
   if(h){if(h.d>=3)say(-2,'eau qui monte');else say(1,h.d<=-3?'eau qui baisse':'niveau d\'eau stable')}
   if(r.open)r.pts+=Math.min(1,r.open/20);
   return r}
@@ -539,14 +539,15 @@ function satPage(back){
   const T=el('div','pickd');for(const [n,w] of [['Samedi',6],['Dimanche',0]]){const b=el('button','',n),k=nextDay(w);b.append(el('span','',day(k)));b.setAttribute('aria-pressed',w===6);b.onclick=()=>{date=k;for(const o of T.children)o.setAttribute('aria-pressed',o===b);go()};T.append(b)}
   box.append(T,out);back===1?$('body').replaceChildren(box):open(box);
   async function go(){const me=++turn;out.replaceChildren(el('p','note','Je regarde '+(C.length>1?'vos '+C.length+' coins':'votre coin')+'…'));
-    const A=[];for(let k=0;k<C.length;k+=4){A.push(...await Promise.all(C.slice(k,k+4).map(c=>studyCoin(c,date).catch(()=>({...c,why:[],bad:[],pts:-9,fail:1})))));if(me!==turn)return;if(A.length<C.length)out.firstChild.textContent='Je regarde vos coins… '+A.length+' sur '+C.length}
+    const A=[];for(let k=0;k<C.length;k+=4){A.push(...await Promise.all(C.slice(k,k+4).map(c=>studyCoin(c,date).catch(()=>({...c,why:[],mid:[],bad:[],pts:-9,fail:1})))));if(me!==turn)return;if(A.length<C.length)out.firstChild.textContent='Je regarde vos coins… '+A.length+' sur '+C.length}
     const known=r=>r.wx||r.open!=null,ok=A.filter(r=>!r.stop&&known(r)&&r.wx).sort((a,b)=>b.pts-a.pts),best=ok[0],cap=s=>s?s[0].toUpperCase()+s.slice(1):s;out.replaceChildren();
     if(A.every(r=>!known(r))){const b=el('button','go','Réessayer');b.onclick=go;out.append(el('p','note',navigator.onLine?'Pas de réponse. Réessayez dans un moment.':'Pas de réseau : je ne peux pas comparer vos coins maintenant.'),b);return}
     const N=new Date(date+'T12:00Z').toLocaleDateString('fr-FR',{weekday:'long',timeZone:'UTC'}),d=el('div','best'+(best&&best.pts>=0?'':' none'));
-    if(best&&best.pts>=0){const same=ok.length>1&&ok[1].pts===best.pts,vs=ok[1]&&!same?ok[1]:null;
+    if(best&&best.pts>=0){const same=ok.length>1&&ok[1].pts===best.pts,vs=ok[1]&&!same?ok[1]:null,less=vs?[...vs.bad,...vs.mid].filter(x=>!best.why.includes(x)&&!best.bad.includes(x)):[];
+      if(vs&&!less.length&&vs.open<best.open)less.push('moins d\'espèces ouvertes');
       d.append(el('span','',cap(N)+', allez plutôt à'),el('b','',best.n),el('p','',cap(best.why.join(', '))+'.'));
       if(best.bad.length)d.append(el('p','','Mais attention : '+best.bad.join(', ')+'.'));
-      if(vs)d.append(el('p','','À '+vs.n+', c\'est moins bien'+(vs.bad.length?' : '+vs.bad.join(', '):vs.why.length?' : '+vs.why.join(', '):'')+'.'));else if(same)d.append(el('p','',ok[1].n+' se vaut. Prenez le plus près.'));
+      if(vs)d.append(el('p','','À '+vs.n+', c\'est moins bien'+(less.length?' : '+less.join(', '):'')+'.'));else if(same)d.append(el('p','',ok[1].n+' se vaut. Prenez le plus près.'));
       const b=el('button','go','Voir ce coin');b.onclick=()=>{history.back();setTimeout(()=>pick([best.a,best.o]),60)};d.append(b)}
     else d.append(el('span','',cap(N)),el('b','',best?'Rien de bon ce jour-là':'Aucun coin conseillé'),el('p','',best?'Le moins mauvais : '+best.n+'. '+cap(best.bad.join(', '))+'.':'Regardez pourquoi ci-dessous.'));
     out.append(d,el('h3','','Vos coins'));

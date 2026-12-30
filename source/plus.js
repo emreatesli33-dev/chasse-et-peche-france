@@ -12,8 +12,8 @@ function windHour(x,prev,next,side){
   const o=x.instant.details,w=o.wind_speed,to=(o.wind_from_direction+180)%360,turn=Math.max(0,...[prev,next].filter(Boolean).map(p=>gap(p.instant.details.wind_from_direction,o.wind_from_direction))),mm=x.next_1_hours?.details.precipitation_amount||0,sym=(x.next_1_hours||x.next_6_hours)?.summary.symbol_code||'';
   const r={t:x.t,w,to,turn,mm,storm:/thunder/.test(sym),calm:w<1.6};
   r.off=side==null?null:gap(to,side);
-  r.stop=r.storm?'orage prévu':w>=17.2?'vent très fort':'';
-  r.pts=(r.off==null?0:r.off/45)-turn/45-(mm>.2?.7:0)+(r.calm?-2:w<5.5?1:w<10.8?.3:-2);
+  r.stop=r.storm?'orage prévu':gale(w)>3?'vent très fort':'';
+  r.pts=(r.off==null?0:r.off/45)-turn/45-(mm>.2?.7:0)+(r.calm?-2:gale(w)<2?1:gale(w)<3?.3:-2);
   r.ok=!r.stop&&!r.calm&&(r.off==null||r.off>=90);return r}
 function windDay(W,c,date,side){
   const [u,v]=sun(date,c.a,c.o);if(!u)return [];const a=+u-36e5,z=+v+36e5,H=W.filter(x=>x.next_1_hours);
