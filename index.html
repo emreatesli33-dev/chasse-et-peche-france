@@ -750,7 +750,7 @@ ul{padding-left:20px}li{margin:6px 0}
 @media(min-width:900px){#sheet,#nav{left:16px;right:auto;width:440px;margin:0}#top{left:16px;right:auto;width:440px;margin:0}.leaflet-bottom{display:block}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* barre du bas : trois gros boutons, toujours là */
-#nav{position:fixed;z-index:35;left:0;right:0;bottom:0;max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-top:2px solid var(--moss);padding:6px 8px calc(6px + var(--safe))}
+#nav{position:fixed;z-index:35;left:0;right:0;bottom:0;max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(4,auto);background:var(--bg);border-top:2px solid var(--moss);padding:6px 8px calc(6px + var(--safe))}
 .bright #nav{border-top:3px solid #000}
 #nav button{width:100%;display:grid;justify-items:center;gap:3px;min-height:64px;align-content:center;background:none;font-weight:600;font-size:18px;line-height:1.1;border-radius:14px}#nav svg{color:var(--acc)}#nav button:active{background:var(--moss)}
 /* conseils */
@@ -761,6 +761,9 @@ ul{padding-left:20px}li{margin:6px 0}
 .sos{display:flex;align-items:center;gap:16px;min-height:72px;margin-top:14px;border-radius:18px;padding:8px 18px;background:#b80f1c;color:#fff!important;text-decoration:none;font-size:20px;line-height:1.2}.sos b{flex:none;font:700 44px/1 "Barlow Condensed","Arial Narrow",sans-serif}
 .lead{font-size:23px;font-weight:600;line-height:1.3}.bigfig{margin:14px 0}.tips{padding-left:28px;font-size:20px}.tips li{margin:12px 0}.stepk{margin-top:16px}.stepk p{font-size:20px;margin:8px 2px 0}
 .bait{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;margin-top:10px}.bait img{width:110px;height:74px;object-fit:cover;border-radius:12px}.bait span{grid-column:2}.bait b{display:block;font-size:21px;font-weight:600}
+/* où aller */
+.pickd{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.pickd button{min-height:68px;border-radius:16px;border:var(--edge);background:var(--moss);font-size:22px;font-weight:600;line-height:1.15}.pickd span{display:block;font-size:17px;font-weight:500}.pickd [aria-pressed=true]{background:#1f5a38;color:#fff}
+.best{margin-top:14px;border-radius:22px;padding:18px;background:#1a6e35;color:#fff;animation:up2 .36s var(--ease)}.best.none{background:#5a3a30}.best>span{font-weight:600}.best>b{display:block;font:700 44px/1.02 "Barlow Condensed","Arial Narrow",sans-serif;margin:2px 0 6px}.best p{margin:6px 0;font-size:20px}@keyframes up2{from{transform:translateY(18px);opacity:0}}
 /* premier écran */
 #hello{position:fixed;inset:0;z-index:40;background:#1f3a2a;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;overflow:auto}#hello[hidden]{display:none}
 #hello>img{position:fixed;inset:0;width:100%;height:68%;object-fit:cover;opacity:0;transition:opacity 1.2s}#hello>img.ok{opacity:1}#hello>img.ok+img.ok{animation:sw 12s ease-in-out infinite}@keyframes sw{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
@@ -979,7 +982,8 @@ const depCode=()=>commune?.departement?.code;
 const rules=()=>{const b=el('button','go',(mode==='hunt'?'Dates de chasse : ':'Règles de pêche : ')+dep());b.onclick=()=>mode==='hunt'?huntPage():fishPage();return b};
 // site de l'État dans le département
 const pref=()=>{const n=dep(),k={'Territoire de Belfort':'territoire-belfort','La Réunion':'reunion'}[n]||n.normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').replace(/ /g,'-').toLowerCase();return n==='Paris'?'https://www.service-public.gouv.fr/':'https://www.'+k+'.gouv.fr/'};
-const today=()=>dayKey(new Date());
+let asOf=null; // jour étudié par « Où aller samedi ? », sinon aujourd'hui
+const today=()=>asOf||dayKey(new Date());
 const day=(s,y)=>new Date(s+'T12:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'long',...(y?{year:'numeric'}:{}),timeZone:'UTC'}).replace(/^1 /,'1er ');
 const span=(a,b)=>'Du '+day(a,a.slice(0,4)!==b.slice(0,4))+' au '+day(b,1);
 // état du jour à partir des périodes [début, fin, remarque]
@@ -1085,9 +1089,9 @@ const next1=d=>new Date(Date.parse(d+'T12:00Z')+864e5).toISOString().slice(0,10)
 function until(ps,t){let e=ps.filter(p=>(!p[0]||p[0]<=t)&&t<=p[1]).map(p=>p[1]).sort().pop();
   if(!e){const n=ps.map(p=>p[0]).filter(p=>p>t).sort()[0];return n?'Ouvre le '+day(n):''}
   for(let m;(m=ps.filter(p=>p[0]<=next1(e)&&p[1]>e).map(p=>p[1]).sort().pop());)e=m;return 'Jusqu\'au '+day(e)}
-const ICON={tip:'M9 18h6M10 21h4M8.500 14.500a6 6 0 1 1 7 0c-.7.600-1 1.300-1 2.500h-5c0-1.200-.3-1.900-1-2.500',eye:'M12 3v2M12 19v2M4.200 4.200l1.500 1.500M18.300 18.300l1.500 1.500M3 12h2M19 12h2M4.200 19.800l1.500-1.500M18.300 5.700l1.500-1.500M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8',yes:'M4 12.500l5 5L20 6.500',no:'M6 6l12 12M18 6L6 18',book:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6',star:'M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 7.500v4M10 9.500h4'};
+const ICON={sat:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4',tip:'M9 18h6M10 21h4M8.500 14.500a6 6 0 1 1 7 0c-.7.600-1 1.300-1 2.500h-5c0-1.200-.3-1.900-1-2.500',eye:'M12 3v2M12 19v2M4.200 4.200l1.500 1.500M18.300 18.300l1.500 1.500M3 12h2M19 12h2M4.200 19.800l1.500-1.500M18.300 5.700l1.500-1.500M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8',yes:'M4 12.500l5 5L20 6.500',no:'M6 6l12 12M18 6L6 18',book:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6',star:'M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 7.500v4M10 9.500h4'};
 const icon=(i,z=30,w=2.200)=>'<svg viewBox="0 0 24 24" width="'+z+'" height="'+z+'" fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ICON[i]+'"/></svg>';
-$('nav').append(...[['tip','Conseils',()=>tipsPage()],['star','Mes coins',()=>coinsPage()],['book','Carnet',()=>bookPage()]].map(([i,t,f])=>{const b=el('button');b.innerHTML=icon(i);b.append(el('span','',t));b.onclick=f;return b}));
+$('nav').append(...[['tip','Conseils',()=>tipsPage()],['star','Mes coins',()=>coinsPage()],['sat','Où aller ?',()=>satPage()],['book','Carnet',()=>bookPage()]].map(([i,t,f])=>{const b=el('button');b.innerHTML=icon(i);b.append(el('span','',t));b.onclick=f;return b}));
 // la journée : course du soleil, et heures où la loi permet de chasser (1 h avant et après) ou de pêcher (30 min)
 const inn=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
 const mn=d=>{const [h,m]=d.toLocaleTimeString('en-GB',{timeZone:zone(),hour:'2-digit',minute:'2-digit'}).split(':');return h*60+ +m};
@@ -1287,6 +1291,62 @@ function tipPage(x){
   if(x.i==='appats'&&dep()&&mode==='fish')box.append(rules());
   if(x.g==='Dangers')box.append(sos());
   box.append(el('h3','',x.o?'Source officielle':'Sources'));for(const [t,u] of x.l)box.append(link(t,u,'go alt'));box.append(el('p','small','Lu le 30 décembre 2026. Dessins faits pour cette appli.'));open(box)}
+
+// --- où aller samedi ? compare mes coins et en conseille un, avec la raison
+const nextDay=w=>{const d=new Date(dayKey(new Date())+'T12:00Z');d.setUTCDate(d.getUTCDate()+(w-d.getUTCDay()+7)%7);return d.toISOString().slice(0,10)};
+// emprunte un instant la commune et la date du coin pour relire les mêmes règles que l'écran principal
+function asIf(c,date,f){const k=[pt,commune,found,asOf];try{pt=L.latLng(c.a,c.o);commune=c.com;found=c.F;asOf=date;return f()}finally{[pt,commune,found,asOf]=k}}
+async function studyCoin(c,date){
+  const la=(+c.a).toFixed(3),lo=(+c.o).toFixed(3),p=new URLSearchParams({geoDistance:(+c.a).toFixed(4)+','+(+c.o).toFixed(4)+',8km',country:'FR',license:'CC_BY_4_0',year:'2015,'+YEAR,phylumKey:44,limit:0,facet:'scientificName',facetLimit:1000}),H='https://hubeau.eaufrance.fr/api/v2/hydrometrie/';
+  const water=async()=>{const S=(await get(H+'referentiel/stations?latitude='+la+'&longitude='+lo+'&distance=20&en_service=true&format=json&size=100&fields=code_station,libelle_station,libelle_cours_eau,longitude_station,latitude_station')).data.map(s=>({...s,m:L.latLng(c.a,c.o).distanceTo([s.latitude_station,s.longitude_station])})).sort((a,b)=>a.m-b.m).slice(0,3),from=new Date(Math.floor(Date.now()/36e5)*36e5-864e5).toISOString().slice(0,19)+'Z';
+    for(const s of S){const v=(await get(H+'observations_tr?code_entite='+s.code_station+'&grandeur_hydro=H&timestep=60&date_debut_obs='+from+'&size=100&fields=code_station,date_obs,resultat_obs')).data.filter(o=>o.resultat_obs!=null).sort((a,b)=>a.date_obs<b.date_obs?-1:1);
+      if(v.length>1)return {d:Math.round((v[v.length-1].resultat_obs-v[0].resultat_obs)/10),n:s.libelle_cours_eau||s.libelle_station,km:Math.max(1,Math.round(s.m/1000))}}return null};
+  const [g,co,w,h]=await Promise.all([get(GB+'?'+p).catch(()=>0),get('https://geo.api.gouv.fr/communes?lat='+(+c.a).toFixed(5)+'&lon='+(+c.o).toFixed(5)+'&fields=nom,code,departement').catch(()=>0),get('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+la+'&lon='+lo).catch(()=>0),mode==='fish'?water().catch(()=>null):null]);
+  const r={...c,F:g?.facets?.[0]?.counts||[],com:co?.[0]||null,h,why:[],bad:[],pts:0};
+  asIf(r,date,()=>{
+    // ouvert ou fermé, ce jour-là
+    const sp=(mode==='hunt'?HUNT:FISH).map(([g,n,s])=>({g,n,s,c:count(r.F,s)})).filter(x=>x.c),B=dep()?sp.map(badge).filter(Boolean):[];
+    r.open=B.length?B.filter(b=>b[1]).length:null;
+    r.checked=mode==='hunt'?!!R.chasse.dep[depCode()]&&!oldHunt():!!depFish()&&!depFish().old;
+    // météo pendant les heures légales
+    const [u,v]=sun(date,c.a,c.o),o=(mode==='hunt'?60:30)*6e4,A=(w?.properties?.timeseries||[]).map(x=>({t:new Date(x.time),...x.data})).filter(x=>u&&x.t>=+u-o-36e5&&x.t<=+v+o);
+    if(A.length){const d=A.map(x=>x.instant.details),c=A.map(x=>(x.next_1_hours||x.next_6_hours)?.summary.symbol_code||'');r.wx={wind:Math.max(...d.map(x=>x.wind_speed)),mm:rain(A),lo:Math.round(Math.min(...d.map(x=>x.air_temperature))),hi:Math.round(Math.max(...d.map(x=>x.air_temperature))),storm:c.some(x=>/thunder/.test(x)),fog:c.some(x=>/fog/.test(x))}}
+  });
+  const W=r.wx,say=(p,t)=>{r.pts+=p;(p<0?r.bad:r.why).push(t)};
+  if(r.open===0)r.stop='tout y est fermé ce jour-là';else if(W?.storm)r.stop='orage prévu';else if(W?.wind>=17.2)r.stop='vent très fort prévu';else if(h?.d>=30)r.stop='l\'eau monte vite';
+  if(W){if(W.wind<5.5)say(2,'vent léger');else if(W.wind<10.8)say(0,'vent moyen');else say(-3,'vent fort');
+    if(W.mm<.5)say(2,'pas de pluie');else if(W.mm<4)say(0,'un peu de pluie');else say(-2,'pluie');if(W.fog)say(-1,'brouillard possible')}
+  if(h){if(h.d>=3)say(-2,'eau qui monte');else say(1,h.d<=-3?'eau qui baisse':'niveau d\'eau stable')}
+  if(r.open)r.pts+=Math.min(1,r.open/20);
+  return r}
+function satPage(){
+  const box=el('div','in'),h=el('h2','','Où aller ?');h.id='dt';let date=nextDay(6),turn=0;const hunt=mode==='hunt',C=coins().slice(0,8),out=el('div');out.setAttribute('aria-live','polite');
+  box.append(h,el('p','',(hunt?'Pour la chasse.':'Pour la pêche.')+' L\'appli compare vos coins et en conseille un.'));
+  if(!C.length){const b=el('button','go','Ouvrir Mes coins');b.onclick=()=>coinsPage();box.append(el('p','note','Il me faut au moins un coin gardé, et deux pour comparer. Cherchez une commune ou touchez la carte, puis « Mes coins » et « Garder l\'endroit affiché ».'),b);return open(box)}
+  const T=el('div','pickd');for(const [n,w] of [['Samedi',6],['Dimanche',0]]){const b=el('button','',n),k=nextDay(w);b.append(el('span','',day(k)));b.setAttribute('aria-pressed',w===6);b.onclick=()=>{date=k;for(const o of T.children)o.setAttribute('aria-pressed',o===b);go()};T.append(b)}
+  box.append(T,out);open(box);
+  async function go(){const me=++turn;out.replaceChildren(el('p','note','Je regarde '+(C.length>1?'vos '+C.length+' coins':'votre coin')+'…'));
+    const A=await Promise.all(C.map(c=>studyCoin(c,date).catch(()=>({...c,why:[],bad:[],pts:-9,fail:1}))));if(me!==turn)return;
+    const known=r=>r.wx||r.open!=null,ok=A.filter(r=>!r.stop&&known(r)&&r.wx).sort((a,b)=>b.pts-a.pts),best=ok[0],cap=s=>s?s[0].toUpperCase()+s.slice(1):s;out.replaceChildren();
+    if(A.every(r=>!known(r))){const b=el('button','go','Réessayer');b.onclick=go;out.append(el('p','note',navigator.onLine?'Pas de réponse. Réessayez dans un moment.':'Il faut du réseau pour comparer vos coins.'),b);return}
+    const N=new Date(date+'T12:00Z').toLocaleDateString('fr-FR',{weekday:'long',timeZone:'UTC'}),d=el('div','best'+(best&&best.pts>=0?'':' none'));
+    if(best&&best.pts>=0){const same=ok.length>1&&ok[1].pts===best.pts,vs=ok[1]&&!same?ok[1]:null;
+      d.append(el('span','',cap(N)+', allez plutôt à'),el('b','',best.n),el('p','',cap(best.why.join(', '))+'.'));
+      if(best.bad.length)d.append(el('p','','Mais attention : '+best.bad.join(', ')+'.'));
+      if(vs)d.append(el('p','','À '+vs.n+', c\'est moins bien'+(vs.bad.length?' : '+vs.bad.join(', '):vs.why.length?' : '+vs.why.join(', '):'')+'.'));else if(same)d.append(el('p','',ok[1].n+' se vaut. Prenez le plus près.'));
+      const b=el('button','go','Voir ce coin');b.onclick=()=>{history.back();setTimeout(()=>pick([best.a,best.o]),60)};d.append(b)}
+    else d.append(el('span','',cap(N)),el('b','',best?'Rien de bon ce jour-là':'Aucun coin conseillé'),el('p','',best?'Le moins mauvais : '+best.n+'. '+cap(best.bad.join(', '))+'.':'Regardez pourquoi ci-dessous.'));
+    out.append(d,el('h3','','Vos coins'));
+    for(const r of A.sort((a,b)=>!!a.stop-!!b.stop||b.pts-a.pts)){const e=el('div','row');e.append(el('b','',r.n+(r.com&&r.com.nom!==r.n?' ('+r.com.nom+')':'')));
+      if(r.stop)e.append(flag(['Non : '+r.stop,0]));
+      e.append(el('span','',r.open==null?'Ouvert ou fermé : inconnu ici':r.open?r.open+(hunt?' gibier':' poisson')+(r.open>1?'s':'')+' en période ouverte':'Rien d\'ouvert parmi '+(hunt?'le gibier vu':'les poissons vus')+' ici'));
+      if(r.open!=null&&!r.checked)e.append(el('span','small','Dates nationales : l\'arrêté du département n\'est pas vérifié pour ce jour.'));
+      e.append(el('span','',r.wx?(r.wx.lo===r.wx.hi?r.wx.lo+' °C, ':'De '+r.wx.lo+' à '+r.wx.hi+' °C, ')+wet(r.wx.mm).toLowerCase()+', '+force(r.wx.wind).toLowerCase()+' ('+kmh(r.wx.wind)+' km/h)':'Pas de météo pour ce jour'));
+      if(!hunt)e.append(el('span','',r.h?r.h.n+', à '+r.h.km+' km : '+(r.h.d>=3?'+ '+r.h.d+' cm en 24 h':r.h.d<=-3?r.h.d+' cm en 24 h':'niveau stable'):'Pas de mesure d\'eau à côté'));
+      out.append(e)}
+    if(C.length<2)out.append(el('p','note','Gardez un deuxième coin pour que l\'appli puisse comparer.'));
+    out.append(el('p','note','Comment je choisis : j\'écarte ce qui est fermé, l\'orage et le vent très fort. Ensuite, le moins de vent et de pluie gagne.'+(hunt?'':' Une eau qui monte fait perdre des points. Le niveau d\'eau est celui d\'aujourd\'hui, il peut changer.')+' C\'est une aide, pas une garantie.'),el('p','small','Prévisions : MET Norway.'+(hunt?'':' Eau : Hub\'Eau, Vigicrues.')+' Les prévisions changent : regardez encore la veille.'))}
+  go()}
 
 // --- affichage : jour, nuit, plein soleil, taille du texte
 let look={c:'auto',z:'1'};try{look={...look,...JSON.parse(localStorage.getItem('cp-look'))}}catch{}
