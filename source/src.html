@@ -3,7 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1f3a2a"><meta name="apple-mobile-web-app-title" content="{{COURT}}">
 <title>{{NOM}}</title>
-<meta name="description" content="Carte de chasse et de pêche en France : gibier et poissons signalés près de chez vous, météo, limites de terrain, dates et règles.">
+<meta name="description" content="{{DESC}}. Gibier et poissons vus autour de votre commune, avec les sources officielles.">
+<link rel="canonical" href="https://emreatesli33-dev.github.io/chasse-et-peche-france/"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://emreatesli33-dev.github.io/chasse-et-peche-france/"><meta property="og:title" content="{{NOM}}"><meta property="og:description" content="{{DESC}}."><meta property="og:image" content="https://emreatesli33-dev.github.io/chasse-et-peche-france/icone-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"{{NOM}}","description":"{{DESC}}.","url":"https://emreatesli33-dev.github.io/chasse-et-peche-france/","inLanguage":"fr","applicationCategory":"SportsApplication","operatingSystem":"Android, iOS, Web"}</script>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
 <style>/*FONTS*//*LEAFLET_CSS*/</style>
 <style>
@@ -139,7 +141,7 @@ ul{padding-left:20px}li{margin:6px 0}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.tiles button{display:grid;justify-items:center;align-content:center;gap:6px;min-height:92px;border-radius:18px;border:var(--edge);background:var(--moss);font-size:17px;font-weight:600;line-height:1.1;padding:8px 6px}.tiles svg{color:var(--acc)}
 .vc{width:fit-content;border:2px solid var(--line);border-radius:12px;padding:6px 12px!important;font-size:17px;font-weight:600;margin:14px 0!important}
 /* mon poste et le vent */
-#poste{position:fixed;z-index:36;left:0;right:0;bottom:0;max-width:640px;margin:auto;max-height:62dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:24px 24px 0 0;box-shadow:0 -4px 24px #0005;padding:18px 16px calc(18px + var(--safe));zoom:var(--z)}#poste[hidden]{display:none}#poste p{margin:10px 0}
+#poste{position:fixed;z-index:36;left:0;right:0;bottom:0;max-width:640px;margin:auto;max-height:calc(60dvh / var(--z));overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:24px 24px 0 0;box-shadow:0 -4px 24px #0005;padding:18px 16px calc(18px + var(--safe));zoom:var(--z)}#poste[hidden]{display:none}#poste p{margin:10px 0}#poste .pickd button{font-size:min(22px,calc(22px / var(--z)*1.1));padding:6px 4px;min-height:52px}
 .post #sheet,.post #nav,.post #tools,.post #top,.post #tip,.post .pin{visibility:hidden}.post #map .leaflet-overlay-pane{display:none}
 .go.dk{background:#1f3a2a;color:#fff}.night .go.dk{background:#2c6645}
 .wnow{margin-top:12px;min-height:128px}.wnow b{display:block;font:700 40px/1 "Barlow Condensed","Arial Narrow",sans-serif}.wnow span{display:block;font-size:21px;font-weight:600;line-height:1.25}.wnow .small{font-size:17px;font-weight:500}.wnow .wv{width:fit-content;margin-top:6px;border-radius:10px;padding:4px 12px;font-size:18px;color:#fff;background:#8a2a12}.wnow .wv.ok{background:#1d6b35}.wnow .wv.mid{background:#7a5200}
@@ -147,9 +149,22 @@ ul{padding-left:20px}li{margin:6px 0}
 .wbar{display:flex;gap:3px;height:18px}.wbar i{flex:1;border-radius:4px;background:var(--line)}.wbar .ok{background:#1d7a3a}.wbar .mid{background:#e0a100}.wbar .no{background:#b23a1c}.wbar .on{outline:3px solid var(--ink);outline-offset:1px}
 #wh{width:100%;height:44px;margin:0;accent-color:var(--acc)}
 .whb{display:block;width:100%;text-align:left;border:var(--edge);border-radius:18px;background:#1a6e35;color:#fff;padding:12px 16px;margin-top:10px;line-height:1.2}.whb b{display:block;font:700 27px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
-.cone{pointer-events:none}.cone svg{display:block;width:100%;height:100%;overflow:visible}.cz{fill:#f5b700;fill-opacity:.5;stroke:#1f3a2a;stroke-width:3;stroke-linejoin:round}.ca{fill:none;stroke:#1f3a2a;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}.ch{fill:#b83c08;stroke:#fff;stroke-width:5}
+.cone{pointer-events:none}.cone svg{display:block;width:100%;height:100%;overflow:visible}.cz{fill:#f5b700;fill-opacity:.78;stroke:#1f3a2a;stroke-width:3;stroke-linejoin:round}.ca{fill:none;stroke:#1f3a2a;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}.ch{fill:#b83c08;stroke:#fff;stroke-width:5}
 .side span{display:grid;place-items:center;height:100%;border-radius:12px;background:#fff;color:#14211a;border:3px solid #1f3a2a;font:600 17px Barlow,sans-serif}
-@media(min-width:900px){#poste{left:16px;right:auto;width:440px;margin:0;max-height:90dvh}}
+/* que pêcher */
+.mnav{display:grid;grid-template-columns:60px 1fr 60px;align-items:center;text-align:center;margin:12px 0}.mnav b{font:700 30px/1 "Barlow Condensed","Arial Narrow",sans-serif}.mnav button{height:60px;border-radius:16px;border:var(--edge);background:var(--moss);font-size:34px;line-height:1}.mnav button:disabled{opacity:.35}
+.pickd.three{grid-template-columns:repeat(3,minmax(0,1fr))}.pickd.three button{font-size:18px;padding:8px 4px;line-height:1.15}
+.mois .mh{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center}.mois .mh img{width:92px;height:76px;object-fit:cover;border-radius:12px}.mois .mh div{grid-column:2}.mois .mh div>*{display:block}.mois .mh .flag{width:fit-content}
+.kv{margin:8px 0!important;line-height:1.3}.kv b{display:inline!important;font-size:inherit!important;color:var(--acc)}
+details summary{min-height:52px;display:flex;align-items:center;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+/* coins, compteur, bilan, sac, recettes */
+.riv{margin:6px 0 0!important}.riv b,.riv span{display:block}.slim{margin-top:8px!important;min-height:52px;font-size:19px}.slim svg{flex:none;margin-right:8px}
+.bar.full b{color:var(--acc)}.bil table{width:100%;border-collapse:collapse;font-size:19px}.bil td,.bil th{text-align:left;vertical-align:top;padding:8px 8px 8px 0;border-bottom:2px solid var(--line);overflow-wrap:anywhere}
+.phs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.phs figure{margin:0}.phs img{width:100%;border-radius:12px}
+.chk{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;min-height:56px;padding:8px 0;border-bottom:2px solid var(--line);font-size:20px;line-height:1.25}.chk input{width:30px;height:30px;margin:0;accent-color:var(--acc)}.chk input:checked+span{text-decoration:line-through;color:var(--soft)}
+.rec{border-bottom:2px solid var(--line)}.rec summary{text-decoration:none;justify-content:space-between;gap:12px;min-height:64px;font-size:21px}
+@media print{body>*:not(#dlg){display:none!important}html,body{height:auto!important;overflow:visible!important;background:#fff!important}#dlg{position:static!important;display:block!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;border:0;background:#fff!important;color:#000!important}#dlg::backdrop{display:none}.nop,.back{display:none!important}tr,figure{break-inside:avoid}}
+@media(min-width:900px){#poste{left:16px;right:auto;width:440px;margin:0;max-height:calc(90dvh / var(--z))}}
 </style></head><body>
 <div id="map" aria-label="Carte de France"></div>
 <form id="top" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Nom de la commune" aria-label="Nom de la commune"><button type="button" id="look" aria-label="Affichage : taille du texte et couleurs">Aa</button><div id="hits" aria-live="polite"></div></form>
@@ -163,8 +178,9 @@ ul{padding-left:20px}li{margin:6px 0}
 <button class="go alt" id="look2">Gros texte, nuit, plein soleil</button><button class="go alt" id="info">Sources et photos</button></div></main>
 <section id="poste" aria-label="Mon poste et le vent" hidden></section>
 <nav id="nav" aria-label="Mes pages"></nav>
-<section id="hello" hidden><div><h1>{{COURT}}<small>{{SUITE}}</small></h1><p>Le gibier et les poissons autour de vous, et ce qui est ouvert aujourd'hui.</p><button class="go" id="me">Se localiser</button><button class="go alt" id="find">Chercher une commune</button><button class="go alt" id="mine" hidden>Mes coins</button><div id="hoff" hidden><b>Pas de réseau. Ceci marche quand même :</b><button class="go alt" id="h-tips">Conseils et 112</button><button class="go alt" id="h-book">Mon carnet</button></div></div></section>
+<section id="hello" hidden><div><h1>{{COURT}}<small>{{SUITE}}</small></h1><p>Chasse et pêche près de chez vous&nbsp;: ce qui est ouvert aujourd'hui, les dates, les règles, les tailles et la météo.</p><button class="go" id="me">Se localiser</button><button class="go alt" id="find">Chercher une commune</button><button class="go alt" id="mine" hidden>Mes coins</button><div id="hoff" hidden><b>Pas de réseau. Ceci marche quand même :</b><button class="go alt" id="h-tips">Conseils et 112</button><button class="go alt" id="h-book">Mon carnet</button></div></div></section>
 <dialog id="dlg" aria-labelledby="dt"><div id="body"></div><button class="back" id="back">Retour</button></dialog>
 <script>/*LEAFLET_JS*/</script>
 <script>/*APP_JS*/</script>
+<noscript><p>Cette appli de chasse et de pêche a besoin de JavaScript pour afficher la carte, les dates et les règles.</p></noscript>
 </body></html>

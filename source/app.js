@@ -17,7 +17,7 @@ const R=/*REGLES*/{};
 // reconnaître l'animal, où, traces : [[titre, texte]…], [[source, lien]…]
 const FICHE=/*FICHES*/{};
 // conseils, dangers et dessins : conseils.js
-const {ART,KNOT,TIPS,box:fig}=/*CONSEILS*/{};
+const {ART,KNOT,TIPS,box:fig,MOIS,MONT,EAUX,VIF,SAC,HYG,REC,BEC}=/*CONSEILS*/{};
 const $=i=>document.getElementById(i), GB='https://api.gbif.org/v1/occurrence/search', YEAR=new Date().getFullYear();
 let mode='hunt';try{if(localStorage.getItem('cp-mode')==='fish')mode='fish'}catch{}
 let pt=null,km=8,found=null,commune=null,run=0,ring,pin;
@@ -289,7 +289,7 @@ async function waterPage(){
     st.remove();
     for(const s of L){const v=s.o.map(o=>o.resultat_obs/10),e=v[v.length-1],d=Math.round(e-v[0]),r=el('div','row wat'),lo=Math.min(...v),hi=Math.max(...v),am=Math.max(hi-lo,10),md=(hi+lo)/2;
       const g=el('div');g.innerHTML='<svg viewBox="0 0 120 44" aria-hidden="true"><polyline points="'+v.map((y,i)=>(4+i/(v.length-1)*112).toFixed(1)+','+(22-(y-md)/am*34).toFixed(1)).join(' ')+'"/></svg>';
-      const x=el('div');x.append(el('b','',s.libelle_cours_eau||s.libelle_station),el('span','',s.libelle_station.replace(/^.*? à /,'')+', à '+Math.max(1,Math.round(s.m/1000))+' km'),el('span','trd'+(d>=3?' up':d<=-3?' dn':''),d>=3?'Ça monte : + '+d+' cm en 24 h':d<=-3?'Ça baisse : '+Math.abs(d)+' cm en 24 h':'Stable depuis 24 h'));
+      const x=el('div');x.append(el('b','',s.libelle_cours_eau||s.libelle_station),el('span','',s.libelle_station.replace(/^.*? à /,'')+', à '+Math.max(1,Math.round(s.m/1000))+' km'),el('span','trd'+(d>=3?' up':d<=-3?' dn':''),flow(d)));
       const at=new Date(s.o[s.o.length-1].date_obs);x.append(el('span','small','Mesure de '+hm(at)+(dayKey(at)===today()?'':dayKey(at)===dayKey(new Date(Date.now()-864e5))?', hier':', '+day(dayKey(at)))));r.append(x,g.firstChild);box.append(r)}
     const c=el('p','small','Mesures officielles : ');c.append(link('Hub\'Eau, Vigicrues','https://hubeau.eaufrance.fr/page/api-hydrometrie'),', non validées.');
     box.append(el('p','note','Une rivière peut monter très vite, surtout sous un barrage ou après l\'orage. Avant d\'entrer dans l\'eau, regardez Vigicrues.'),link('Voir Vigicrues','https://www.vigicrues.gouv.fr/','go alt'),c)
@@ -338,7 +338,7 @@ function bookPage(first){
   form.hidden=!first&&!dr&&book().length>0;add.hidden=!form.hidden;add.onclick=()=>{form.hidden=false;add.hidden=true;said.hidden=true};form.addEventListener('input',hold);nb.addEventListener('click',hold);
   if(dr&&!dr.q){said.hidden=false;said.textContent='Votre saisie en cours a été gardée. Touchez Enregistrer quand c\'est bon.'}box.append(h,said,add,form,l);
   if(hunt)box.append(el('p','note','Ce carnet est pour vous. Il ne remplace pas le carnet officiel ni ChassAdapt, obligatoires pour la bécasse et d\'autres espèces.'));
-  box.append(el('p','note','Votre carnet et vos photos restent sur ce téléphone. Personne d\'autre ne les voit. Si vous changez de téléphone ou effacez les données du navigateur, ils sont perdus.'));
+  box.append(el('p','note','Votre carnet et vos photos restent sur ce téléphone. Personne d\'autre ne les voit. Si vous changez de téléphone ou effacez les données du navigateur, ils sont perdus : gardez une copie.'),copyBtn());
   let year=dayKey(new Date).slice(0,4),urls=[],fresh=null;
   async function photo(x,i){try{const b=await pix('readonly',s=>s.get(x.p));if(!b)throw 0;const u=URL.createObjectURL(b);urls.push(u);i.src=u}catch{i.closest('button')?.remove()}}
   // le bilan d'une année
@@ -348,7 +348,9 @@ function bookPage(first){
     const s=el('div','sun'),days=new Set(A.map(x=>x.d)).size,tot=A.reduce((q,x)=>q+x.n,0);for(const [t,c] of [['Jours dehors',days],['Prises',tot]]){const p=el('p','',t);p.append(el('b','',c+''));s.append(p)}b.append(s);
     const top=Object.entries(S).sort((p,q)=>q[1]-p[1]).slice(0,5);for(const [e,c] of top){const r=el('div','bar');r.append(el('span','',e),el('b','',c+''));r.style.setProperty('--w',c/top[0][1]*100+'%');b.append(r)}
     for(const m of ['fish','hunt']){const g=big[m];if(g)b.append(el('p','',(m==='hunt'?'Le plus lourd : ':'Le plus grand : ')+g.e+', '+num(g.t)+unit(g)+(g.l?' ('+g.l+')':'')+'.'))}
-    const best=Object.entries(P).sort((p,q)=>q[1]-p[1])[0];if(best&&best[1]>1)b.append(el('p','','Votre coin de l\'année : '+best[0]+', '+best[1]+' sorties.'));return b}
+    const best=Object.entries(P).sort((p,q)=>q[1]-p[1])[0];if(best&&best[1]>1)b.append(el('p','','Votre coin de l\'année : '+best[0]+', '+best[1]+' sorties.'));
+    if(A.some(x=>x.m==='hunt'))b.append(counter(year===dayKey(new Date).slice(0,4)?undefined:year+'-12-31'));
+    const yb=el('button','go alt','Mon bilan à garder ou imprimer');yb.onclick=()=>yearPage(year);b.append(yb);return b}
   function list(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];const a=book().map((x,k)=>({...x,k})).sort((p,q)=>p.d<q.d?1:p.d>q.d?-1:p.k-q.k);if(!a.length)return l.replaceChildren(el('h3','','Rien de noté pour le moment'));
     l.replaceChildren(...(fresh?[]:[sumUp(a)]),el('h3','','Mes sorties'));
     for(const x of a.slice(0,many)){const r=el('div','row lg'),c=el('div'),b=el('button','','Effacer');
@@ -360,7 +362,7 @@ function bookPage(first){
     const sh=el('button','go alt','Envoyer mon carnet, sans les photos');sh.onclick=async()=>{const t='Mon carnet de chasse et pêche\n'+a.map(x=>day(x.d,1)+' : '+title(x)+(x.l?', '+x.l:'')+(x.x?', '+x.x:'')).join('\n');
       if(navigator.share)try{return await navigator.share({text:t})}catch(e){if(e.name==='AbortError')return}
       try{await navigator.clipboard.writeText(t);sh.textContent='Copié, collez-le où vous voulez'}catch{sh.textContent='Impossible ici'}};l.append(sh)}
-  list();open(box)}
+  redo=()=>{fresh=null;list()};list();open(box)}
 
 // --- météo : MET Norway (CC BY 4.0, usage commercial permis). Le navigateur respecte la durée de cache du serveur.
 const TZ={971:'America/Guadeloupe',972:'America/Martinique',973:'America/Cayenne',974:'Indian/Reunion',976:'Indian/Mayotte'};
@@ -416,11 +418,11 @@ function coinsPage(){
   if(pt){const i=el('input');i.id='nm';i.maxLength=40;i.value=$('place').textContent==='Pas de réponse'?'':$('place').textContent;i.setAttribute('aria-label','Nom du coin');const b=el('button','go',"Garder l'endroit affiché");
     b.onclick=()=>{const ok=keep([...coins(),{n:i.value.trim()||'Mon coin',a:+pt.lat.toFixed(5),o:+pt.lng.toFixed(5)}]);said.hidden=false;said.textContent=ok?'C\'est enregistré.':'Impossible : ce téléphone refuse de garder les données.';if(ok){b.remove();i.remove();lab.remove();list()}};
     const lab=el('p','','Donnez-lui un nom :');box.append(lab,i,b)}
-  const l=el('div');box.append(said,l,el('p','note','Vos coins restent sur ce téléphone. Personne d\'autre ne les voit. Si vous changez de téléphone ou effacez les données du navigateur, ils sont perdus.'));
+  const l=el('div');box.append(said,l,el('p','note','Vos coins restent sur ce téléphone. Personne d\'autre ne les voit. Si vous changez de téléphone ou effacez les données du navigateur, ils sont perdus : gardez une copie.'),copyBtn(),el('p','note','2 coins restent gratuits pour toujours. Coins sans limite, vent au poste et rivière de vos coins :'),full());
   function list(){const a=coins();l.replaceChildren(el('h3','',a.length?'Mes endroits':'Aucun endroit gardé pour le moment'));
     a.forEach((c,k)=>{const r=el('div','two'),g=el('button','go',c.n),x=el('button','go del','Effacer');g.onclick=()=>{history.back();pick([c.a,c.o])};
-      x.onclick=()=>{if(x.dataset.sure){keep(coins().filter((_,j)=>j!==k));list()}else{x.dataset.sure=1;x.textContent='Vraiment ?'}};r.append(g,x);l.append(r)});showCoins()}
-  list();const v=seen();if(v.length){box.append(el('h3','','Derniers endroits vus'),el('p','',"Vous pouvez les revoir même sans réseau."));for(const c of v){const b=el('button','go alt',c.n);b.onclick=()=>{history.back();pick([c.a,c.o])};box.append(b)}}
+      x.onclick=()=>{if(x.dataset.sure){keep(coins().filter((_,j)=>j!==k));list()}else{x.dataset.sure=1;x.textContent='Vraiment ?'}};r.append(g,x);l.append(r);const v=el('p','riv');v.dataset.k=k;v.hidden=true;l.append(v,...coinTools(c))});showCoins();rivers(l,a)}
+  redo=list;list();const v=seen();if(v.length){box.append(el('h3','','Derniers endroits vus'),el('p','',"Vous pouvez les revoir même sans réseau."));for(const c of v){const b=el('button','go alt',c.n);b.onclick=()=>{history.back();pick([c.a,c.o])};box.append(b)}}
   open(box)}
 $('mine').onclick=coinsPage;
 
@@ -502,12 +504,13 @@ function tipPage(x){
 const nextDay=w=>{const d=new Date(dayKey(new Date())+'T12:00Z');d.setUTCDate(d.getUTCDate()+(w-d.getUTCDay()+7)%7);return d.toISOString().slice(0,10)};
 // emprunte un instant la commune et la date du coin pour relire les mêmes règles que l'écran principal
 function asIf(c,date,f){const k=[pt,commune,found,asOf];try{pt=L.latLng(c.a,c.o);commune=c.com;found=c.F;asOf=date;return f()}finally{[pt,commune,found,asOf]=k}}
-async function studyCoin(c,date){
-  const la=(+c.a).toFixed(3),lo=(+c.o).toFixed(3),p=new URLSearchParams({geoDistance:(+c.a).toFixed(4)+','+(+c.o).toFixed(4)+',8km',country:'FR',license:'CC_BY_4_0',year:'2015,'+YEAR,phylumKey:44,limit:0,facet:'scientificName',facetLimit:1000}),H='https://hubeau.eaufrance.fr/api/v2/hydrometrie/';
-  const water=async()=>{const S=(await get(H+'referentiel/stations?latitude='+la+'&longitude='+lo+'&distance=20&en_service=true&format=json&size=100&fields=code_station,libelle_station,libelle_cours_eau,longitude_station,latitude_station')).data.map(s=>({...s,m:L.latLng(c.a,c.o).distanceTo([s.latitude_station,s.longitude_station])})).sort((a,b)=>a.m-b.m).slice(0,3),from=new Date(Math.floor(Date.now()/36e5)*36e5-864e5).toISOString().slice(0,19)+'Z';
+async function river(a,o){const H='https://hubeau.eaufrance.fr/api/v2/hydrometrie/',S=(await get(H+'referentiel/stations?latitude='+(+a).toFixed(3)+'&longitude='+(+o).toFixed(3)+'&distance=20&en_service=true&format=json&size=100&fields=code_station,libelle_station,libelle_cours_eau,longitude_station,latitude_station')).data.map(s=>({...s,m:L.latLng(a,o).distanceTo([s.latitude_station,s.longitude_station])})).sort((a,b)=>a.m-b.m).slice(0,3),from=new Date(Math.floor(Date.now()/36e5)*36e5-864e5).toISOString().slice(0,19)+'Z';
     for(const s of S){const v=(await get(H+'observations_tr?code_entite='+s.code_station+'&grandeur_hydro=H&timestep=60&date_debut_obs='+from+'&size=100&fields=code_station,date_obs,resultat_obs')).data.filter(o=>o.resultat_obs!=null).sort((a,b)=>a.date_obs<b.date_obs?-1:1);
-      if(v.length>1)return {d:Math.round((v[v.length-1].resultat_obs-v[0].resultat_obs)/10),n:s.libelle_cours_eau||s.libelle_station,km:Math.max(1,Math.round(s.m/1000))}}return null};
-  const [g,co,w,h]=await Promise.all([get(GB+'?'+p).catch(()=>0),get('https://geo.api.gouv.fr/communes?lat='+(+c.a).toFixed(5)+'&lon='+(+c.o).toFixed(5)+'&fields=nom,code,departement').catch(()=>0),get('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+la+'&lon='+lo).catch(()=>0),mode==='fish'?water().catch(()=>null):null]);
+      if(v.length>1)return {d:Math.round((v[v.length-1].resultat_obs-v[0].resultat_obs)/10),n:s.libelle_cours_eau||s.libelle_station,km:Math.max(1,Math.round(s.m/1000)),t:new Date(v[v.length-1].date_obs)}}return null}
+const flow=d=>d>=3?'Ça monte : + '+d+' cm en 24 h':d<=-3?'Ça baisse : '+Math.abs(d)+' cm en 24 h':'Stable depuis 24 h';
+async function studyCoin(c,date){
+  const la=(+c.a).toFixed(3),lo=(+c.o).toFixed(3),p=new URLSearchParams({geoDistance:(+c.a).toFixed(4)+','+(+c.o).toFixed(4)+',8km',country:'FR',license:'CC_BY_4_0',year:'2015,'+YEAR,phylumKey:44,limit:0,facet:'scientificName',facetLimit:1000});
+  const [g,co,w,h]=await Promise.all([get(GB+'?'+p).catch(()=>0),get('https://geo.api.gouv.fr/communes?lat='+(+c.a).toFixed(5)+'&lon='+(+c.o).toFixed(5)+'&fields=nom,code,departement').catch(()=>0),get('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+la+'&lon='+lo).catch(()=>0),mode==='fish'?river(c.a,c.o).catch(()=>null):null]);
   const r={...c,F:g?.facets?.[0]?.counts||[],com:co?.[0]||null,h,why:[],bad:[],pts:0};
   asIf(r,date,()=>{
     // ouvert ou fermé, ce jour-là
@@ -526,13 +529,13 @@ async function studyCoin(c,date){
   if(r.open)r.pts+=Math.min(1,r.open/20);
   return r}
 function satPage(){
-  const box=el('div','in'),h=el('h2','','Où aller ?');h.id='dt';let date=nextDay(6),turn=0;const hunt=mode==='hunt',C=coins().slice(0,8),out=el('div');out.setAttribute('aria-live','polite');
-  box.append(h,el('p','',(hunt?'Pour la chasse.':'Pour la pêche.')+' L\'appli compare vos coins et en conseille un.'));
+  const box=el('div','in'),h=el('h2','','Où aller ?');h.id='dt';let date=nextDay(6),turn=0;const hunt=mode==='hunt',C=coins(),out=el('div');out.setAttribute('aria-live','polite');
+  box.append(h,el('p','',(hunt?'Pour la chasse.':'Pour la pêche.')+' L\'appli compare vos coins et en conseille un.'),full());
   if(!C.length){const b=el('button','go','Ouvrir Mes coins');b.onclick=()=>coinsPage();box.append(el('p','note','Il me faut au moins un coin gardé, et deux pour comparer. Cherchez une commune ou touchez la carte, puis « Mes coins » et « Garder l\'endroit affiché ».'),b);return open(box)}
   const T=el('div','pickd');for(const [n,w] of [['Samedi',6],['Dimanche',0]]){const b=el('button','',n),k=nextDay(w);b.append(el('span','',day(k)));b.setAttribute('aria-pressed',w===6);b.onclick=()=>{date=k;for(const o of T.children)o.setAttribute('aria-pressed',o===b);go()};T.append(b)}
   box.append(T,out);open(box);
   async function go(){const me=++turn;out.replaceChildren(el('p','note','Je regarde '+(C.length>1?'vos '+C.length+' coins':'votre coin')+'…'));
-    const A=await Promise.all(C.map(c=>studyCoin(c,date).catch(()=>({...c,why:[],bad:[],pts:-9,fail:1}))));if(me!==turn)return;
+    const A=[];for(let k=0;k<C.length;k+=4){A.push(...await Promise.all(C.slice(k,k+4).map(c=>studyCoin(c,date).catch(()=>({...c,why:[],bad:[],pts:-9,fail:1})))));if(me!==turn)return;if(A.length<C.length)out.firstChild.textContent='Je regarde vos coins… '+A.length+' sur '+C.length}
     const known=r=>r.wx||r.open!=null,ok=A.filter(r=>!r.stop&&known(r)&&r.wx).sort((a,b)=>b.pts-a.pts),best=ok[0],cap=s=>s?s[0].toUpperCase()+s.slice(1):s;out.replaceChildren();
     if(A.every(r=>!known(r))){const b=el('button','go','Réessayer');b.onclick=go;out.append(el('p','note',navigator.onLine?'Pas de réponse. Réessayez dans un moment.':'Pas de réseau : je ne peux pas comparer vos coins maintenant.'),b);return}
     const N=new Date(date+'T12:00Z').toLocaleDateString('fr-FR',{weekday:'long',timeZone:'UTC'}),d=el('div','best'+(best&&best.pts>=0?'':' none'));
