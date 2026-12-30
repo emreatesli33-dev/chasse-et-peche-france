@@ -279,6 +279,465 @@
      ["Fédération de pêche de l'Aude : règles et arrêtés 2026", "https://www.fedepeche11.fr/4184-reglementation.htm"]
     ],
     "verifie": "2026-12-30"
+   },
+   "48": {
+    "nom": "Lozère",
+    "annee": 2027,
+    "lignes": [
+     {
+      "e": "Truite fario",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "t": "20, 23, 25 ou 30 cm selon la rivière (liste dans l'arrêté)",
+      "n": "5 par jour avec les autres truites, 3 là où la taille est de 30 cm"
+     },
+     {
+      "e": "Truite arc-en-ciel",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-12-31"]
+      ],
+      "t": "23 cm",
+      "n": "5 par jour avec les autres truites, 3 là où la taille est de 30 cm"
+     },
+     {
+      "e": "Omble de fontaine",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": "voir l'arrêté"
+     },
+     {
+      "e": "Ombre commun",
+      "c1": [
+       ["2027-05-15", "2027-09-19"]
+      ],
+      "c2": "voir l'arrêté",
+      "t": "38 cm",
+      "n": "À remettre à l'eau sur l'Allier et le Chapeauroux."
+     },
+     {
+      "e": "Brochet",
+      "c1": [
+       ["2027-04-24", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-01-24"],
+       ["2027-04-24", "2027-12-31"]
+      ],
+      "t": "50 cm en 1re catégorie, 60 cm en 2e",
+      "n": "1 par jour en 1re catégorie. En 2e : 3 par jour avec les sandres, dont 2 brochets.",
+      "c1n": "Avant le 24 avril : remettre tout brochet à l'eau."
+     },
+     {
+      "e": "Sandre",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-03-14"],
+       ["2027-06-12", "2027-12-31"]
+      ],
+      "t": "50 cm en 2e catégorie",
+      "n": "En 2e catégorie : 3 par jour avec les brochets"
+     },
+     {
+      "e": "Black-bass",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-05-09"],
+       ["2027-07-03", "2027-12-31"]
+      ],
+      "t": "30 cm en 2e catégorie"
+     },
+     {
+      "e": "*",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-12-31"]
+      ]
+     }
+    ],
+    "regles": ["Hameçons sans ardillon, ou ardillon écrasé, partout.", "1 ligne en 1re catégorie, 4 lignes en 2e.", "Lacs de Charpal, Naussac et Villefort, et retenue de Grandval : règles à part, voir l'arrêté."],
+    "sources": [
+     ["Arrêté préfectoral DDT-SEB-2026-357-0001 du 23 décembre 2026", "https://www.montsderandon.fr/userfile/fichier-telechargement/0d2fa69626aa-Ap-peche_modifie_2027_RAA.pdf"]
+    ],
+    "verifie": "2026-12-30"
+   },
+   "21": {
+    "nom": "Côte-d'Or",
+    "annee": 2027,
+    "lignes": [
+     {
+      "e": "Truite fario",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "t": "30 cm (23 cm dans le Tournesac, la Romanée, le Vernidard, le Cousin et ses affluents)",
+      "n": "6 par jour en comptant tous les poissons de la famille des truites, dont 3 truites fario et 1 ombre au maximum"
+     },
+     {
+      "e": "Truite arc-en-ciel",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-03-13", "2027-12-31"]
+      ],
+      "t": "25 cm",
+      "n": "6 par jour en comptant tous les poissons de la famille des truites, dont 3 truites fario et 1 ombre au maximum"
+     },
+     {
+      "e": "Omble de fontaine",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "t": "25 cm",
+      "n": "6 par jour en comptant tous les poissons de la famille des truites, dont 3 truites fario et 1 ombre au maximum"
+     },
+     {
+      "e": "Ombre commun",
+      "c1": [
+       ["2027-05-15", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-05-15", "2027-12-31"]
+      ],
+      "t": "35 cm",
+      "n": "6 par jour en comptant tous les poissons de la famille des truites, dont 3 truites fario et 1 ombre au maximum"
+     },
+     {
+      "e": "Brochet",
+      "c1": [
+       ["2027-04-24", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-01-31"],
+       ["2027-04-24", "2027-12-31"]
+      ],
+      "t": "60 cm",
+      "n": "1 par jour"
+     },
+     {
+      "e": "Sandre",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-03-07"],
+       ["2027-05-15", "2027-12-31"]
+      ],
+      "t": "50 cm en 2e catégorie",
+      "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"
+     },
+     {
+      "e": "Black-bass",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-04-30"],
+       ["2027-07-01", "2027-12-31"]
+      ],
+      "t": "30 cm en 2e catégorie",
+      "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"
+     },
+     {
+      "e": "*",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-12-31"]
+      ]
+     }
+    ],
+    "regles": ["1re catégorie : pas de pêche les jeudis et vendredis jusqu'au 30 avril, sauf jours fériés.", "Sur certaines rivières, truite fario et ombre sont à remettre à l'eau : voir l'article 4 de l'arrêté.", "Pêche en marchant dans l'eau interdite du 13 mars au 14 mai sur l'Aube, la Seine, la Bèze et une partie de la Tille et de la Norges."],
+    "sources": [
+     ["Affiche de la préfecture, arrêté 1955 du 11 décembre 2026", "https://panneau-pocket.s3.gra.perf.cloud.ovh.net/source/sign_pdf/7703094096b21279b2a0b28.00141412-1797334939.pdf"],
+     ["Préfecture de la Côte-d'Or : pêche", "https://www.cote-dor.gouv.fr/Actions-de-l-Etat/Environnement/Peche/Conditions-de-peche-AP-annuel"]
+    ],
+    "verifie": "2026-12-30"
+   },
+   "10": {
+    "nom": "Aube",
+    "annee": 2027,
+    "lignes": [
+     {
+      "e": "Truite fario, Omble de fontaine",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "t": "25 cm",
+      "n": "6 par jour, toutes truites et ombres comptées"
+     },
+     {
+      "e": "Truite arc-en-ciel",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-12-31"]
+      ],
+      "t": "25 cm",
+      "n": "6 par jour, toutes truites et ombres comptées"
+     },
+     {
+      "e": "Ombre commun",
+      "c1": [
+       ["2027-05-15", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-05-15", "2027-12-31"]
+      ],
+      "t": "30 cm",
+      "n": "6 par jour, toutes truites et ombres comptées. À remettre à l'eau dans une partie du département."
+     },
+     {
+      "e": "Brochet",
+      "c1": [
+       ["2027-04-24", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-01-31"],
+       ["2027-04-24", "2027-12-31"]
+      ],
+      "t": "60 cm",
+      "n": "2 par jour en 1re catégorie. En 2e : 3 par jour avec sandres et black-bass, dont 2 brochets.",
+      "c1n": "Du 13 mars au 23 avril : remettre tout brochet à l'eau."
+     },
+     {
+      "e": "Sandre",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-01-31"],
+       ["2027-06-12", "2027-12-31"]
+      ],
+      "t": "50 cm en 2e catégorie",
+      "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"
+     },
+     {
+      "e": "Black-bass",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-12-31"]
+      ],
+      "t": "30 cm en 2e catégorie",
+      "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"
+     },
+     {
+      "e": "*",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-12-31"]
+      ]
+     }
+    ],
+    "regles": ["4 lignes au plus en 2e catégorie, 1 ligne en 1re (2 dans certains endroits).", "Quand le brochet est fermé : pas de pêche au vif, au poisson mort ou au leurre à brochet en 2e catégorie.", "Lacs de la Forêt d'Orient : ouverture le 1er avril, brochet le 24 avril, sandre le 12 juin 2027."],
+    "sources": [
+     ["Affiche de la préfecture, arrêtés du 6 et du 16 novembre 2026", "https://panneau-pocket.s3.gra.perf.cloud.ovh.net/source/sign_pdf/20247514126b056472946838.10784472-1795515506.pdf"]
+    ],
+    "verifie": "2026-12-30"
+   },
+   "18": {
+    "nom": "Cher",
+    "annee": 2027,
+    "lignes": [
+     {
+      "e": "Truite fario, Omble de fontaine",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "t": "25 cm"
+     },
+     {
+      "e": "Truite arc-en-ciel",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-12-31"]
+      ],
+      "t": "25 cm",
+      "c2n": "Sur la Loire et l'Allier : du 13 mars au 19 septembre seulement."
+     },
+     {
+      "e": "Ombre commun",
+      "c1": [
+       ["2027-05-15", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-05-15", "2027-12-31"]
+      ],
+      "t": "30 cm"
+     },
+     {
+      "e": "Brochet",
+      "c1": [
+       ["2027-04-24", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-01-31"],
+       ["2027-04-24", "2027-12-31"]
+      ],
+      "t": "60 cm",
+      "c1n": "Du 13 mars au 23 avril : remettre tout brochet à l'eau."
+     },
+     {
+      "e": "Sandre",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-01-31"],
+       ["2027-04-24", "2027-12-31"]
+      ],
+      "t": "50 cm en 2e catégorie"
+     },
+     {
+      "e": "Black-bass",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-04-25"],
+       ["2027-07-03", "2027-12-31"]
+      ],
+      "t": "30 cm en 2e catégorie"
+     },
+     {
+      "e": "*",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-12-31"]
+      ]
+     }
+    ],
+    "regles": ["Pêche en marchant dans l'eau en 1re catégorie : seulement du 1er mai au 19 septembre.", "Saumon et truite de mer : pêche interdite.", "Plan d'eau de Sidiailles : dates à part, voir l'arrêté.", "Dans certains endroits, brochet, sandre, perche et black-bass sont à remettre à l'eau : voir l'arrêté 2026-513."],
+    "sources": [
+     ["Arrêté préfectoral DDT-2026-553 (pêche en 2027)", "https://www.cher.gouv.fr/sites/default/files/2026-12/Arr%C3%AAt%C3%A9%20N%C2%B0%20DDT-2026%20-%20553%20ouverture%20p%C3%AAche%202027%20sign%C3%A9.odt.pdf"],
+     ["Préfecture du Cher : tous les arrêtés de pêche", "https://www.cher.gouv.fr/actions-de-letat/environnement-eau-foret-chasse-peche-reserves-naturelles-especes-protegees/chasse-peche/peche/peche"]
+    ],
+    "verifie": "2026-12-30"
+   },
+   "90": {
+    "nom": "Territoire de Belfort",
+    "annee": 2027,
+    "lignes": [
+     {
+      "e": "Truite fario",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "t": "30 cm",
+      "n": "6 par jour avec les autres truites, dont 3 truites fario"
+     },
+     {
+      "e": "Truite arc-en-ciel",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-12-31"]
+      ],
+      "t": "25 cm",
+      "n": "6 par jour, toutes truites comptées"
+     },
+     {
+      "e": "Omble de fontaine",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "t": "25 cm",
+      "n": "6 par jour, toutes truites comptées"
+     },
+     {
+      "e": "Ombre commun",
+      "c1": "interdit, à remettre à l'eau",
+      "c2": "interdit, à remettre à l'eau"
+     },
+     {
+      "e": "Brochet",
+      "c1": [
+       ["2027-04-24", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-01-31"],
+       ["2027-04-24", "2027-12-31"]
+      ],
+      "t": "60 cm",
+      "n": "1 par jour, brochet ou sandre. Aucun sur la Bourbeuse."
+     },
+     {
+      "e": "Sandre",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-01-31"],
+       ["2027-05-29", "2027-12-31"]
+      ],
+      "t": "50 cm en 2e catégorie",
+      "n": "1 par jour, brochet ou sandre"
+     },
+     {
+      "e": "Black-bass",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": "interdit, à remettre à l'eau"
+     },
+     {
+      "e": "*",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-12-31"]
+      ]
+     }
+    ],
+    "regles": ["1 ligne en 1re catégorie, 4 lignes en 2e.", "Du dernier dimanche de janvier au dernier samedi d'avril, en 2e catégorie : pas de pêche au vif, au poisson mort ou au leurre à brochet (sauf mouche artificielle).", "Poisson-chat et perche soleil : ne pas les remettre à l'eau, les transporter morts."],
+    "sources": [
+     ["Arrêté préfectoral 90-2026-11-23-00008 du 23 novembre 2026", "https://www.mairie-de-cravanche.fr/wp-content/uploads/ARP_2027_signe.pdf"]
+    ],
+    "verifie": "2026-12-30"
    }
   },
   "national": {
