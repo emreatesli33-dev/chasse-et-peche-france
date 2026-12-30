@@ -997,6 +997,15 @@
   {
    "jour": "2027-01-24",
    "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Saône-et-Loire), le dernier jour est le 31 janvier.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
    "dep": "79",
    "mode": "pêche",
    "titre": "Brochet, 2e catégorie : plus qu'une semaine",
@@ -3344,6 +3353,15 @@
    "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
   },
   {
+   "jour": "2027-03-07",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Saône-et-Loire), le dernier jour est le 14 mars.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
    "jour": "2027-03-12",
    "heure": "18:00",
    "dep": "03",
@@ -4903,6 +4921,78 @@
   {
    "jour": "2027-03-12",
    "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Saône-et-Loire), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Saône-et-Loire), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Saône-et-Loire), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Saône-et-Loire), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Saône-et-Loire), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Saône-et-Loire), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Saône-et-Loire), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Saône-et-Loire), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
    "dep": "79",
    "mode": "pêche",
    "titre": "Truite fario, 1re catégorie : ça ouvre demain",
@@ -5286,6 +5376,15 @@
    "titre": "Sanglier : ça ouvre demain",
    "texte": "Dans ce département (Pas-de-Calais), la période commence le 1er avril. Regardez les conditions avant de partir.",
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-62.pdf"
+  },
+  {
+   "jour": "2027-04-10",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Saône-et-Loire), le dernier jour est le 17 avril.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
   },
   {
    "jour": "2027-04-11",
@@ -5830,6 +5929,24 @@
   {
    "jour": "2027-04-23",
    "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Saône-et-Loire), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Saône-et-Loire), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
    "dep": "79",
    "mode": "pêche",
    "titre": "Brochet, 1re catégorie : ça ouvre demain",
@@ -6330,6 +6447,33 @@
    "titre": "Ombre commun, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Haute-Saône), la période commence le 15 mai. Regardez les conditions avant de partir.",
    "source": "https://www.peche-haute-saone.com/images/ARP_FD70.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Saône-et-Loire), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Ombre commun, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Saône-et-Loire), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Saône-et-Loire), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
   },
   {
    "jour": "2027-05-14",
@@ -6924,6 +7068,15 @@
    "titre": "Black-bass, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Rhône), la période commence le 19 juin. Regardez les conditions avant de partir.",
    "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-06-18",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Saône-et-Loire), la période commence le 19 juin. Regardez les conditions avant de partir.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
   },
   {
    "jour": "2027-06-23",
@@ -9129,6 +9282,87 @@
    "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
    "texte": "Dans ce département (Haute-Saône), le dernier jour est le 19 septembre.",
    "source": "https://www.peche-haute-saone.com/images/ARP_FD70.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Saône-et-Loire), le dernier jour est le 19 septembre.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Saône-et-Loire), le dernier jour est le 19 septembre.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Saône-et-Loire), le dernier jour est le 19 septembre.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Saône-et-Loire), le dernier jour est le 19 septembre.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Saône-et-Loire), le dernier jour est le 19 septembre.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Saône-et-Loire), le dernier jour est le 19 septembre.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Saône-et-Loire), le dernier jour est le 19 septembre.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Saône-et-Loire), le dernier jour est le 19 septembre.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "71",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Saône-et-Loire), le dernier jour est le 19 septembre.",
+   "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
   },
   {
    "jour": "2027-09-12",
