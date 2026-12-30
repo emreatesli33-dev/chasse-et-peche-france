@@ -730,7 +730,7 @@ dialog::backdrop{background:#0008}
 .big{font-size:28px;color:var(--acc)}
 .small{font-size:17px;color:var(--soft)}
 .in a:not(.go),#list a:not(.go){color:var(--link);font-weight:600}
-dialog[open]{display:flex;flex-direction:column}#body{flex:1 0 auto}.foot{position:sticky;bottom:0;margin-top:-94px;padding:12px 16px calc(12px + var(--safe));background:var(--bg)}#body:focus{outline:0}.back{display:block;width:100%;height:66px;border-radius:16px;background:var(--deep);color:#fff;font-size:23px;font-weight:600;box-shadow:0 4px 16px #0005}
+dialog[open]{display:flex;flex-direction:column}#body{flex:1 0 auto}.mini #nav,.mini #top,.mini #tools,.mini .foot{zoom:.85}.foot{position:sticky;bottom:0;margin-top:-94px;padding:12px 16px calc(12px + var(--safe));background:var(--bg)}#body:focus{outline:0}.back{display:block;width:100%;height:66px;border-radius:16px;background:var(--deep);color:#fff;font-size:23px;font-weight:600;box-shadow:0 4px 16px #0005}
 .night #modes [aria-pressed=false]{color:var(--soft)}.night .back{background:#2c6645}.pin{width:26px!important;height:26px!important;margin:-13px 0 0 -13px!important;border-radius:50%;background:var(--mode);border:5px solid #fff;box-shadow:0 2px 8px #0008}
 .coin{width:24px!important;height:24px!important;margin:-12px 0 0 -12px!important;border-radius:6px;transform-origin:center;background:var(--sun);border:4px solid var(--deep);box-shadow:0 2px 8px #0008}
 #brand{display:flex;align-items:center;gap:14px;margin:18px 0 0;font:700 27px "Barlow Condensed","Arial Narrow",sans-serif;color:var(--deep)}#brand img{border-radius:12px}
@@ -1405,6 +1405,7 @@ function coinsPage(){
   if(pt){const i=el('input');i.id='nm';i.maxLength=40;i.value=$('place').textContent==='Pas de réponse'?'':$('place').textContent;i.setAttribute('aria-label','Nom du coin');const b=el('button','go',"Garder l'endroit affiché");
     b.onclick=()=>{const ok=keep([...coins(),{n:i.value.trim()||'Mon coin',a:+pt.lat.toFixed(5),o:+pt.lng.toFixed(5)}]);said.hidden=false;said.textContent=ok?'C\'est enregistré.':'Impossible : ce téléphone refuse de garder les données.';if(ok){b.remove();i.remove();lab.remove();list()}};
     const lab=el('p','','Donnez-lui un nom :');box.append(lab,i,b)}
+  box.append(townBox('Chercher un autre endroit à garder :',c=>{const ok=keep([...coins(),{n:c.n,a:+c.a.toFixed(5),o:+c.o.toFixed(5)}]);said.hidden=false;said.textContent=ok?c.n+' : c\'est enregistré.':'Impossible : ce téléphone refuse de garder les données.';if(ok)list();said.scrollIntoView({block:'center'})}));
   const l=el('div');box.append(said,l,el('p','note','Vos coins restent sur ce téléphone. Personne d\'autre ne les voit. Si vous changez de téléphone ou effacez les données du navigateur, ils sont perdus : gardez une copie.'),copyBtn(),el('p','note','2 coins restent gratuits pour toujours. Coins sans limite, vent au poste et rivière de vos coins :'),full());
   function list(){const a=coins();l.replaceChildren(el('h3','',a.length?'Mes endroits':'Aucun endroit gardé pour le moment'));
     a.forEach((c,k)=>{const r=el('div','two'),g=el('button','go',c.n),x=el('button','go del','Effacer');g.onclick=()=>{home();pick([c.a,c.o])};
@@ -1518,14 +1519,24 @@ async function studyCoin(c,date){
   if(h){if(h.d>=3)say(-2,'eau qui monte');else say(1,h.d<=-3?'eau qui baisse':'niveau d\'eau stable')}
   if(r.open)r.pts+=Math.min(1,r.open/20);
   return r}
+let satNear=null,hub=null; // satNear : chercher autour d'un endroit au lieu de comparer mes coins
+// l'endroit, puis six points à 15 km ; la mer et l'étranger n'ont pas de commune
+async function around(c){const P=[[0,0],...[0,60,120,180,240,300].map(d=>[15/111.2*Math.cos(d*Math.PI/180),15/111.2*Math.sin(d*Math.PI/180)/Math.cos(c.a*Math.PI/180)])];
+  const R=await Promise.all(P.map(async([y,x],k)=>{const a=c.a+y,o=c.o+x,t=(await get('https://geo.api.gouv.fr/communes?lat='+a.toFixed(5)+'&lon='+o.toFixed(5)+'&fields=nom,code,departement').catch(()=>0))?.[0];return t&&{n:t.nom,a,o,km:k?15:0}}));
+  return R.filter((r,i)=>r&&R.findIndex(x=>x&&x.n===r.n)===i)}
 function satPage(back){
-  const box=el('div','in'),h=el('h2','','Où aller ?');h.id='dt';let date=nextDay(6),turn=0;const hunt=mode==='hunt',C=coins(),out=el('div');out.setAttribute('aria-live','polite');
-  box.append(h,el('p','',(hunt?'Pour la chasse.':'Pour la pêche.')+' L\'appli compare vos coins et en conseille un.'),full());
-  if(!C.length){const b=el('button','go','Ouvrir Mes coins');b.onclick=()=>coinsPage();box.append(el('p','note','Il me faut au moins un coin gardé, et deux pour comparer. Cherchez une commune ou touchez la carte, puis « Mes coins » et « Garder l\'endroit affiché ».'),b);box.again=()=>coins().length&&satPage(1);return open(box)}
+  const box=el('div','in'),h=el('h2','','Où aller ?');h.id='dt';let date=nextDay(6),turn=0;let C=coins();const hunt=mode==='hunt',out=el('div');out.setAttribute('aria-live','polite');
+  box.append(h,el('p','',(hunt?'Pour la chasse.':'Pour la pêche.')+' L\'appli compare des endroits et en conseille un.'),full());
+  if(satNear==null||!C.length&&back!==1)satNear=!C.length;if(back!==1)hub=null;
+  const M=el('div','pickd');for(const [n,v] of [['Mes coins',false],['Chercher autour',true]]){const b=el('button','',n);b.setAttribute('aria-pressed',satNear===v);b.onclick=()=>{satNear=v;satPage(1)};M.append(b)}box.append(M);
+  if(satNear){const g=el('p','note','');hub??=pt&&{a:pt.lat,o:pt.lng,n:commune?.nom||$('place').textContent};box.append(townBox('Chercher autour de quelle commune ?',c=>{hub=c;satPage(1)}));g.textContent=hub?'Je cherche à 15 km autour de '+hub.n+'.':'Écrivez une commune.';box.append(g);if(!hub)return back===1?$('body').replaceChildren(box):open(box)}
+  else 
+if(!C.length){const b=el('button','go','Ouvrir Mes coins');b.onclick=()=>coinsPage();box.append(el('p','note','Il me faut au moins un coin gardé, et deux pour comparer. Cherchez une commune ou touchez la carte, puis « Mes coins » et « Garder l\'endroit affiché ».'),b);box.again=()=>coins().length&&satPage(1);return back===1?$('body').replaceChildren(box):open(box)}
   const T=el('div','pickd');for(const [n,w] of [['Samedi',6],['Dimanche',0]]){const b=el('button','',n),k=nextDay(w);b.append(el('span','',day(k)));b.setAttribute('aria-pressed',w===6);b.onclick=()=>{date=k;for(const o of T.children)o.setAttribute('aria-pressed',o===b);go()};T.append(b)}
   box.append(T,out);back===1?$('body').replaceChildren(box):open(box);
-  async function go(){const me=++turn;out.replaceChildren(el('p','note','Je regarde '+(C.length>1?'vos '+C.length+' coins':'votre coin')+'…'));
-    const A=[];for(let k=0;k<C.length;k+=4){A.push(...await Promise.all(C.slice(k,k+4).map(c=>studyCoin(c,date).catch(()=>({...c,why:[],mid:[],bad:[],pts:-9,fail:1})))));if(me!==turn)return;if(A.length<C.length)out.firstChild.textContent='Je regarde vos coins… '+A.length+' sur '+C.length}
+  async function go(){const me=++turn;out.replaceChildren(el('p','note',satNear?'Je cherche autour…':'Je regarde '+(C.length>1?'vos '+C.length+' coins':'votre coin')+'…'));
+    if(satNear){C=await around(hub);if(me!==turn)return;if(!C.length){const b=el('button','go','Réessayer');b.onclick=go;return out.replaceChildren(el('p','note','Pas de réponse, ou pas de commune ici. Essayez une autre commune.'),b)}}
+    const A=[];for(let k=0;k<C.length;k+=4){A.push(...await Promise.all(C.slice(k,k+4).map(c=>studyCoin(c,date).catch(()=>({...c,why:[],mid:[],bad:[],pts:-9,fail:1})))));if(me!==turn)return;if(A.length<C.length)out.firstChild.textContent=(satNear?'Je compare les endroits… ':'Je regarde vos coins… ')+A.length+' sur '+C.length}
     const known=r=>r.wx||r.open!=null,ok=A.filter(r=>!r.stop&&known(r)&&r.wx).sort((a,b)=>b.pts-a.pts),best=ok[0],cap=s=>s?s[0].toUpperCase()+s.slice(1):s;out.replaceChildren();
     if(A.every(r=>!known(r))){const b=el('button','go','Réessayer');b.onclick=go;out.append(el('p','note',navigator.onLine?'Pas de réponse. Réessayez dans un moment.':'Pas de réseau : je ne peux pas comparer vos coins maintenant.'),b);return}
     const N=new Date(date+'T12:00Z').toLocaleDateString('fr-FR',{weekday:'long',timeZone:'UTC'}),d=el('div','best'+(best&&best.pts>=0?'':' none'));
@@ -1536,27 +1547,28 @@ function satPage(back){
       if(vs)d.append(el('p','','À '+vs.n+', c\'est moins bien'+(less.length?' : '+less.join(', '):'')+'.'));else if(same)d.append(el('p','',ok[1].n+' se vaut. Prenez le plus près.'));
       const b=el('button','go','Voir ce coin');b.onclick=()=>{history.back();setTimeout(()=>pick([best.a,best.o]),60)};d.append(b)}
     else d.append(el('span','',cap(N)),el('b','',best?'Rien de bon ce jour-là':'Aucun coin conseillé'),el('p','',best?'Le moins mauvais : '+best.n+'. '+cap(best.bad.join(', '))+'.':'Regardez pourquoi ci-dessous.'));
-    out.append(d,el('h3','','Vos coins'));
-    for(const r of A.sort((a,b)=>!!a.stop-!!b.stop||b.pts-a.pts)){const e=el('div','row');e.append(el('b','',r.n+(r.com&&r.com.nom!==r.n?' ('+r.com.nom+')':'')));
+    out.append(d);if(satNear)out.append(el('p','note','Attention : l\'appli ne sait pas à qui est le terrain. '+(hunt?'Vérifiez que vous avez le droit d\'y chasser.':'Vérifiez votre carte de pêche et l\'accord du propriétaire.')));out.append(el('h3','',satNear?'Endroits comparés':'Vos coins'));
+    for(const r of A.sort((a,b)=>!!a.stop-!!b.stop||b.pts-a.pts)){const e=el('div','row');e.append(el('b','',r.n+(satNear?r.km?', à '+r.km+' km':'':r.com&&r.com.nom!==r.n?' ('+r.com.nom+')':'')));
       if(r.stop)e.append(flag(['Non : '+r.stop,0]));
       e.append(el('span','',r.open==null?'Ouvert ou fermé : inconnu ici':r.open?r.open+(hunt?' gibier':' poisson')+(r.open>1?'s':'')+' en période ouverte':'Rien d\'ouvert parmi '+(hunt?'le gibier vu':'les poissons vus')+' ici'));
       if(r.open!=null&&!r.checked)e.append(el('span','small',r.proj?'Dates du projet de la préfecture, pas encore signé : demandez à la fédération de pêche.':'Dates nationales : l\'arrêté du département n\'est pas vérifié pour ce jour.'));
       e.append(el('span','',r.wx?(r.wx.lo===r.wx.hi?r.wx.lo+' °C, ':'De '+r.wx.lo+' à '+r.wx.hi+' °C, ')+wet(r.wx.mm).toLowerCase()+', '+force(r.wx.wind).toLowerCase()+' ('+kmh(r.wx.wind)+' km/h)':'Pas de météo pour ce jour'));
       if(!hunt)e.append(el('span','',r.h?r.h.n+', à '+r.h.km+' km : '+(r.h.d>=3?'+ '+r.h.d+' cm en 24 h':r.h.d<=-3?r.h.d+' cm en 24 h':'niveau stable'):'Pas de mesure d\'eau à côté'));
+      if(satNear&&!(r===best&&best.pts>=0)){const b=el('button','go alt','Voir '+r.n);b.onclick=()=>{home();pick([r.a,r.o])};e.append(b)}
       out.append(e)}
-    if(C.length<2)out.append(el('p','note','Gardez un deuxième coin pour que l\'appli puisse comparer.'));
+    if(!satNear&&C.length<2)out.append(el('p','note','Gardez un deuxième coin pour que l\'appli puisse comparer.'));
     out.append(el('p','note','Comment je choisis : j\'écarte ce qui est fermé, l\'orage et le vent très fort. Ensuite, le moins de vent et de pluie gagne.'+(hunt?'':' Une eau qui monte fait perdre des points. Le niveau d\'eau est celui d\'aujourd\'hui, il peut changer.')+' C\'est une aide, pas une garantie.'),el('p','small','Prévisions : MET Norway.'+(hunt?'':' Eau : Hub\'Eau, Vigicrues.')+' Les prévisions changent : regardez encore la veille.'))}
   go()}
 
 // --- affichage : jour, nuit, plein soleil, taille du texte
 let look={c:'auto',z:'1'};try{look={...look,...JSON.parse(localStorage.getItem('cp-look'))}}catch{}
 const dark=matchMedia('(prefers-color-scheme:dark)');
-function applyLook(){const n=look.c==='night'||look.c==='auto'&&dark.matches,b=document.body;b.classList.toggle('night',n);b.classList.toggle('bright',look.c==='bright');b.style.setProperty('--z',look.z);
+function applyLook(){const n=look.c==='night'||look.c==='auto'&&dark.matches,b=document.body;b.classList.toggle('night',n);b.classList.toggle('bright',look.c==='bright');b.style.setProperty('--z',look.z);b.classList.toggle('mini',+look.z<1);
   document.querySelector('[name=theme-color]').content=n?'#121d17':look.c==='bright'?'#000000':'#1f3a2a';snap(at)}
 dark.addEventListener('change',applyLook);
 function lookPage(){
   const box=el('div','in'),h=el('h2','','Affichage');h.id='dt';box.append(h);
-  for(const [t,k,L] of [['Taille du texte','z',[['Normale','1'],['Grande','1.15'],['Très grande','1.3']]],['Couleurs','c',[['Automatique, comme le téléphone','auto'],['Jour','day'],['Nuit','night'],['Plein soleil, noir sur blanc','bright']]]]){
+  for(const [t,k,L] of [['Taille du texte','z',[['Petite','.85'],['Normale','1'],['Grande','1.15'],['Très grande','1.3']]],['Couleurs','c',[['Automatique, comme le téléphone','auto'],['Jour','day'],['Nuit','night'],['Plein soleil, noir sur blanc','bright']]]]){
     const g=el('div');for(const [n,v] of L){const b=el('button','opt');b.append(el('i'),el('span','',n));b.setAttribute('aria-pressed',look[k]===v);b.onclick=()=>{look[k]=v;try{localStorage.setItem('cp-look',JSON.stringify(look))}catch{}applyLook();for(const o of g.children)o.setAttribute('aria-pressed',o===b)};g.append(b)}
     box.append(el('h3','',t),g)}
   const c=el('button','go alt','Sources et photos');c.onclick=()=>$('info').click();box.append(c);open(box)}
@@ -1776,10 +1788,14 @@ function locate(){
   navigator.geolocation.getCurrentPosition(ok,e=>e.code===1?no(e):navigator.geolocation.getCurrentPosition(ok,no,{timeout:12000,maximumAge:600000}),{enableHighAccuracy:true,timeout:12000,maximumAge:30000})}
 locSay('Se localiser');loc.onclick=$('me').onclick=locate;
 let t,sn=0;
-async function search(){const q=$('q').value.trim(),me=++sn;if(q.length<2)return $('hits').replaceChildren();
+async function townsFor(i,out,go,cls,bad){const q=i.value.trim(),me=++sn;if(q.length<2)return out.replaceChildren();
   try{const r=await get('https://geo.api.gouv.fr/communes?nom='+encodeURIComponent(q)+'&fields=nom,centre,departement&boost=population&limit=5');if(me!==sn)return;
-    $('hits').replaceChildren(...(r.length?r.filter(c=>c.centre).map(c=>{const b=el('button','',c.nom+(c.departement?' ('+c.departement.nom+')':''));b.type='button';b.onclick=()=>{$('q').value='';$('q').blur();pick([c.centre.coordinates[1],c.centre.coordinates[0]])};return b}):[el('p','','Aucune commune trouvée.')]))
-  }catch{if(me===sn)$('hits').replaceChildren(el('p','','Pas de réponse. Touchez la carte.'))}}
+    out.replaceChildren(...(r.length?r.filter(c=>c.centre).map(c=>{const b=el('button',cls,c.nom+(c.departement?' ('+c.departement.nom+')':''));b.type='button';b.onclick=()=>{i.value='';i.blur();out.replaceChildren();go({n:c.nom,a:c.centre.coordinates[1],o:c.centre.coordinates[0]})};return b}):[el('p','','Aucune commune trouvée.')]))
+  }catch{if(me===sn)out.replaceChildren(el('p','',bad))}}
+const search=()=>townsFor($('q'),$('hits'),c=>pick([c.a,c.o]),'','Pas de réponse. Touchez la carte.');
+// la même recherche, dans une page
+function townBox(label,go){const w=el('div'),i=el('input','txt'),o=el('div');i.type='search';i.autocomplete='off';i.enterKeyHint='search';i.placeholder='Nom de la commune';i.setAttribute('aria-label',label);o.setAttribute('aria-live','polite');let k;
+  const f=()=>townsFor(i,o,go,'go alt','Pas de réponse. Réessayez dans un moment.');i.oninput=()=>{clearTimeout(k);k=setTimeout(f,250)};i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(k);f()}};w.append(el('p','',label),i,o);return w}
 $('q').oninput=()=>{clearTimeout(t);t=setTimeout(search,250)};
 $('top').onsubmit=e=>{e.preventDefault();clearTimeout(t);search()};
 $('find').onclick=()=>{$('hello').hidden=true;$('q').focus()};
