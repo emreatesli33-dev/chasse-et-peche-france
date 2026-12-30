@@ -16,6 +16,8 @@ const PHOTO=/*PHOTOS*/{};
 const R=/*REGLES*/{};
 // reconnaître l'animal, où, traces : [[titre, texte]…], [[source, lien]…]
 const FICHE=/*FICHES*/{};
+// conseils, dangers et dessins : conseils.js
+const {ART,KNOT,TIPS,box:fig}=/*CONSEILS*/{};
 const $=i=>document.getElementById(i), GB='https://api.gbif.org/v1/occurrence/search', YEAR=new Date().getFullYear();
 let mode='hunt',pt=null,km=8,found=null,commune=null,run=0,ring,pin;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
@@ -167,7 +169,7 @@ function draw(){
   const duo=el('div','duo'),w=el('button'),H=el('button','day'),[hr,left]=legal();w.id='wx';w.onclick=weatherPage;
   H.append(el('span','','Heures légales'),el('b','',hr),el('span','lf',left));H.onclick=()=>{const b=el('div','in'),h=el('h2','','Heures légales');h.id='dt';b.append(h,el('p','',$('place').textContent),dayPanel());open(b)};if(hr)duo.append(H);duo.append(w);out.append(duo);wxBox();
   if(sea&&hunt)out.append(el('p','note','Ce point est en mer ou hors de France. Appuyez sur Pêche, ou touchez la terre.'));
-  const keys=()=>{if(rows.length&&dep())out.append(rules());if(!hunt){const w=el('button','go alt','Niveau des rivières');w.onclick=waterPage;out.append(w)}};let first=1;if(!rows.length)keys();
+  const keys=()=>{if(rows.length&&dep())out.append(rules());if(!hunt){const w=el('button','go alt','Niveau des rivières');w.onclick=waterPage;out.append(w)}const t=el('button','tipc');t.id='day1';t.onclick=()=>tipPage(dayTip()[0]);out.append(t);tipBox()};let first=1;if(!rows.length)keys();
   for(const g of new Set(rows.map(x=>x.g))){
     out.append(el('h3','',g));const box=el('div','grid');let k=0;
     for(const x of rows.filter(x=>x.g===g).sort((a,b)=>(b.o?.[1]||0)-(a.o?.[1]||0)||b.c-a.c)){
@@ -194,9 +196,9 @@ const next1=d=>new Date(Date.parse(d+'T12:00Z')+864e5).toISOString().slice(0,10)
 function until(ps,t){let e=ps.filter(p=>(!p[0]||p[0]<=t)&&t<=p[1]).map(p=>p[1]).sort().pop();
   if(!e){const n=ps.map(p=>p[0]).filter(p=>p>t).sort()[0];return n?'Ouvre le '+day(n):''}
   for(let m;(m=ps.filter(p=>p[0]<=next1(e)&&p[1]>e).map(p=>p[1]).sort().pop());)e=m;return 'Jusqu\'au '+day(e)}
-const ICON={eye:'M12 3v2M12 19v2M4.200 4.200l1.500 1.500M18.300 18.300l1.500 1.500M3 12h2M19 12h2M4.200 19.800l1.500-1.500M18.300 5.700l1.500-1.500M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8',yes:'M4 12.500l5 5L20 6.500',no:'M6 6l12 12M18 6L6 18',book:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6',star:'M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 7.500v4M10 9.500h4'};
+const ICON={tip:'M9 18h6M10 21h4M8.500 14.500a6 6 0 1 1 7 0c-.7.600-1 1.300-1 2.500h-5c0-1.200-.3-1.900-1-2.500',eye:'M12 3v2M12 19v2M4.200 4.200l1.500 1.500M18.300 18.300l1.500 1.500M3 12h2M19 12h2M4.200 19.800l1.500-1.500M18.300 5.700l1.500-1.500M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8',yes:'M4 12.500l5 5L20 6.500',no:'M6 6l12 12M18 6L6 18',book:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6',star:'M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 7.500v4M10 9.500h4'};
 const icon=(i,z=30,w=2.200)=>'<svg viewBox="0 0 24 24" width="'+z+'" height="'+z+'" fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ICON[i]+'"/></svg>';
-$('nav').append(...[['star','Mes coins',()=>coinsPage()],['book','Mon carnet',()=>bookPage()],['eye','Affichage',()=>lookPage()]].map(([i,t,f])=>{const b=el('button');b.innerHTML=icon(i);b.append(el('span','',t));b.onclick=f;return b}));
+$('nav').append(...[['tip','Conseils',()=>tipsPage()],['star','Mes coins',()=>coinsPage()],['book','Carnet',()=>bookPage()]].map(([i,t,f])=>{const b=el('button');b.innerHTML=icon(i);b.append(el('span','',t));b.onclick=f;return b}));
 // la journée : course du soleil, et heures où la loi permet de chasser (1 h avant et après) ou de pêcher (30 min)
 const inn=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
 const mn=d=>{const [h,m]=d.toLocaleTimeString('en-GB',{timeZone:zone(),hour:'2-digit',minute:'2-digit'}).split(':');return h*60+ +m};
@@ -281,7 +283,7 @@ async function weather(me){wx=null;
   catch{if(me!==run)return;wx=false}
   wxBox()}
 const now=()=>wx.filter(x=>x.t<=Date.now()+18e5).pop()||wx[0];
-function wxBox(){const b=$('wx');if(!b)return;b.replaceChildren();
+function wxBox(){tipBox();const b=$('wx');if(!b)return;b.replaceChildren();
   if(wx===null)return b.append(el('b','','Météo'),'On cherche…');
   if(!wx||!wx.length)return b.append(el('b','','Météo indisponible'),'Touchez pour réessayer.');
   const n=now(),o=n.instant.details;b.append(el('b','',Math.round(o.air_temperature)+' °C, '+sky((n.next_1_hours||n.next_6_hours)?.summary.symbol_code).toLowerCase()),o.wind_speed<1.6?force(0):force(o.wind_speed)+', '+SIDE[Math.round(o.wind_from_direction/45)%8])}
@@ -364,6 +366,39 @@ $('info').onclick=()=>{
   const u=el('ul','small');for(const [g,n,s] of [...HUNT,...FISH]){const p=PHOTO[s[0]];if(p){const li=el('li','',n+' : ');li.append(link(p.a,p.p),', '+p.l);u.append(li)}}
   box.append(u);open(box)};
 
+// --- conseils et dangers
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe');
+const forMode=x=>x.g==='Dangers'?!x.m||x.m===mode:(x.g==='Chasse')===(mode==='hunt');
+// conseil du jour : la météo du coin d'abord, sinon la saison, un différent chaque jour
+function dayTip(){const by=i=>TIPS.find(x=>x.i===i),k=Math.floor(Date.now()/864e5),m=+today().slice(5,7);
+  if(pt&&wx?.length){const a=wx.filter(x=>x.t<Date.now()+432e5),c=a.map(x=>(x.next_1_hours||x.next_6_hours)?.summary.symbol_code||''),o=now().instant.details;
+    if(c.some(x=>/thunder/.test(x)))return [by('orage'),'Orage prévu dans le coin'];
+    if(mode==='hunt'&&/fog/.test(c[0]))return [by('brume'),'Brouillard dans le coin'];
+    if(k%2&&mode==='hunt'&&o.wind_speed>=5.5)return [by('vent'),'Il y a du vent aujourd\'hui'];
+    if(k%2&&mode==='fish'&&o.air_temperature<8)return [by('froid'),'Il fait froid aujourd\'hui']}
+  const P=TIPS.filter(x=>forMode(x)&&x.i!=='tel'&&(!x.w||x.w.includes(m))),x=P[k%P.length];return [x,x.w?'C\'est la saison':'Bon à savoir']}
+function tipBox(){const b=$('day1');if(!b)return;const [x,why]=dayTip();b.innerHTML=ART[x.i]();const d=el('span');d.append(el('i','','Le conseil du jour'),el('b','',x.t),x.s);b.append(d);b.title=why}
+const sos=()=>{const a=el('a','sos');a.href='tel:112';a.append(el('b','','112'),el('span','','Urgence : touchez pour appeler les secours'));return a};
+const tipRow=x=>{const b=el('button','tl');b.innerHTML=ART[x.i]();const d=el('span');d.append(el('b','',x.t),x.s);b.append(d);b.onclick=()=>tipPage(x);return b};
+function tipsPage(){
+  const box=el('div','in'),h=el('h2','','Conseils');h.id='dt';const i=el('input','txt');i.type='search';i.id='tq';i.placeholder='Chercher : nœud, tique, vent…';i.setAttribute('aria-label','Chercher un conseil');i.enterKeyHint='search';
+  const [x,why]=dayTip(),d=el('button','tday');d.innerHTML=ART[x.i]();const p=el('span');p.append(el('i','','Le conseil du jour. '+why+'.'),el('b','',x.t),x.s);d.append(p);d.onclick=()=>tipPage(x);
+  const l=el('div'),G=mode==='hunt'?['Chasse','Dangers','Nœuds','Pêche']:['Nœuds','Pêche','Dangers','Chasse'];
+  const show=()=>{const w=norm(i.value.trim()).split(/\s+/).filter(Boolean);d.hidden=!!w.length;
+    const R=TIPS.filter(t=>w.every(v=>norm([t.t,t.s,t.g,t.k,...(t.p||[]),...(t.fish||[]).flat()].join(' ')).includes(v)));
+    l.replaceChildren(...G.flatMap(g=>{const a=R.filter(t=>t.g===g);return a.length?[el('h3','',g==='Dangers'?'Dangers, chasse et pêche':g==='Nœuds'?'Les 5 nœuds de base':g),...a.map(tipRow)]:[]}));
+    if(!R.length)l.append(el('p','note','Rien trouvé. Essayez un seul mot, par exemple « appât ».'))};
+  i.oninput=show;show();box.append(h,i,sos(),d,l,el('p','note','Ces conseils ne remplacent pas la loi, votre arrêté préfectoral, ni les consignes de votre société de chasse ou de votre association de pêche.'));open(box)}
+function tipPage(x){
+  const box=el('div','in'),h=el('h2','',x.t);h.id='dt';const s=el('p','lead',x.s),K=KNOT[x.i];box.append(h,s);
+  if(K){for(let k=0;k<x.p.length;k++){const r=el('div','stepk');r.innerHTML=fig(K[k]());r.append(el('p','',k+1+'. '+x.p[k]));box.append(r)}}
+  else{const f=el('div','bigfig');f.innerHTML=ART[x.i]();box.append(f);if(x.p){const o=el('ol','tips');o.append(...x.p.map(t=>el('li','',t)));box.append(o)}
+    if(x.fish)for(const [n,a] of x.fish){const e=FISH.find(f=>f[1]===n),p=PHOTO[e[2][0]],r=el('div','bait'),i=el('img');i.alt='';i.loading='lazy';i.src=p.u;i.onerror=()=>i.remove();const d=el('span');d.append(el('b','',n),a);r.append(i,d);box.append(r)}
+    if(x.n)box.append(el('p','note',x.n))}
+  if(x.i==='appats'&&dep()&&mode==='fish')box.append(rules());
+  if(x.g==='Dangers')box.append(sos());
+  box.append(el('h3','',x.o?'Source officielle':'Sources'));for(const [t,u] of x.l)box.append(link(t,u,'go alt'));box.append(el('p','small','Lu le 30 décembre 2026. Dessins faits pour cette appli.'));open(box)}
+
 // --- affichage : jour, nuit, plein soleil, taille du texte
 let look={c:'auto',z:'1'};try{look={...look,...JSON.parse(localStorage.getItem('cp-look'))}}catch{}
 const dark=matchMedia('(prefers-color-scheme:dark)');
@@ -376,7 +411,7 @@ function lookPage(){
     const g=el('div');for(const [n,v] of L){const b=el('button','opt');b.append(el('i'),el('span','',n));b.setAttribute('aria-pressed',look[k]===v);b.onclick=()=>{look[k]=v;try{localStorage.setItem('cp-look',JSON.stringify(look))}catch{}applyLook();for(const o of g.children)o.setAttribute('aria-pressed',o===b)};g.append(b)}
     box.append(el('h3','',t),g)}
   const c=el('button','go alt','Sources et photos');c.onclick=()=>$('info').click();box.append(c);open(box)}
-applyLook();
+applyLook();$('look').onclick=()=>lookPage();$('look2').onclick=()=>lookPage();
 
 // --- position et recherche
 map.on('click',e=>pick(e.latlng));
