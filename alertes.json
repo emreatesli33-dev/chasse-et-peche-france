@@ -214,6 +214,15 @@
   {
    "jour": "2027-01-24",
    "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ain), le dernier jour est le 31 janvier.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
    "dep": "03",
    "mode": "pêche",
    "titre": "Brochet, 2e catégorie : plus qu'une semaine",
@@ -435,6 +444,15 @@
    "titre": "Lapin de garenne : plus qu'une semaine",
    "texte": "Dans ce département (Indre), le dernier jour est le 31 janvier.",
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-36.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 31 janvier.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
   },
   {
    "jour": "2027-01-24",
@@ -3254,6 +3272,15 @@
    "source": "https://panneau-pocket.s3.gra.perf.cloud.ovh.net/source/sign_pdf/7703094096b21279b2a0b28.00141412-1797334939.pdf"
   },
   {
+   "jour": "2027-02-28",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 7 mars.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
    "jour": "2027-03-04",
    "heure": "18:00",
    "dep": "62",
@@ -3279,6 +3306,15 @@
    "titre": "Sandre, 2e catégorie : plus qu'une semaine",
    "texte": "Dans ce département (Rhône), le dernier jour est le 13 mars.",
    "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-03-07",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ain), le dernier jour est le 14 mars.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
   },
   {
    "jour": "2027-03-07",
@@ -3360,6 +3396,78 @@
    "titre": "Sandre, 2e catégorie : plus qu'une semaine",
    "texte": "Dans ce département (Saône-et-Loire), le dernier jour est le 14 mars.",
    "source": "https://www.saone-et-loire.gouv.fr/contenu/telechargement/35863/301383/file/20221222_AP-Permanent-p%C3%AAche.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ain), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ain), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ain), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ain), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ain), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ain), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ain), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ain), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
   },
   {
    "jour": "2027-03-12",
@@ -3999,6 +4107,69 @@
    "titre": "Black-bass, 1re catégorie : ça ouvre demain",
    "texte": "Dans ce département (Hérault), la période commence le 13 mars. Regardez les conditions avant de partir.",
    "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Isère), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Isère), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Isère), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Isère), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Isère), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Isère), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Isère), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
   },
   {
    "jour": "2027-03-12",
@@ -5425,6 +5596,33 @@
   {
    "jour": "2027-04-23",
    "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ain), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ain), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ain), le dernier jour est le 30 avril.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
    "dep": "03",
    "mode": "pêche",
    "titre": "Brochet, 1re catégorie : ça ouvre demain",
@@ -5619,6 +5817,33 @@
    "titre": "Brochet, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Hérault), la période commence le 24 avril. Regardez les conditions avant de partir.",
    "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Isère), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Isère), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Isère), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
   },
   {
    "jour": "2027-04-23",
@@ -6071,6 +6296,15 @@
    "source": "https://www.haute-loire.gouv.fr/sites/default/files/2026-12/AP%20r%C3%A8glementaire%20p%C3%AAche%20Haute-Loire%202027.pdf"
   },
   {
+   "jour": "2027-04-25",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 2 mai.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
    "jour": "2027-04-30",
    "heure": "18:00",
    "dep": "07",
@@ -6123,6 +6357,33 @@
    "titre": "Black-bass, 2e catégorie : plus qu'une semaine",
    "texte": "Dans ce département (Lozère), le dernier jour est le 9 mai.",
    "source": "https://www.montsderandon.fr/userfile/fichier-telechargement/0d2fa69626aa-Ap-peche_modifie_2027_RAA.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ain), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Ombre commun, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ain), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ain), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
   },
   {
    "jour": "2027-05-14",
@@ -6249,6 +6510,24 @@
    "titre": "Sandre, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Côte-d'Or), la période commence le 15 mai. Regardez les conditions avant de partir.",
    "source": "https://panneau-pocket.s3.gra.perf.cloud.ovh.net/source/sign_pdf/7703094096b21279b2a0b28.00141412-1797334939.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Isère), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Ombre commun, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Isère), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
   },
   {
    "jour": "2027-05-14",
@@ -7225,6 +7504,15 @@
   {
    "jour": "2027-06-25",
    "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ain), la période commence le 26 juin. Regardez les conditions avant de partir.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-06-25",
+   "heure": "18:00",
    "dep": "34",
    "mode": "pêche",
    "titre": "Black-bass, 2e catégorie : ça ouvre demain",
@@ -7266,6 +7554,15 @@
    "titre": "Black-bass, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Côte-d'Or), la période commence le 1er juillet. Regardez les conditions avant de partir.",
    "source": "https://panneau-pocket.s3.gra.perf.cloud.ovh.net/source/sign_pdf/7703094096b21279b2a0b28.00141412-1797334939.pdf"
+  },
+  {
+   "jour": "2027-06-30",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Isère), la période commence le 1er juillet. Regardez les conditions avant de partir.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
   },
   {
    "jour": "2027-06-30",
@@ -7356,6 +7653,87 @@
    "titre": "Black-bass, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Vienne), la période commence le 3 juillet. Regardez les conditions avant de partir.",
    "source": "https://www.moncontour-de-poitou.fr/wp-content/uploads/2026/12/Arrete-Peche-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ain), le dernier jour est le 19 septembre.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ain), le dernier jour est le 19 septembre.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ain), le dernier jour est le 19 septembre.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ain), le dernier jour est le 19 septembre.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ain), le dernier jour est le 19 septembre.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ain), le dernier jour est le 19 septembre.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ain), le dernier jour est le 19 septembre.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ain), le dernier jour est le 19 septembre.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "01",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ain), le dernier jour est le 19 septembre.",
+   "source": "https://www.ain.gouv.fr/contenu/telechargement/38288/267180/file/20261214ARP2027VRaa.pdf"
   },
   {
    "jour": "2027-09-12",
@@ -9759,6 +10137,87 @@
    "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
    "texte": "Dans ce département (Territoire de Belfort), le dernier jour est le 19 septembre.",
    "source": "https://www.mairie-de-cravanche.fr/wp-content/uploads/ARP_2027_signe.pdf"
+  },
+  {
+   "jour": "2027-10-03",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 10 octobre.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
+   "jour": "2027-10-03",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 10 octobre.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
+   "jour": "2027-10-03",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 10 octobre.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
+   "jour": "2027-10-03",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 10 octobre.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
+   "jour": "2027-10-03",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 10 octobre.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
+   "jour": "2027-10-03",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 10 octobre.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
+   "jour": "2027-10-03",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 10 octobre.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
+   "jour": "2027-10-03",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 10 octobre.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
+   "jour": "2027-10-03",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 10 octobre.",
+   "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
   },
   {
    "jour": "2027-11-14",
