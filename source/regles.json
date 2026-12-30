@@ -285,22 +285,21 @@
     "general": ["2026-09-20", "2027-02-28", "à partir de 9 h"],
     "lignes": [
      ["Sanglier", "2026-06-01", "2027-03-31", "Affût, approche ou battue. Plan de gestion : voir l'arrêté sanglier."],
-     ["Sanglier", "2027-04-01", "2027-05-31", "Seulement pour protéger les semis."],
+     ["Sanglier", "2027-04-01", "2027-05-31", "Affût ou approche, battue exceptionnelle. Seulement pour protéger les semis."],
      ["Chevreuil", "2026-06-01", "2026-09-19", "Plan de chasse. Affût ou approche."],
      ["Chevreuil", "2026-09-20", "2027-02-28", "Plan de chasse."],
      ["Cerf", "2026-09-01", "2026-09-19", "Plan de chasse. Affût ou approche."],
-     ["Cerf", "2026-09-20", "2027-02-28", "Plan de chasse."],
+     ["Cerf", "2026-09-20", "2027-02-28", "Plan de chasse. Affût, approche ou battue."],
+     ["Lièvre", "2026-10-18", "2026-11-22", "Là où il y a un plan de chasse. Ailleurs : seulement le 18 octobre, ou le 18 et le 25 octobre, selon la commune."],
      ["Lapin de garenne, Perdrix rouge, Perdrix grise", "2026-09-20", "2027-01-10", ""],
-     ["Faisan", "2026-09-20", "2027-01-10", "Interdit, ou seulement en novembre avec plan de chasse, dans beaucoup de communes : voir l'arrêté complémentaire."],
-     ["Lièvre", "2026-10-18", "2026-11-22", "Avec plan de chasse. Ailleurs : un ou deux jours seulement, ou rien. Voir l'arrêté complémentaire."],
+     ["Faisan", "2026-09-20", "2027-01-10", "Règles en plus dans un autre arrêté : voir la fédération."],
      ["Renard", "2026-06-01", "2026-09-19", "Seulement avec une autorisation chevreuil ou sanglier."],
      ["Renard", "2026-09-20", "2027-02-28", ""],
-     ["Bécasse des bois", "2026-09-20", "2027-02-20", "3 par semaine, 30 par saison. À partir du 11 janvier : seulement avec un chien muni d'un repère sonore."]
+     ["Bécasse des bois", "2026-09-20", "2027-02-20", "3 par semaine, 30 par saison. À partir du 11 janvier : seulement avec un chien d'arrêt ou de rapport muni d'un repérage sonore."]
     ],
-    "regles": ["Petit gibier et oiseaux de passage : de 9 h à 17 h 30 jusqu'au 10 janvier, de 9 h à 18 h 30 ensuite.", "Pigeons à partir du 11 janvier : à l'affût seulement.", "Neige : chasse interdite, sauf gibier d'eau, sanglier, renard, ragondin et plan de chasse (pas le lièvre)."],
+    "regles": ["Heures : de 9 h à 17 h 30 jusqu'au 10 janvier, de 9 h à 18 h 30 ensuite. Exceptions : grand gibier, renard, ragondin, gibier d'eau.", "Pigeons : seulement à l'affût du 11 janvier au 10 février. Pigeon ramier : seulement à un poste fixe construit du 11 au 20 février.", "Neige : chasse interdite, sauf plan de chasse (pas le lièvre), sanglier, renard, ragondin et gibier d'eau."],
     "sources": [
-     ["Arrêté préfectoral du 27 mai 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-35.pdf"],
-     ["Arrêté complémentaire (faisan et lièvre)", "https://www.domagne.fr/assets/uploads/Publications/Actualit%C3%A9s/2026_06_12_DDTM_AP_ouv-et-clot_2026-2027_compl%C3%A9mentaire_signe.pdf"]
+     ["Arrêté préfectoral du 27 mai 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-35.pdf"]
     ],
     "verifie": "2026-12-30"
    },
@@ -850,6 +849,36 @@
     "regles": ["Heures : à partir de 9 h pour le petit gibier et les battues. Affût et approche du grand gibier et du renard : dès une heure avant le lever du soleil.", "Bécasse : 2 par jour, 3 par semaine, 30 par an. À noter tout de suite.", "Neige : chasse interdite, sauf plan de chasse, sanglier, renard, ragondin, pigeon ramier, et gibier d'eau au-dessus de l'eau.", "Timbre grand gibier obligatoire pour cerf, daim, mouflon, chevreuil et sanglier."],
     "sources": [
      ["Arrêté préfectoral du 29 mai 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-37.pdf"]
+    ],
+    "verifie": "2026-12-30"
+   },
+   "42": {
+    "nom": "Loire",
+    "general": ["2026-09-13", "2027-02-28", "à partir de 8 h"],
+    "lignes": [
+     ["Sanglier", "2026-06-01", "2026-08-14", "Affût ou approche ; battue à partir du 1er août. Avec autorisation du préfet. Bracelet obligatoire."],
+     ["Sanglier", "2026-08-15", "2026-09-12", "Battue, affût ou approche. Plan de gestion, bracelet obligatoire."],
+     ["Sanglier", "2026-09-13", "2027-02-28", "Tous les jours. Plan de gestion, bracelet obligatoire."],
+     ["Sanglier", "2027-03-01", "2027-03-31", "Battue, affût ou approche. Plan de gestion, bracelet obligatoire."],
+     ["Sanglier", "2027-04-01", "2027-05-31", "Seulement pour protéger les semis, avec autorisation du préfet."],
+     ["Chevreuil", "2026-06-01", "2026-09-12", "Plan de chasse. Mâles adultes seulement. Affût ou approche, avec autorisation du préfet."],
+     ["Daim", "2026-08-01", "2026-09-12", "Plan de chasse. Mâles adultes seulement. Affût ou approche, avec autorisation du préfet."],
+     ["Chevreuil, Daim, Mouflon", "2026-09-13", "2027-02-28", "Plan de chasse."],
+     ["Cerf", "2026-09-13", "2026-10-14", "Plan de chasse. Mâles seulement, affût ou approche. Attestation de formation ou brevet grand gibier obligatoire."],
+     ["Cerf", "2026-10-15", "2027-02-28", "Plan de chasse. Battue, affût ou approche. Attestation de formation ou brevet grand gibier obligatoire."],
+     ["Lièvre", "2026-09-13", "2027-01-31", "Seulement dans les sociétés de chasse inscrites au plan de gestion. Les dates sont souvent plus courtes : demandez à votre société ou à la fédération."],
+     ["Lapin de garenne", "2026-09-13", "2027-01-31", "Samedi, dimanche, lundi, mercredi et jours fériés."],
+     ["Faisan, Perdrix rouge, Perdrix grise", "2026-09-13", "2027-01-31", "Tous les jours."],
+     ["Renard", "2026-06-01", "2026-08-14", "Seulement avec une autorisation chevreuil, daim ou sanglier."],
+     ["Renard", "2026-08-15", "2026-09-12", "Pendant les chasses au chevreuil ou au sanglier."],
+     ["Renard, Ragondin", "2026-09-13", "2027-02-28", "Tous les jours."],
+     ["Bécasse des bois", "2026-09-13", "2027-02-20", "3 par jour. 6 par semaine jusqu'au 31 décembre, puis 3 par semaine. 30 par an."],
+     ["Pigeon ramier (palombe), Grive musicienne, Grive draine, Grive litorne, Grive mauvis, Merle noir", "2026-09-13", "2027-02-10", "Tous les jours."],
+     ["Tourterelle turque", "2026-09-13", "2027-02-20", "Tous les jours."]
+    ],
+    "regles": ["Neige : chasse interdite, sauf plan de chasse, sanglier, renard, ragondin et gibier d'eau."],
+    "sources": [
+     ["Arrêté préfectoral DT-26-0306", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-42.pdf"]
     ],
     "verifie": "2026-12-30"
    }
@@ -1917,6 +1946,98 @@
     "regles": ["Arrêté permanent de janvier 2026, toujours valable tant qu'il n'est pas remplacé. Un nouveau peut sortir début 2027.", "1 ligne en 1re catégorie, 4 lignes en 2e.", "Saumon et truite de mer : pêche interdite."],
     "sources": [
      ["Arrêté permanent 16-2026-01-12-00002", "https://soyaux.fr/wp-content/uploads/2026/01/2026_01_12_ARP_Peche_Charente.pdf"]
+    ],
+    "verifie": "2026-12-30"
+   },
+   "79": {
+    "nom": "Deux-Sèvres",
+    "annee": 2027,
+    "lignes": [
+     {
+      "e": "Truite fario",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "t": "25 cm",
+      "n": "6 par jour, toutes truites et ombres comptées, dont 2 truites fario au maximum"
+     },
+     {
+      "e": "Truite arc-en-ciel",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-12-31"]
+      ],
+      "t": "25 cm",
+      "n": "6 par jour, toutes truites et ombres comptées, dont 2 truites fario au maximum",
+      "c2n": "Fermée quelques jours sur certains secteurs : voir l'arrêté."
+     },
+     {
+      "e": "Ombre commun",
+      "c1": [
+       ["2027-05-15", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-05-15", "2027-12-31"]
+      ],
+      "n": "6 par jour, toutes truites et ombres comptées, dont 2 truites fario au maximum"
+     },
+     {
+      "e": "Brochet",
+      "c1": [
+       ["2027-04-24", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-01-31"],
+       ["2027-04-24", "2027-12-31"]
+      ],
+      "t": "voir l'arrêté",
+      "n": "3 par jour en comptant les poissons carnassiers, dont 1 brochet au maximum",
+      "c2n": "Au lac du Cébron : jusqu'au 31 janvier, puis à partir du 1er juin."
+     },
+     {
+      "e": "Sandre",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-01-31"],
+       ["2027-04-24", "2027-12-31"]
+      ],
+      "t": "voir l'arrêté",
+      "n": "3 par jour en comptant les poissons carnassiers, dont 1 brochet au maximum",
+      "c2n": "Au lac du Cébron : jusqu'au 31 janvier, puis à partir du 1er juin. Sur les zones où le sandre pond : fermé jusqu'au 31 mai."
+     },
+     {
+      "e": "Black-bass",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-01-31"],
+       ["2027-07-01", "2027-12-31"]
+      ],
+      "t": "voir l'arrêté",
+      "n": "3 par jour en comptant les poissons carnassiers, dont 1 brochet au maximum"
+     },
+     {
+      "e": "*",
+      "c1": [
+       ["2027-03-13", "2027-09-19"]
+      ],
+      "c2": [
+       ["2027-01-01", "2027-12-31"]
+      ]
+     }
+    ],
+    "regles": ["Lac du Cébron : pêche à la ligne à partir du 1er juin seulement, sauf brochet et sandre en janvier.", "1re catégorie : pêche en marchant dans l'eau interdite du 13 au 31 mars.", "Saumon et truite de mer : pêche interdite."],
+    "sources": [
+     ["Avis annuel de la préfecture, 26 novembre 2026", "https://www.deux-sevres.gouv.fr/contenu/telechargement/64810/518290/file/20261126_avis_annuel_2027.pdf"],
+     ["Arrêté préfectoral pêche 2027", "https://www.deux-sevres.gouv.fr/contenu/telechargement/64806/518270/file/20261126_AR_peche_2027.pdf"]
     ],
     "verifie": "2026-12-30"
    }
