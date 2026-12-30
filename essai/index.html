@@ -754,8 +754,8 @@ ul{padding-left:20px}li{margin:6px 0}
 #nav button{width:100%;display:grid;justify-items:center;gap:3px;min-height:64px;align-content:center;background:none;font-weight:600;font-size:18px;line-height:1.1;border-radius:14px}#nav svg{color:var(--acc)}#nav button:active{background:var(--moss)}
 /* premier écran */
 #hello{position:fixed;inset:0;z-index:40;background:#1f3a2a;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;overflow:auto}#hello[hidden]{display:none}
-#hello>img{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}#hello>img.ok{opacity:1}#hello>img.ok+img.ok{animation:sw 12s ease-in-out infinite}@keyframes sw{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
-#hello div{position:relative;padding:150px 20px calc(24px + var(--safe));background:linear-gradient(#0000,#0b1a11e6 34%,#0b1a11);width:100%}#hello div>*{max-width:520px;margin-inline:auto}
+#hello>img{position:fixed;inset:0;width:100%;height:68%;object-fit:cover;opacity:0;transition:opacity 1.2s}#hello>img.ok{opacity:1}#hello>img.ok+img.ok{animation:sw 12s ease-in-out infinite}@keyframes sw{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+#hello div{position:relative;padding:150px 20px calc(24px + var(--safe));background:linear-gradient(#0000,#0b1a11d9 30%,#0b1a11 48%);width:100%}#hello div>*{max-width:520px;margin-inline:auto}
 #hello h1{font-size:clamp(46px,14.5vw,72px);line-height:.95}#hello p{font-size:21px;line-height:1.35;margin:14px auto 20px}#hello .go{min-height:72px;font-size:24px}#hello .go.alt{background:#ffffff24;color:#fff;border:2px solid #fff}
 #list,#grip{zoom:var(--z)}
 /* la journée */
@@ -871,7 +871,7 @@ async function pick(ll,r=8){
       get('https://geo.api.gouv.fr/communes?lat='+pt.lat+'&lon='+pt.lng+'&fields=nom,code,departement').catch(()=>undefined)]);
     if(me!==run)return;
     found=g.facets?.[0]?.counts||[];commune=c===undefined?undefined:c[0]||null;draw();
-    try{localStorage.setItem('cp-last',JSON.stringify([pt.lat,pt.lng]));localStorage.setItem('cp-vus',JSON.stringify([{n:$('place').textContent,a:pt.lat,o:pt.lng},...seen().filter(c=>c.n!==$('place').textContent)].slice(0,6)))}catch{}
+    try{localStorage.setItem('cp-essai',JSON.stringify([pt.lat,pt.lng]));localStorage.setItem('cp-vus',JSON.stringify([{n:$('place').textContent,a:pt.lat,o:pt.lng},...seen().filter(c=>c.n!==$('place').textContent)].slice(0,6)))}catch{}
   }catch{
     if(me!==run)return;
     $('place').textContent='Pas de réponse';$('sub').textContent=navigator.onLine?'Vérifiez votre connexion internet.':"Pas de réseau, et cet endroit n'a pas été gardé.";
@@ -1194,10 +1194,10 @@ async function search(){const q=$('q').value.trim(),me=++sn;if(q.length<2)return
 $('q').oninput=()=>{clearTimeout(t);t=setTimeout(search,250)};
 $('top').onsubmit=e=>{e.preventDefault();clearTimeout(t);search()};
 $('find').onclick=()=>{$('hello').hidden=true;$('q').focus()};
-function hello(){const H=$('hello');H.hidden=false;for(const n of ['Salmo trutta','Cervus elaphus']){const i=el('img');i.alt='';i.onload=()=>i.classList.add('ok');i.src=PHOTO[n].u.replace('/330px-','/960px-');H.prepend(i)}}
+function hello(){const H=$('hello');H.hidden=false;for(const [n,at] of [['Perca fluviatilis','8% 50%'],['Cervus elaphus','36% 50%']]){const i=el('img');i.style.objectPosition=at;i.alt='';i.onload=()=>i.classList.add('ok');i.src=PHOTO[n].u.replace('/330px-','/960px-');H.prepend(i)}}
 snap(1);draw();showCoins();
 if(location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').catch(()=>{});
-try{const l=JSON.parse(localStorage.getItem('cp-last'));if(l)pick(l);else hello()}catch{hello()}
+try{const l=JSON.parse(localStorage.getItem('cp-essai'));if(l)pick(l);else hello()}catch{hello()}
 }
 </script>
 </body></html>
