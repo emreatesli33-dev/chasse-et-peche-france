@@ -14,6 +14,8 @@ const FISH=[
 const PHOTO=/*PHOTOS*/{};
 // dates et règles : tout est dans regles.json, à refaire chaque année
 const R=/*REGLES*/{};
+// reconnaître l'animal, où, traces : [[titre, texte]…], [[source, lien]…]
+const FICHE=/*FICHES*/{};
 const $=i=>document.getElementById(i), GB='https://api.gbif.org/v1/occurrence/search', YEAR=new Date().getFullYear();
 let mode='hunt',pt=null,km=8,found=null,commune=null,run=0,ring,pin;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
@@ -182,7 +184,7 @@ function sun(day,la,lo){const r=Math.PI/180,n=Math.round(Date.parse(day+'T12:00Z
 const kmh=v=>Math.round(v*3.6/5)*5,force=v=>v<1.6?'Presque pas de vent':v<5.5?'Vent léger':v<10.8?'Vent moyen':v<17.2?'Vent fort':'Vent très fort';
 const SIDE=['du nord','du nord-est',"de l'est",'du sud-est','du sud','du sud-ouest',"de l'ouest",'du nord-ouest'];
 const wind=o=>o.wind_speed<1.6?force(o.wind_speed):force(o.wind_speed)+', '+kmh(o.wind_speed)+' km/h, vient '+SIDE[Math.round(o.wind_from_direction/45)%8];
-const sky=c=>!c?'':/thunder/.test(c)?'Orages':/snow/.test(c)?'Neige':/sleet/.test(c)?'Pluie et neige':/heavyrain/.test(c)?'Forte pluie':/lightrain/.test(c)?'Petite pluie':/rain/.test(c)?'Pluie':/fog/.test(c)?'Brouillard':/^cloudy/.test(c)?'Ciel couvert':/partly/.test(c)?'Soleil et nuages':'Beau temps';
+const sky=c=>!c?'':/thunder/.test(c)?'Orages':/snow/.test(c)?'Neige':/sleet/.test(c)?'Pluie et neige':/heavyrain/.test(c)?'Forte pluie':/lightrain/.test(c)?'Petite pluie':/rain/.test(c)?'Pluie':/fog/.test(c)?'Brouillard':/^cloudy/.test(c)?'Ciel couvert':/partly/.test(c)?/night/.test(c)?'Quelques nuages':'Soleil et nuages':/night/.test(c)?'Ciel dégagé':'Beau temps';
 let wx=null;
 async function weather(me){wx=null;
   try{const r=await get('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+pt.lat.toFixed(3)+'&lon='+pt.lng.toFixed(3));if(me!==run)return;wx=r.properties.timeseries.map(x=>({t:new Date(x.time),...x.data}));wx.at=new Date(r.properties.meta?.updated_at||wx[0].t);if(wx.length&&+wx[wx.length-1].t<Date.now()-216e5)wx=false}
@@ -239,11 +241,12 @@ $('back').onclick=()=>history.back();dlg.oncancel=e=>{e.preventDefault();history
 addEventListener('popstate',()=>dlg.open&&dlg.close());
 async function detail(x){
   const ph=el('div');ph.id='photo';const p=PHOTO[x.s[0]],box=el('div','in'),h=el('h2','',x.n);h.id='dt';
-  if(p){const i=el('img');i.alt=x.n;i.onerror=()=>{i.onerror=null;i.src=p.u};i.src=p.u.replace('/330px-','/960px-');ph.append(i)}
+  if(p){const i=el('img');i.alt=x.n;i.onerror=()=>{i.onerror=()=>i.remove();i.src=p.u};i.src=p.u.replace('/330px-','/960px-');ph.append(i)}
   const when=el('p','big','On cherche la date…');
   box.append(h,when,el('p','',x.c+(x.c>1?' signalements':' signalement')+' depuis 2015, à moins de '+km+' km.'));
   if(x.r)box.append(el('p','note',x.r));
   if(dep()){const r=(mode==='hunt'?huntRow:fishRow)(x.n,mode==='hunt'?'Période de chasse':'Règles de pêche');if(r){r.classList.add('note');const D=mode==='hunt'&&!oldHunt()&&R.chasse.dep[depCode()];if(D)for(const t of D.regles)r.append(el('span','small',t));box.append(r)}box.append(rules())}
+  const fi=FICHE[x.n];if(fi){for(const [t,p] of fi[0])box.append(el('h3','',t),el('p','',p));const c=el('p','small','D\'après : ');fi[1].forEach(([t,u],i)=>c.append(i?', ':'',link(t,u)));box.append(c)}
   box.append(el('p','note',"Voir un animal ici ne donne pas le droit de le "+(mode==='hunt'?'chasser.':'pêcher.')));
   if(p){const c=el('p','small','Photo : ');c.append(link(p.a,p.p),', '+p.l);box.append(c)}
   open(ph,box);

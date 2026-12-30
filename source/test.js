@@ -20,7 +20,7 @@ await drag(-300);A(await Y()<half-150,'monte');await p.screenshot({path:O+'c.png
 await p.evaluate(()=>{const l=document.getElementById('list');l.scrollTop=1e6});A(await p.locator('#info').isVisible());
 await drag(600);A(await Y()>half+100,'descend');
 await p.click('[data-m=fish]');await p.waitForTimeout(600);t=await p.innerText('#out');A(t.includes('Silure')&&!t.includes('Sanglier'));A(Math.abs(await Y()-half)<3,'revient au milieu');
-await p.click('[data-m=hunt]');await p.click('.card:has-text("Sanglier")');await p.waitForSelector('text=Vu ici en 2021');await p.waitForTimeout(500);await p.screenshot({path:O+'d.png'});
+await p.click('[data-m=hunt]');await p.click('.card:has-text("Sanglier")');await p.waitForSelector('text=Vu ici en 2021');A(/Le reconnaître[\s\S]*Ses traces/.test(await p.innerText('#body')));for(const [n,f] of Object.entries(JSON.parse(require('fs').readFileSync('fiches.json'))))A(f[1].length&&require('fs').readFileSync('app.js','utf8').includes("'"+n+"'"),n);await p.waitForTimeout(500);await p.screenshot({path:O+'d.png'});
 await p.goBack();A(!(await p.locator('#dlg').evaluate(d=>d.open)),'retour ferme');
 await p.locator('#info').click();await p.click('text=Qui a fourni');await p.waitForSelector('text=Jeu test');await p.click('#back');await p.waitForTimeout(200);A(!(await p.locator('#dlg').evaluate(d=>d.open)));
 A(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
