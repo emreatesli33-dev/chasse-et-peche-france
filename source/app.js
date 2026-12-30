@@ -273,10 +273,18 @@ $('info').onclick=()=>{
 
 // --- position et recherche
 map.on('click',e=>pick(e.latlng));
-$('me').onclick=()=>{const b=$('me'),no=()=>{b.textContent='Autour de moi';$('sub').textContent='Position bloquée. Tapez le nom de votre commune en haut.'};
-  b.textContent='On vous cherche…';
-  navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>pick([p.coords.latitude,p.coords.longitude]),no,{timeout:12000,maximumAge:60000}):no()};
-const loc=el('button','','Moi');loc.setAttribute('aria-label','Autour de moi');loc.onclick=()=>$('me').click();$('tools').prepend(loc);
+const loc=el('button','');loc.id='loc';$('tools').prepend(loc);
+const locSay=x=>{loc.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg>';loc.append(x);$('me').textContent=x};
+function locate(){
+  const ok=p=>{locSay('Se localiser');pick([p.coords.latitude,p.coords.longitude])};
+  const no=e=>{locSay('Se localiser');const off=e&&e.code!==1,box=el('div','in'),h=el('h2','',off?'Position introuvable':'Position bloquée');h.id='dt';const u=el('ul');
+    u.append(...(off?['Allumez la localisation (GPS) dans les réglages du téléphone.','Si vous êtes à l\'intérieur, approchez-vous d\'une fenêtre.','Revenez ici et touchez «\u00a0Se\u00a0localiser\u00a0».']:['Ouvrez les réglages du téléphone, puis «\u00a0Localisation\u00a0», et vérifiez qu\'elle est allumée.','Dans les réglages, autorisez aussi la position pour votre navigateur (Chrome ou Safari).','Revenez ici, touchez «\u00a0Se\u00a0localiser\u00a0», puis «\u00a0Autoriser\u00a0».']).map(x=>el('li','',x)));
+    box.append(h,u,el('p','note','Vous pouvez aussi taper le nom de votre commune, ou toucher la carte.'));if(!dlg.open)open(box)};
+  if(!navigator.geolocation)return no();
+  locSay('On vous cherche…');
+  // GPS précis d'abord (Android propose alors d'allumer la localisation), sinon position approchée
+  navigator.geolocation.getCurrentPosition(ok,e=>e.code===1?no(e):navigator.geolocation.getCurrentPosition(ok,no,{timeout:12000,maximumAge:600000}),{enableHighAccuracy:true,timeout:12000,maximumAge:30000})}
+locSay('Se localiser');loc.onclick=$('me').onclick=locate;
 let t,sn=0;
 async function search(){const q=$('q').value.trim(),me=++sn;if(q.length<2)return $('hits').replaceChildren();
   try{const r=await get('https://geo.api.gouv.fr/communes?nom='+encodeURIComponent(q)+'&fields=nom,centre,departement&boost=population&limit=5');if(me!==sn)return;

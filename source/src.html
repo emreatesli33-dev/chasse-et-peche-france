@@ -26,9 +26,10 @@ button:active{transform:scale(.97)}
 #hits:empty{display:none}
 #hits button{display:block;width:100%;min-height:62px;text-align:left;background:none;padding:10px 20px;font-size:20px;border-bottom:1px solid #dde3da}
 #hits p{margin:0;padding:16px 20px}
-#tools{position:fixed;z-index:10;right:12px;top:calc(86px + env(safe-area-inset-top,0px));display:grid;gap:10px}
+#tools{position:fixed;z-index:10;right:12px;top:calc(86px + env(safe-area-inset-top,0px));display:grid;gap:10px;justify-items:end}
 #tools button{width:60px;height:56px;border-radius:14px;background:#fff;box-shadow:0 2px 10px #0004;font-weight:600;font-size:16px;line-height:1.1;padding:0}
 #tools .z{font-size:32px;line-height:1}
+#tools #loc{display:flex;align-items:center;gap:8px;width:auto;padding:0 18px 0 14px;background:var(--sun);font-size:19px}
 #sheet{position:fixed;z-index:30;left:0;right:0;bottom:0;height:calc(100dvh - 84px);max-width:640px;margin:auto;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -4px 24px #0004;display:grid;grid-template-rows:auto minmax(0,1fr);transform:translateY(var(--y,60%));transition:transform .42s var(--ease);will-change:transform}
 #sheet.drag{transition:none}
 #grip{touch-action:none;cursor:grab;padding:0 16px 12px;user-select:none;-webkit-user-select:none}
@@ -66,7 +67,7 @@ dialog::backdrop{background:#0008}
 .coin{width:24px!important;height:24px!important;margin:-12px 0 0 -12px!important;border-radius:6px;transform-origin:center;background:var(--sun);border:4px solid var(--deep);box-shadow:0 2px 8px #0008}
 #brand{display:flex;align-items:center;gap:14px;margin:18px 0 0;font:700 27px "Barlow Condensed","Arial Narrow",sans-serif;color:var(--deep)}#brand img{border-radius:12px}
 .flag{width:fit-content;background:#fff;border:2px solid var(--soft);border-radius:10px;padding:3px 10px;margin:4px 0;font-weight:600}.flag.on{background:#1d6b35;border-color:#1d6b35;color:#fff}.row.note{border:0;padding:14px 16px}ul.rule{padding-left:34px}.row .small{color:var(--ink);font-size:18px}
-#tip{position:fixed;z-index:9;left:12px;right:84px;top:calc(86px + env(safe-area-inset-top,0px));max-width:480px;background:#fff;border-radius:14px;box-shadow:0 2px 10px #0004;padding:12px 14px}
+#tip{position:fixed;z-index:9;left:12px;right:84px;top:calc(152px + env(safe-area-inset-top,0px));max-width:480px;background:#fff;border-radius:14px;box-shadow:0 2px 10px #0004;padding:12px 14px}
 #tip[hidden],.go[hidden]{display:none}#tip p{margin:0 0 8px;font-size:16px;line-height:1.3}#tip button{width:100%;min-height:56px;border-radius:12px;background:var(--moss);font-weight:600}
 .opt{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;border-radius:16px;background:var(--moss);font-size:21px;font-weight:600;text-align:left;padding:12px 16px;margin-top:10px}
 .opt i{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);background:#fff}.opt.sq i{border-radius:8px}.opt[aria-pressed=true]{background:var(--deep);color:#fff}.opt[aria-pressed=true] i{border-color:#fff;background:var(--sun)}
@@ -88,7 +89,7 @@ ul{padding-left:20px}li{margin:6px 0}
 <main id="sheet"><div id="grip"><button id="bar" aria-label="Agrandir ou réduire la liste"></button>
 <h2 id="place">Où allez-vous ?</h2><p id="sub">Touchez la carte, ou utilisez votre position.</p>
 <div id="modes"><button class="big" data-m="hunt" aria-pressed="true">Chasse</button><button class="big" data-m="fish" aria-pressed="false">Pêche</button></div></div>
-<div id="list"><button class="go" id="me">Autour de moi</button><button class="go alt" id="mine" hidden>Mes coins</button><div id="out" aria-live="polite"><p id="brand"><img src="icone-192.png" alt="" width="56" height="56">Chasse &amp; Pêche près de chez toi</p></div>
+<div id="list"><button class="go" id="me">Se localiser</button><button class="go alt" id="mine" hidden>Mes coins</button><div id="out" aria-live="polite"><p id="brand"><img src="icone-192.png" alt="" width="56" height="56">Chasse &amp; Pêche près de chez toi</p></div>
 <p class="note">Ces animaux ont été vus dans le coin depuis 2015. Leur présence aujourd'hui n'est pas garantie. Vérifiez toujours les dates, le territoire et votre permis.</p>
 <button class="go alt" id="info">Sources et photos</button></div></main>
 <dialog id="dlg" aria-labelledby="dt"><div id="body"></div><button class="back" id="back">Retour</button></dialog>
