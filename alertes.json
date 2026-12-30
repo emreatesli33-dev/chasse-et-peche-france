@@ -340,6 +340,15 @@
   {
    "jour": "2027-01-24",
    "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Charente-Maritime), le dernier jour est le 31 janvier.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
    "dep": "18",
    "mode": "pêche",
    "titre": "Brochet, 2e catégorie : plus qu'une semaine",
@@ -381,6 +390,33 @@
    "titre": "Lapin de garenne : plus qu'une semaine",
    "texte": "Dans ce département (Dordogne), le dernier jour est le 31 janvier.",
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-24.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Doubs), le dernier jour est le 31 janvier.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Doubs), le dernier jour est le 31 janvier.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Doubs), le dernier jour est le 31 janvier.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
   },
   {
    "jour": "2027-01-24",
@@ -3787,6 +3823,78 @@
   {
    "jour": "2027-03-12",
    "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Charente-Maritime), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Charente-Maritime), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Charente-Maritime), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Charente-Maritime), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Charente-Maritime), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Charente-Maritime), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Charente-Maritime), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Charente-Maritime), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
    "dep": "18",
    "mode": "pêche",
    "titre": "Truite fario, 1re catégorie : ça ouvre demain",
@@ -3990,6 +4098,69 @@
    "titre": "Black-bass, 1re catégorie : ça ouvre demain",
    "texte": "Dans ce département (Côte-d'Or), la période commence le 13 mars. Regardez les conditions avant de partir.",
    "source": "https://panneau-pocket.s3.gra.perf.cloud.ovh.net/source/sign_pdf/7703094096b21279b2a0b28.00141412-1797334939.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Doubs), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Doubs), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Doubs), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Doubs), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Doubs), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Doubs), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Doubs), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
   },
   {
    "jour": "2027-03-12",
@@ -5722,6 +5893,24 @@
   {
    "jour": "2027-04-23",
    "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Charente-Maritime), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Charente-Maritime), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
    "dep": "18",
    "mode": "pêche",
    "titre": "Brochet, 1re catégorie : ça ouvre demain",
@@ -5790,6 +5979,24 @@
    "titre": "Black-bass, 2e catégorie : plus qu'une semaine",
    "texte": "Dans ce département (Côte-d'Or), le dernier jour est le 30 avril.",
    "source": "https://panneau-pocket.s3.gra.perf.cloud.ovh.net/source/sign_pdf/7703094096b21279b2a0b28.00141412-1797334939.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Doubs), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Doubs), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
   },
   {
    "jour": "2027-04-23",
@@ -6451,6 +6658,24 @@
   {
    "jour": "2027-05-14",
    "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Charente-Maritime), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Ombre commun, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Charente-Maritime), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
    "dep": "18",
    "mode": "pêche",
    "titre": "Ombre commun, 1re catégorie : ça ouvre demain",
@@ -6510,6 +6735,24 @@
    "titre": "Sandre, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Côte-d'Or), la période commence le 15 mai. Regardez les conditions avant de partir.",
    "source": "https://panneau-pocket.s3.gra.perf.cloud.ovh.net/source/sign_pdf/7703094096b21279b2a0b28.00141412-1797334939.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Doubs), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Ombre commun, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Doubs), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
   },
   {
    "jour": "2027-05-14",
@@ -7041,6 +7284,15 @@
    "titre": "Sanglier : plus qu'une semaine",
    "texte": "Dans ce département (Somme), le dernier jour est le 31 mai.",
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-80.pdf"
+  },
+  {
+   "jour": "2027-05-28",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Doubs), la période commence le 29 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
   },
   {
    "jour": "2027-05-28",
@@ -7621,6 +7873,15 @@
   {
    "jour": "2027-07-02",
    "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Doubs), la période commence le 3 juillet. Regardez les conditions avant de partir.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
+  },
+  {
+   "jour": "2027-07-02",
+   "heure": "18:00",
    "dep": "42",
    "mode": "pêche",
    "titre": "Black-bass, 2e catégorie : ça ouvre demain",
@@ -8134,6 +8395,96 @@
   {
    "jour": "2027-09-12",
    "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Charente-Maritime), le dernier jour est le 19 septembre.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Charente-Maritime), le dernier jour est le 19 septembre.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Charente-Maritime), le dernier jour est le 19 septembre.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Charente-Maritime), le dernier jour est le 19 septembre.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Charente-Maritime), le dernier jour est le 19 septembre.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Charente-Maritime), le dernier jour est le 19 septembre.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Charente-Maritime), le dernier jour est le 19 septembre.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Charente-Maritime), le dernier jour est le 19 septembre.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Charente-Maritime), le dernier jour est le 19 septembre.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "17",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Charente-Maritime), le dernier jour est le 19 septembre.",
+   "source": "https://www.charente-maritime.gouv.fr/contenu/telechargement/77012/546748/file/20241230_ARP24EB657%20peche%20eau%20douce.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
    "dep": "18",
    "mode": "pêche",
    "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
@@ -8382,6 +8733,87 @@
    "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
    "texte": "Dans ce département (Côte-d'Or), le dernier jour est le 19 septembre.",
    "source": "https://panneau-pocket.s3.gra.perf.cloud.ovh.net/source/sign_pdf/7703094096b21279b2a0b28.00141412-1797334939.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Doubs), le dernier jour est le 19 septembre.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Doubs), le dernier jour est le 19 septembre.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Doubs), le dernier jour est le 19 septembre.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Doubs), le dernier jour est le 19 septembre.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Doubs), le dernier jour est le 19 septembre.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Doubs), le dernier jour est le 19 septembre.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Doubs), le dernier jour est le 19 septembre.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Doubs), le dernier jour est le 19 septembre.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Doubs), le dernier jour est le 19 septembre.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
   },
   {
    "jour": "2027-09-12",
@@ -10218,6 +10650,15 @@
    "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
    "texte": "Dans ce département (Isère), le dernier jour est le 10 octobre.",
    "source": "https://www.isere.gouv.fr/contenu/telechargement/87209/663912/file/20261209_AP-00005_reglement-peche-Isere-2027.pdf"
+  },
+  {
+   "jour": "2027-10-25",
+   "heure": "18:00",
+   "dep": "25",
+   "mode": "pêche",
+   "titre": "Ombre commun, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Doubs), le dernier jour est le 1er novembre.",
+   "source": "https://www.doubs.gouv.fr/contenu/telechargement/47901/318254/file/261027_ARP_2027.pdf"
   },
   {
    "jour": "2027-11-14",
