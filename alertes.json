@@ -241,6 +241,15 @@
   {
    "jour": "2027-01-24",
    "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ardèche), le dernier jour est le 31 janvier.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
    "dep": "09",
    "mode": "pêche",
    "titre": "Brochet, 2e catégorie : plus qu'une semaine",
@@ -340,6 +349,15 @@
   {
    "jour": "2027-01-24",
    "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Corrèze), le dernier jour est le 31 janvier.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
    "dep": "21",
    "mode": "pêche",
    "titre": "Brochet, 2e catégorie : plus qu'une semaine",
@@ -399,6 +417,15 @@
    "titre": "Lapin de garenne : plus qu'une semaine",
    "texte": "Dans ce département (Hérault), le dernier jour est le 31 janvier.",
    "source": "https://www.chasse-nature-occitanie.fr/herault/documents/AP-OuvertureFermetureChasse-201.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Hérault), le dernier jour est le 31 janvier.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
   },
   {
    "jour": "2027-01-24",
@@ -556,6 +583,33 @@
   {
    "jour": "2027-01-24",
    "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Loire), le dernier jour est le 31 janvier.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Loire), le dernier jour est le 31 janvier.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Loire), le dernier jour est le 31 janvier.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
    "dep": "43",
    "mode": "pêche",
    "titre": "Brochet, 2e catégorie : plus qu'une semaine",
@@ -619,6 +673,60 @@
   {
    "jour": "2027-01-24",
    "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Lot-et-Garonne), le dernier jour est le 31 janvier.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Lot-et-Garonne), le dernier jour est le 31 janvier.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Perche, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Lot-et-Garonne), le dernier jour est le 31 janvier.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Lot-et-Garonne), le dernier jour est le 31 janvier.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Manche), le dernier jour est le 31 janvier.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Manche), le dernier jour est le 31 janvier.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
    "dep": "51",
    "mode": "pêche",
    "titre": "Brochet, 2e catégorie : plus qu'une semaine",
@@ -673,6 +781,51 @@
   {
    "jour": "2027-01-24",
    "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 31 janvier.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 31 janvier.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Perche, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 31 janvier.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 31 janvier.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 31 janvier.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
    "dep": "59",
    "mode": "chasse",
    "titre": "Faisan : plus qu'une semaine",
@@ -696,6 +849,15 @@
    "titre": "Lapin de garenne : plus qu'une semaine",
    "texte": "Dans ce département (Pas-de-Calais), le dernier jour est le 31 janvier.",
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-62.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Puy-de-Dôme), le dernier jour est le 31 janvier.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
   },
   {
    "jour": "2027-01-24",
@@ -763,6 +925,60 @@
   {
    "jour": "2027-01-24",
    "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Bas-Rhin), le dernier jour est le 31 janvier.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Bas-Rhin), le dernier jour est le 31 janvier.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Bas-Rhin), le dernier jour est le 31 janvier.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Haut-Rhin), le dernier jour est le 31 janvier.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Haut-Rhin), le dernier jour est le 31 janvier.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Rhône), le dernier jour est le 31 janvier.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
    "dep": "70",
    "mode": "pêche",
    "titre": "Brochet, 2e catégorie : plus qu'une semaine",
@@ -804,6 +1020,33 @@
    "titre": "Black-bass, 2e catégorie : plus qu'une semaine",
    "texte": "Dans ce département (Deux-Sèvres), le dernier jour est le 31 janvier.",
    "source": "https://www.deux-sevres.gouv.fr/contenu/telechargement/64810/518290/file/20261126_avis_annuel_2027.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Tarn), le dernier jour est le 31 janvier.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Tarn), le dernier jour est le 31 janvier.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Tarn), le dernier jour est le 31 janvier.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
   },
   {
    "jour": "2027-01-24",
@@ -3011,6 +3254,51 @@
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-62.pdf"
   },
   {
+   "jour": "2027-03-06",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Haut-Rhin), le dernier jour est le 13 mars.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-03-06",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Rhône), le dernier jour est le 13 mars.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-03-07",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ardèche), le dernier jour est le 14 mars.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-03-07",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Corrèze), le dernier jour est le 14 mars.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-03-07",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Corrèze), le dernier jour est le 14 mars.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
    "jour": "2027-03-07",
    "heure": "18:00",
    "dep": "43",
@@ -3036,6 +3324,24 @@
    "titre": "Sandre, 2e catégorie : plus qu'une semaine",
    "texte": "Dans ce département (Lozère), le dernier jour est le 14 mars.",
    "source": "https://www.montsderandon.fr/userfile/fichier-telechargement/0d2fa69626aa-Ap-peche_modifie_2027_RAA.pdf"
+  },
+  {
+   "jour": "2027-03-07",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Puy-de-Dôme), le dernier jour est le 14 mars.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-03-07",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Puy-de-Dôme), le dernier jour est le 14 mars.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
   },
   {
    "jour": "2027-03-12",
@@ -3094,6 +3400,69 @@
   {
    "jour": "2027-03-12",
    "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ardèche), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ardèche), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ardèche), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ardèche), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ardèche), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ardèche), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ardèche), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
    "dep": "09",
    "mode": "pêche",
    "titre": "Truite fario, 1re catégorie : ça ouvre demain",
@@ -3355,6 +3724,78 @@
   {
    "jour": "2027-03-12",
    "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Corrèze), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Corrèze), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Corrèze), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Corrèze), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Corrèze), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Corrèze), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Corrèze), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Corrèze), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
    "dep": "21",
    "mode": "pêche",
    "titre": "Truite fario, 1re catégorie : ça ouvre demain",
@@ -3468,6 +3909,78 @@
    "titre": "Black-bass, 1re catégorie : ça ouvre demain",
    "texte": "Dans ce département (Finistère), la période commence le 13 mars. Regardez les conditions avant de partir.",
    "source": "https://www.finistere.gouv.fr/sites/default/files/2026-12/20261218_AP_sign%C3%A9_3.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Hérault), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Hérault), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Hérault), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Hérault), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Hérault), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Hérault), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Hérault), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Hérault), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
   },
   {
    "jour": "2027-03-12",
@@ -3553,6 +4066,78 @@
   {
    "jour": "2027-03-12",
    "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Loire), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Loire), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Loire), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Loire), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Loire), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Loire), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Loire), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Loire), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
    "dep": "43",
    "mode": "pêche",
    "titre": "Truite fario, 1re catégorie : ça ouvre demain",
@@ -3616,6 +4201,87 @@
   {
    "jour": "2027-03-12",
    "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Lot-et-Garonne), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Lot-et-Garonne), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Lot-et-Garonne), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Lot-et-Garonne), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Lot-et-Garonne), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Lot-et-Garonne), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Lot-et-Garonne), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Perche, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Lot-et-Garonne), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Lot-et-Garonne), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
    "dep": "48",
    "mode": "pêche",
    "titre": "Truite fario, 1re catégorie : ça ouvre demain",
@@ -3666,6 +4332,60 @@
    "titre": "Black-bass, 1re catégorie : ça ouvre demain",
    "texte": "Dans ce département (Lozère), la période commence le 13 mars. Regardez les conditions avant de partir.",
    "source": "https://www.montsderandon.fr/userfile/fichier-telechargement/0d2fa69626aa-Ap-peche_modifie_2027_RAA.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Manche), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Manche), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Manche), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Manche), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Manche), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Manche), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
   },
   {
    "jour": "2027-03-12",
@@ -3792,6 +4512,87 @@
    "titre": "Black-bass, 1re catégorie : ça ouvre demain",
    "texte": "Dans ce département (Mayenne), la période commence le 13 mars. Regardez les conditions avant de partir.",
    "source": "https://www.niafles.fr/wp-content/uploads/2026/12/Arr%C3%AAt%C3%A9_p%C3%AAche_2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Morbihan), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Morbihan), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Morbihan), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Morbihan), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Morbihan), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Morbihan), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Perche, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Morbihan), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Morbihan), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Morbihan), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
   },
   {
    "jour": "2027-03-12",
@@ -3805,6 +4606,240 @@
   {
    "jour": "2027-03-12",
    "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Puy-de-Dôme), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Puy-de-Dôme), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Puy-de-Dôme), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Puy-de-Dôme), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Puy-de-Dôme), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Puy-de-Dôme), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Puy-de-Dôme), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Bas-Rhin), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Bas-Rhin), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Bas-Rhin), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Bas-Rhin), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Bas-Rhin), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Bas-Rhin), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Bas-Rhin), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Haut-Rhin), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Haut-Rhin), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Haut-Rhin), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Haut-Rhin), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Haut-Rhin), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Haut-Rhin), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Haut-Rhin), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Rhône), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Rhône), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Rhône), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Rhône), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Rhône), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
    "dep": "70",
    "mode": "pêche",
    "titre": "Truite fario, 1re catégorie : ça ouvre demain",
@@ -3909,6 +4944,69 @@
    "titre": "Black-bass, 1re catégorie : ça ouvre demain",
    "texte": "Dans ce département (Deux-Sèvres), la période commence le 13 mars. Regardez les conditions avant de partir.",
    "source": "https://www.deux-sevres.gouv.fr/contenu/telechargement/64810/518290/file/20261126_avis_annuel_2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Tarn), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Tarn), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Tarn), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Tarn), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Tarn), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Tarn), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
+   "jour": "2027-03-12",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Tarn), la période commence le 13 mars. Regardez les conditions avant de partir.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
   },
   {
    "jour": "2027-03-12",
@@ -4116,6 +5214,15 @@
    "titre": "Black-bass, 1re catégorie : ça ouvre demain",
    "texte": "Dans ce département (Territoire de Belfort), la période commence le 13 mars. Regardez les conditions avant de partir.",
    "source": "https://www.mairie-de-cravanche.fr/wp-content/uploads/ARP_2027_signe.pdf"
+  },
+  {
+   "jour": "2027-03-13",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Hérault), le dernier jour est le 20 mars.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
   },
   {
    "jour": "2027-03-18",
@@ -4181,6 +5288,33 @@
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-62.pdf"
   },
   {
+   "jour": "2027-04-11",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Hérault), le dernier jour est le 18 avril.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-04-17",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Rhône), le dernier jour est le 24 avril.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-04-18",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ardèche), le dernier jour est le 25 avril.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
    "jour": "2027-04-18",
    "heure": "18:00",
    "dep": "18",
@@ -4219,6 +5353,15 @@
   {
    "jour": "2027-04-23",
    "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ardèche), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
    "dep": "09",
    "mode": "pêche",
    "titre": "Brochet, 1re catégorie : ça ouvre demain",
@@ -4305,6 +5448,24 @@
    "titre": "Sandre, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Cher), la période commence le 24 avril. Regardez les conditions avant de partir.",
    "source": "https://www.cher.gouv.fr/sites/default/files/2026-12/Arr%C3%AAt%C3%A9%20N%C2%B0%20DDT-2026%20-%20553%20ouverture%20p%C3%AAche%202027%20sign%C3%A9.odt.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Corrèze), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Corrèze), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
   },
   {
    "jour": "2027-04-23",
@@ -4354,6 +5515,15 @@
   {
    "jour": "2027-04-23",
    "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Hérault), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
    "dep": "40",
    "mode": "pêche",
    "titre": "Brochet, 1re catégorie : ça ouvre demain",
@@ -4399,6 +5569,24 @@
   {
    "jour": "2027-04-23",
    "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Loire), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Loire), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
    "dep": "43",
    "mode": "pêche",
    "titre": "Brochet, 2e catégorie : ça ouvre demain",
@@ -4408,6 +5596,42 @@
   {
    "jour": "2027-04-23",
    "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Lot-et-Garonne), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Lot-et-Garonne), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Lot-et-Garonne), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Perche, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Lot-et-Garonne), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
    "dep": "48",
    "mode": "pêche",
    "titre": "Brochet, 1re catégorie : ça ouvre demain",
@@ -4422,6 +5646,15 @@
    "titre": "Brochet, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Lozère), la période commence le 24 avril. Regardez les conditions avant de partir.",
    "source": "https://www.montsderandon.fr/userfile/fichier-telechargement/0d2fa69626aa-Ap-peche_modifie_2027_RAA.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Manche), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
   },
   {
    "jour": "2027-04-23",
@@ -4458,6 +5691,114 @@
    "titre": "Brochet, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Mayenne), la période commence le 24 avril. Regardez les conditions avant de partir.",
    "source": "https://www.niafles.fr/wp-content/uploads/2026/12/Arr%C3%AAt%C3%A9_p%C3%AAche_2027.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Morbihan), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Morbihan), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Perche, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Morbihan), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Puy-de-Dôme), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Puy-de-Dôme), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Bas-Rhin), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Haut-Rhin), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Haut-Rhin), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Rhône), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Rhône), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Rhône), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Rhône), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
   },
   {
    "jour": "2027-04-23",
@@ -4512,6 +5853,24 @@
    "titre": "Sandre, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Deux-Sèvres), la période commence le 24 avril. Regardez les conditions avant de partir.",
    "source": "https://www.deux-sevres.gouv.fr/contenu/telechargement/64810/518290/file/20261126_avis_annuel_2027.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Brochet, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Tarn), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
+   "jour": "2027-04-23",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Tarn), la période commence le 24 avril. Regardez les conditions avant de partir.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
   },
   {
    "jour": "2027-04-23",
@@ -4595,6 +5954,51 @@
    "source": "https://www.haute-loire.gouv.fr/sites/default/files/2026-12/AP%20r%C3%A8glementaire%20p%C3%AAche%20Haute-Loire%202027.pdf"
   },
   {
+   "jour": "2027-04-30",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ardèche), la période commence le 1er mai. Regardez les conditions avant de partir.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-04-30",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Hérault), la période commence le 1er mai. Regardez les conditions avant de partir.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-04-30",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Manche), la période commence le 1er mai. Regardez les conditions avant de partir.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
+  },
+  {
+   "jour": "2027-04-30",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Bas-Rhin), la période commence le 1er mai. Regardez les conditions avant de partir.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-04-30",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Tarn), la période commence le 1er mai. Regardez les conditions avant de partir.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
    "jour": "2027-05-02",
    "heure": "18:00",
    "dep": "48",
@@ -4620,6 +6024,24 @@
    "titre": "Ombre commun, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Allier), la période commence le 15 mai. Regardez les conditions avant de partir.",
    "source": "https://www.federation-peche-allier.fr/wp-content/uploads/2026/12/Arrete-reglementation-peche-2027-1.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ardèche), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Ombre commun, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ardèche), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
   },
   {
    "jour": "2027-05-14",
@@ -4665,6 +6087,24 @@
    "titre": "Ombre commun, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Cher), la période commence le 15 mai. Regardez les conditions avant de partir.",
    "source": "https://www.cher.gouv.fr/sites/default/files/2026-12/Arr%C3%AAt%C3%A9%20N%C2%B0%20DDT-2026%20-%20553%20ouverture%20p%C3%AAche%202027%20sign%C3%A9.odt.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Corrèze), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Ombre commun, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Corrèze), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
   },
   {
    "jour": "2027-05-14",
@@ -4732,6 +6172,24 @@
   {
    "jour": "2027-05-14",
    "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Lot-et-Garonne), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Ombre commun, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Lot-et-Garonne), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
    "dep": "48",
    "mode": "pêche",
    "titre": "Ombre commun, 1re catégorie : ça ouvre demain",
@@ -4741,6 +6199,24 @@
   {
    "jour": "2027-05-14",
    "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Manche), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Ombre commun, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Manche), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
    "dep": "51",
    "mode": "pêche",
    "titre": "Ombre commun, 1re catégorie : ça ouvre demain",
@@ -4755,6 +6231,87 @@
    "titre": "Ombre commun, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Marne), la période commence le 15 mai. Regardez les conditions avant de partir.",
    "source": "https://panneau-pocket.s3.gra.perf.cloud.ovh.net/source/sign_pdf/18285819016b215fff31ee77.29590068-1797349375.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Morbihan), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Ombre commun, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Morbihan), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Morbihan), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Puy-de-Dôme), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Ombre commun, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Puy-de-Dôme), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Bas-Rhin), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Ombre commun, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Bas-Rhin), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Rhône), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Ombre commun, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Rhône), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
   },
   {
    "jour": "2027-05-14",
@@ -4791,6 +6348,24 @@
    "titre": "Ombre commun, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Deux-Sèvres), la période commence le 15 mai. Regardez les conditions avant de partir.",
    "source": "https://www.deux-sevres.gouv.fr/contenu/telechargement/64810/518290/file/20261126_avis_annuel_2027.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Tarn), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
+   "jour": "2027-05-14",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Ombre commun, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Tarn), la période commence le 15 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
   },
   {
    "jour": "2027-05-14",
@@ -5056,6 +6631,15 @@
   {
    "jour": "2027-05-28",
    "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Hérault), la période commence le 29 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-05-28",
+   "heure": "18:00",
    "dep": "51",
    "mode": "pêche",
    "titre": "Sandre, 2e catégorie : ça ouvre demain",
@@ -5070,6 +6654,15 @@
    "titre": "Sandre, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Mayenne), la période commence le 29 mai. Regardez les conditions avant de partir.",
    "source": "https://www.niafles.fr/wp-content/uploads/2026/12/Arr%C3%AAt%C3%A9_p%C3%AAche_2027.pdf"
+  },
+  {
+   "jour": "2027-05-28",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Haut-Rhin), la période commence le 29 mai. Regardez les conditions avant de partir.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
   },
   {
    "jour": "2027-05-28",
@@ -5182,6 +6775,15 @@
   {
    "jour": "2027-05-31",
    "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Bas-Rhin), la période commence le 1er juin. Regardez les conditions avant de partir.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-05-31",
+   "heure": "18:00",
    "dep": "72",
    "mode": "chasse",
    "titre": "Chevreuil : ça ouvre demain",
@@ -5209,11 +6811,38 @@
   {
    "jour": "2027-06-04",
    "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ardèche), la période commence le 5 juin. Regardez les conditions avant de partir.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-06-04",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Loire), la période commence le 5 juin. Regardez les conditions avant de partir.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-06-04",
+   "heure": "18:00",
    "dep": "43",
    "mode": "pêche",
    "titre": "Sandre, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Haute-Loire), la période commence le 5 juin. Regardez les conditions avant de partir.",
    "source": "https://www.haute-loire.gouv.fr/sites/default/files/2026-12/AP%20r%C3%A8glementaire%20p%C3%AAche%20Haute-Loire%202027.pdf"
+  },
+  {
+   "jour": "2027-06-04",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Manche), la période commence le 5 juin. Regardez les conditions avant de partir.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
   },
   {
    "jour": "2027-06-04",
@@ -5245,11 +6874,56 @@
   {
    "jour": "2027-06-11",
    "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Corrèze), la période commence le 12 juin. Regardez les conditions avant de partir.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-06-11",
+   "heure": "18:00",
    "dep": "48",
    "mode": "pêche",
    "titre": "Sandre, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Lozère), la période commence le 12 juin. Regardez les conditions avant de partir.",
    "source": "https://www.montsderandon.fr/userfile/fichier-telechargement/0d2fa69626aa-Ap-peche_modifie_2027_RAA.pdf"
+  },
+  {
+   "jour": "2027-06-11",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Sandre, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Puy-de-Dôme), la période commence le 12 juin. Regardez les conditions avant de partir.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-06-11",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Puy-de-Dôme), la période commence le 12 juin. Regardez les conditions avant de partir.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-06-18",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Lot-et-Garonne), la période commence le 19 juin. Regardez les conditions avant de partir.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-06-18",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Rhône), la période commence le 19 juin. Regardez les conditions avant de partir.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
   },
   {
    "jour": "2027-06-23",
@@ -5396,6 +7070,42 @@
    "source": "https://www.vienne.gouv.fr/sites/default/files/contenu/telechargement/49242/303803/file/AP_2026-DDT-231%20ouverture_fermeture_g%C3%A9n%C3%A9rale_chasse_2026-2027_sign%C3%A9.pdf"
   },
   {
+   "jour": "2027-06-25",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Hérault), la période commence le 26 juin. Regardez les conditions avant de partir.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-06-25",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Bas-Rhin), la période commence le 26 juin. Regardez les conditions avant de partir.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-06-25",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Haut-Rhin), la période commence le 26 juin. Regardez les conditions avant de partir.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-06-25",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Tarn), la période commence le 26 juin. Regardez les conditions avant de partir.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
    "jour": "2027-06-30",
    "heure": "18:00",
    "dep": "21",
@@ -5416,11 +7126,29 @@
   {
    "jour": "2027-06-30",
    "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Morbihan), la période commence le 1er juillet. Regardez les conditions avant de partir.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-06-30",
+   "heure": "18:00",
    "dep": "79",
    "mode": "pêche",
    "titre": "Black-bass, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Deux-Sèvres), la période commence le 1er juillet. Regardez les conditions avant de partir.",
    "source": "https://www.deux-sevres.gouv.fr/contenu/telechargement/64810/518290/file/20261126_avis_annuel_2027.pdf"
+  },
+  {
+   "jour": "2027-07-02",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Ardèche), la période commence le 3 juillet. Regardez les conditions avant de partir.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
   },
   {
    "jour": "2027-07-02",
@@ -5434,11 +7162,38 @@
   {
    "jour": "2027-07-02",
    "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Corrèze), la période commence le 3 juillet. Regardez les conditions avant de partir.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-07-02",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Black-bass, 2e catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Loire), la période commence le 3 juillet. Regardez les conditions avant de partir.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-07-02",
+   "heure": "18:00",
    "dep": "48",
    "mode": "pêche",
    "titre": "Black-bass, 2e catégorie : ça ouvre demain",
    "texte": "Dans ce département (Lozère), la période commence le 3 juillet. Regardez les conditions avant de partir.",
    "source": "https://www.montsderandon.fr/userfile/fichier-telechargement/0d2fa69626aa-Ap-peche_modifie_2027_RAA.pdf"
+  },
+  {
+   "jour": "2027-07-02",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : ça ouvre demain",
+   "texte": "Dans ce département (Rhône), la période commence le 3 juillet. Regardez les conditions avant de partir.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
   },
   {
    "jour": "2027-07-02",
@@ -5524,6 +7279,87 @@
   {
    "jour": "2027-09-12",
    "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ardèche), le dernier jour est le 19 septembre.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ardèche), le dernier jour est le 19 septembre.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ardèche), le dernier jour est le 19 septembre.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ardèche), le dernier jour est le 19 septembre.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ardèche), le dernier jour est le 19 septembre.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ardèche), le dernier jour est le 19 septembre.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ardèche), le dernier jour est le 19 septembre.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ardèche), le dernier jour est le 19 septembre.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "07",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Ardèche), le dernier jour est le 19 septembre.",
+   "source": "https://www.ardeche.gouv.fr/sites/default/files/contenu/telechargement/34383/276291/file/20251223_AP_reglementant_peche_eau_douce_Ardeche.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
    "dep": "09",
    "mode": "pêche",
    "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
@@ -5848,6 +7684,96 @@
   {
    "jour": "2027-09-12",
    "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Corrèze), le dernier jour est le 19 septembre.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Corrèze), le dernier jour est le 19 septembre.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Corrèze), le dernier jour est le 19 septembre.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Corrèze), le dernier jour est le 19 septembre.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Corrèze), le dernier jour est le 19 septembre.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Corrèze), le dernier jour est le 19 septembre.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Corrèze), le dernier jour est le 19 septembre.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Corrèze), le dernier jour est le 19 septembre.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Corrèze), le dernier jour est le 19 septembre.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Corrèze), le dernier jour est le 19 septembre.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
    "dep": "21",
    "mode": "pêche",
    "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
@@ -5979,6 +7905,87 @@
    "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
    "texte": "Dans ce département (Finistère), le dernier jour est le 19 septembre.",
    "source": "https://www.finistere.gouv.fr/sites/default/files/2026-12/20261218_AP_sign%C3%A9_3.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Hérault), le dernier jour est le 19 septembre.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Hérault), le dernier jour est le 19 septembre.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Hérault), le dernier jour est le 19 septembre.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Hérault), le dernier jour est le 19 septembre.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Hérault), le dernier jour est le 19 septembre.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Hérault), le dernier jour est le 19 septembre.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Hérault), le dernier jour est le 19 septembre.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Hérault), le dernier jour est le 19 septembre.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "34",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Hérault), le dernier jour est le 19 septembre.",
+   "source": "https://www.herault.gouv.fr/sites/default/files/contenu/telechargement/56256/412255/file/ARP_DDTM34-2025-12-16557_2026-2028.pdf"
   },
   {
    "jour": "2027-09-12",
@@ -6073,6 +8080,87 @@
   {
    "jour": "2027-09-12",
    "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Loire), le dernier jour est le 19 septembre.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Loire), le dernier jour est le 19 septembre.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Loire), le dernier jour est le 19 septembre.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Loire), le dernier jour est le 19 septembre.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Loire), le dernier jour est le 19 septembre.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Loire), le dernier jour est le 19 septembre.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Loire), le dernier jour est le 19 septembre.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Loire), le dernier jour est le 19 septembre.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "42",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Loire), le dernier jour est le 19 septembre.",
+   "source": "https://www.villemontais.fr/userfile/fichier-telechargement/1eecdaf9fe69-20261207_AP_ExercicePeche2027_signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
    "dep": "43",
    "mode": "pêche",
    "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
@@ -6154,6 +8242,105 @@
   {
    "jour": "2027-09-12",
    "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Lot-et-Garonne), le dernier jour est le 19 septembre.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Lot-et-Garonne), le dernier jour est le 19 septembre.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Lot-et-Garonne), le dernier jour est le 19 septembre.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Lot-et-Garonne), le dernier jour est le 19 septembre.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Lot-et-Garonne), le dernier jour est le 19 septembre.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Lot-et-Garonne), le dernier jour est le 19 septembre.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Lot-et-Garonne), le dernier jour est le 19 septembre.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Lot-et-Garonne), le dernier jour est le 19 septembre.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Lot-et-Garonne), le dernier jour est le 19 septembre.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Perche, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Lot-et-Garonne), le dernier jour est le 19 septembre.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "47",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Lot-et-Garonne), le dernier jour est le 19 septembre.",
+   "source": "https://www.lot-et-garonne.gouv.fr/sites/default/files/contenu/telechargement/25728/195986/file/ARP%20signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
    "dep": "48",
    "mode": "pêche",
    "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
@@ -6222,6 +8409,78 @@
    "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
    "texte": "Dans ce département (Lozère), le dernier jour est le 19 septembre.",
    "source": "https://www.montsderandon.fr/userfile/fichier-telechargement/0d2fa69626aa-Ap-peche_modifie_2027_RAA.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Manche), le dernier jour est le 19 septembre.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Manche), le dernier jour est le 19 septembre.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Manche), le dernier jour est le 19 septembre.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Manche), le dernier jour est le 19 septembre.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Manche), le dernier jour est le 19 septembre.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Manche), le dernier jour est le 19 septembre.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Manche), le dernier jour est le 19 septembre.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Manche), le dernier jour est le 19 septembre.",
+   "source": "https://www.manche.gouv.fr/sites/default/files/contenu/telechargement/69066/529422/file/AP%20sign%C3%A9%20Peche%20permanent%202026.pdf"
   },
   {
    "jour": "2027-09-12",
@@ -6375,6 +8634,411 @@
    "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
    "texte": "Dans ce département (Mayenne), le dernier jour est le 19 septembre.",
    "source": "https://www.niafles.fr/wp-content/uploads/2026/12/Arr%C3%AAt%C3%A9_p%C3%AAche_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 19 septembre.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 19 septembre.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 19 septembre.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 19 septembre.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 19 septembre.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 19 septembre.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 19 septembre.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Perche, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 19 septembre.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 19 septembre.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 19 septembre.",
+   "source": "https://www.morbihan.gouv.fr/sites/default/files/contenu/telechargement/79999/621817/file/260115_AP1_peche_eau_douce_sign.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Puy-de-Dôme), le dernier jour est le 19 septembre.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Puy-de-Dôme), le dernier jour est le 19 septembre.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Puy-de-Dôme), le dernier jour est le 19 septembre.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Puy-de-Dôme), le dernier jour est le 19 septembre.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Puy-de-Dôme), le dernier jour est le 19 septembre.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Puy-de-Dôme), le dernier jour est le 19 septembre.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Puy-de-Dôme), le dernier jour est le 19 septembre.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Puy-de-Dôme), le dernier jour est le 19 septembre.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "63",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Puy-de-Dôme), le dernier jour est le 19 septembre.",
+   "source": "https://www.bortletang.fr/wp-content/uploads/2026/12/20261217_AVIS-ANNUEL-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Bas-Rhin), le dernier jour est le 19 septembre.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Bas-Rhin), le dernier jour est le 19 septembre.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Bas-Rhin), le dernier jour est le 19 septembre.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Bas-Rhin), le dernier jour est le 19 septembre.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Bas-Rhin), le dernier jour est le 19 septembre.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Bas-Rhin), le dernier jour est le 19 septembre.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Bas-Rhin), le dernier jour est le 19 septembre.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Bas-Rhin), le dernier jour est le 19 septembre.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "67",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Bas-Rhin), le dernier jour est le 19 septembre.",
+   "source": "https://www.peche67.fr/cms_viewFile.php?idtf=57336&path=Avis-annuel-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Haut-Rhin), le dernier jour est le 19 septembre.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Haut-Rhin), le dernier jour est le 19 septembre.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Haut-Rhin), le dernier jour est le 19 septembre.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Haut-Rhin), le dernier jour est le 19 septembre.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Haut-Rhin), le dernier jour est le 19 septembre.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Haut-Rhin), le dernier jour est le 19 septembre.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Haut-Rhin), le dernier jour est le 19 septembre.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "68",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Haut-Rhin), le dernier jour est le 19 septembre.",
+   "source": "https://www.haut-rhin.gouv.fr/sites/default/files/contenu/telechargement/44540/309713/file/AP%20p%C3%AAche%20permanent_2024_signe.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Rhône), le dernier jour est le 19 septembre.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Rhône), le dernier jour est le 19 septembre.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Rhône), le dernier jour est le 19 septembre.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Rhône), le dernier jour est le 19 septembre.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Rhône), le dernier jour est le 19 septembre.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Rhône), le dernier jour est le 19 septembre.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Rhône), le dernier jour est le 19 septembre.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Rhône), le dernier jour est le 19 septembre.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "69",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Rhône), le dernier jour est le 19 septembre.",
+   "source": "https://www.peche69.fr/1643-dates-d-ouvertures.htm"
   },
   {
    "jour": "2027-09-12",
@@ -6528,6 +9192,87 @@
    "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
    "texte": "Dans ce département (Deux-Sèvres), le dernier jour est le 19 septembre.",
    "source": "https://www.deux-sevres.gouv.fr/contenu/telechargement/64810/518290/file/20261126_avis_annuel_2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Truite fario, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Tarn), le dernier jour est le 19 septembre.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Truite fario, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Tarn), le dernier jour est le 19 septembre.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Tarn), le dernier jour est le 19 septembre.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Omble de fontaine, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Tarn), le dernier jour est le 19 septembre.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Truite arc-en-ciel, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Tarn), le dernier jour est le 19 septembre.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Ombre commun, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Tarn), le dernier jour est le 19 septembre.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Brochet, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Tarn), le dernier jour est le 19 septembre.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Sandre, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Tarn), le dernier jour est le 19 septembre.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
+  },
+  {
+   "jour": "2027-09-12",
+   "heure": "18:00",
+   "dep": "81",
+   "mode": "pêche",
+   "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Tarn), le dernier jour est le 19 septembre.",
+   "source": "https://www.dourgne.fr/wp-content/uploads/2026/12/Avis-ouverture-2027.pdf"
   },
   {
    "jour": "2027-09-12",
@@ -6780,6 +9525,15 @@
    "titre": "Black-bass, 1re catégorie : plus qu'une semaine",
    "texte": "Dans ce département (Territoire de Belfort), le dernier jour est le 19 septembre.",
    "source": "https://www.mairie-de-cravanche.fr/wp-content/uploads/ARP_2027_signe.pdf"
+  },
+  {
+   "jour": "2027-11-14",
+   "heure": "18:00",
+   "dep": "19",
+   "mode": "pêche",
+   "titre": "Ombre commun, 2e catégorie : plus qu'une semaine",
+   "texte": "Dans ce département (Corrèze), le dernier jour est le 21 novembre.",
+   "source": "https://www.egletons.fr/wp-content/uploads/2026/12/ARP_REGLE_2027.pdf"
   }
  ]
 }
