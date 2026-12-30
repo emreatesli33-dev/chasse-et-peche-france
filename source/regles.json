@@ -27,7 +27,11 @@
      ["Caille des blés", "2026-08-29", "2027-02-20", "Seulement avec chien d'arrêt ou chien leveur."],
      ["Pigeon ramier (palombe), Grive musicienne, Grive draine, Grive litorne, Grive mauvis, Merle noir", "2026-09-13", "2027-02-20", "Du 10 au 20 février : seulement à un poste fixe construit."]
     ],
-    "regles": ["Petit gibier et oiseaux de passage : chasse interdite le soir après une heure fixée par l'arrêté (17 h 45 en décembre, 17 h 55 du 1er au 10 janvier, 18 h 05 du 11 au 20 janvier, 18 h 15 fin janvier).", "Neige : chasse interdite, sauf gibier d'eau, sanglier, gibier à plan de chasse et ragondin, sous conditions.", "Dans les vignes : ouverture le 11 octobre 2026, sauf sangliers sous conditions."],
+    "regles": [
+     "Petit gibier et oiseaux de passage : chasse interdite le soir après une heure fixée par l'arrêté (17 h 45 en décembre, 17 h 55 du 1er au 10 janvier, 18 h 05 du 11 au 20 janvier, 18 h 15 fin janvier).",
+     "Neige : chasse interdite, sauf gibier d'eau, sanglier, gibier à plan de chasse et ragondin, sous conditions.",
+     "Dans les vignes : ouverture le 11 octobre 2026, sauf sangliers sous conditions."
+    ],
     "sources": [
      ["Arrêté préfectoral DDTM-SAFEB-UFCB-2026-064 du 29 mai 2026", "https://www.chasse-nature-occitanie.fr/aude/documents/AP-ouv-clot-2026-2027-signA-.pdf"],
      ["Arrêté modificatif 2026-120 (tir à grenaille, dates inchangées)", "https://www.chasse-nature-occitanie.fr/aude/documents/APmodif-ouv-clot-2026-2027-sig1.pdf"]
@@ -54,7 +58,10 @@
      ["Bécasse des bois", "2026-09-13", "2027-02-20", "2 par jour et par chasseur."],
      ["Grive musicienne, Grive draine, Grive litorne, Grive mauvis, Merle noir", "2026-09-13", "2027-02-10", ""]
     ],
-    "regles": ["Pas de chasse à tir les mardis, jeudis et vendredis du 13 septembre au 31 mars, sauf jours fériés. Exceptions : gibier à plan de chasse, gibier d'eau, pigeons et grives à poste fixe, sanglier à l'affût pour défendre les cultures.", "Neige : chasse interdite, sauf exceptions de l'arrêté (sanglier en battue, plan de chasse, gibier d'eau...)."],
+    "regles": [
+     "Pas de chasse à tir les mardis, jeudis et vendredis du 13 septembre au 31 mars, sauf jours fériés. Exceptions : gibier à plan de chasse, gibier d'eau, pigeons et grives à poste fixe, sanglier à l'affût pour défendre les cultures.",
+     "Neige : chasse interdite, sauf exceptions de l'arrêté (sanglier en battue, plan de chasse, gibier d'eau...)."
+    ],
     "sources": [
      ["Arrêté préfectoral 12-2026-07-16-00005 du 16 juillet 2026", "https://www.chasse-nature-occitanie.fr/aveyron/documents/ArrA-tA-12-2026-07-16-00005-ou.pdf"],
      ["Arrêté modificatif du 29 octobre 2026", "https://www.chasse-nature-occitanie.fr/aveyron/documents/ARR-modificatif-ouverture-ferm.pdf"]
@@ -80,7 +87,10 @@
      ["Renard", "2026-06-01", "2026-09-12", "Dans les mêmes conditions que le sanglier."],
      ["Renard", "2026-09-13", "2027-02-28", ""]
     ],
-    "regles": ["Bécasse : 2 par jour pour un chasseur seul, 3 par jour pour un groupe, 6 par semaine, 30 par saison.", "Neige : chasse interdite, sauf plan de chasse, sanglier, renard, pigeon ramier et gibier d'eau."],
+    "regles": [
+     "Bécasse : 2 par jour pour un chasseur seul, 3 par jour pour un groupe, 6 par semaine, 30 par saison.",
+     "Neige : chasse interdite, sauf plan de chasse, sanglier, renard, pigeon ramier et gibier d'eau."
+    ],
     "sources": [
      ["Arrêté préfectoral 32-2026-05-29-00006", "https://www.chasse-nature-occitanie.fr/gers/documents/32-2026-05-29-00006-AP-ouvertu.pdf"]
     ],
@@ -105,7 +115,10 @@
      ["Perdrix rouge", "2026-10-04", "2026-11-22", ""],
      ["Lapin de garenne", "2026-09-13", "2027-01-31", "Jusqu'au 28 février dans certaines communes : voir l'arrêté."]
     ],
-    "regles": ["Pas de chasse à tir le mardi, sauf jour férié et exceptions de l'arrêté.", "Bécasse : 3 par jour, 6 par semaine, 30 par saison."],
+    "regles": [
+     "Pas de chasse à tir le mardi, sauf jour férié et exceptions de l'arrêté.",
+     "Bécasse : 3 par jour, 6 par semaine, 30 par saison."
+    ],
     "sources": [
      ["Arrêté préfectoral DDTM34-2026-05-17047 du 18 mai 2026", "https://www.chasse-nature-occitanie.fr/herault/documents/AP-OuvertureFermetureChasse-201.pdf"]
     ],
@@ -130,7 +143,11 @@
      ["Renard", "2026-06-01", "2026-09-13", "Seulement avec une autorisation chevreuil ou sanglier."],
      ["Renard", "2026-09-13", "2027-02-28", ""]
     ],
-    "regles": ["Pas de chasse à tir les mardis, jeudis et vendredis, sauf jours fériés. Exceptions : gibier à plan de chasse, gibier d'eau, oiseaux de passage (mais pas la bécasse), renard, ragondin.", "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, sanglier, renard et ragondin.", "Ragondin : toute l'année, avec permis et autorisation du détenteur du droit."],
+    "regles": [
+     "Pas de chasse à tir les mardis, jeudis et vendredis, sauf jours fériés. Exceptions : gibier à plan de chasse, gibier d'eau, oiseaux de passage (mais pas la bécasse), renard, ragondin.",
+     "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, sanglier, renard et ragondin.",
+     "Ragondin : toute l'année, avec permis et autorisation du détenteur du droit."
+    ],
     "sources": [
      ["Arrêté préfectoral E-2026-115 du 18 mai 2026", "https://www.chasse-nature-occitanie.fr/lot/documents/AP-ouvert-ferm-2026-2027-signe.pdf"]
     ],
@@ -157,7 +174,12 @@
      ["Renard", "2026-09-13", "2027-02-28", "Avant : seulement avec une autorisation chevreuil ou sanglier."],
      ["Ragondin", "2026-09-13", "2027-02-28", "Plaine."]
     ],
-    "regles": ["Plaine et montagne : la limite est marquée sur le terrain par des panneaux « Z.M ».", "Bécasse : 3 par jour jusqu'au 31 décembre, 2 par jour à partir du 1er janvier, 30 par saison.", "Isard et perdrix de montagne : dates et conditions à part, voir l'arrêté.", "En zone de montagne, les oiseaux de passage ouvrent plus tard : voir l'arrêté."],
+    "regles": [
+     "Plaine et montagne : la limite est marquée sur le terrain par des panneaux « Z.M ».",
+     "Bécasse : 3 par jour jusqu'au 31 décembre, 2 par jour à partir du 1er janvier, 30 par saison.",
+     "Isard et perdrix de montagne : dates et conditions à part, voir l'arrêté.",
+     "En zone de montagne, les oiseaux de passage ouvrent plus tard : voir l'arrêté."
+    ],
     "sources": [
      ["Arrêté préfectoral 65-2026-05-22-00006 du 22 mai 2026", "https://www.chasse-nature-occitanie.fr/hautes-pyrenees/documents/arrete-chasse-2026-2027.pdf"]
     ],
@@ -181,7 +203,11 @@
      ["Perdrix rouge, Perdrix grise", "2026-09-27", "2026-11-29", "Jusqu'au 31 janvier dans 14 communes de Sologne : voir l'arrêté."],
      ["Lapin de garenne", "2026-09-27", "2027-02-28", "Furet autorisé."]
     ],
-    "regles": ["Faisan, perdrix, caille, lièvre et lapin : de 8 h 30 à 17 h 30 seulement.", "Bécasse : 2 par jour, 3 par semaine, 30 par saison.", "Neige : chasse interdite, sauf exceptions (gibier d'eau, plan de chasse, sanglier, renard, pigeon ramier, ragondin...)."],
+    "regles": [
+     "Faisan, perdrix, caille, lièvre et lapin : de 8 h 30 à 17 h 30 seulement.",
+     "Bécasse : 2 par jour, 3 par semaine, 30 par saison.",
+     "Neige : chasse interdite, sauf exceptions (gibier d'eau, plan de chasse, sanglier, renard, pigeon ramier, ragondin...)."
+    ],
     "sources": [
      ["Arrêté préfectoral DDT-2026-161 du 22 mai 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-18.pdf"]
     ],
@@ -205,7 +231,9 @@
      ["Faisan", "2026-09-13", "2027-01-10", "Plan de gestion : nombre limité."],
      ["Ragondin", "2026-09-13", "2027-02-28", ""]
     ],
-    "regles": ["Gibier sédentaire, bécasse et caille : pas de chasse le mardi et le vendredi, sauf jours fériés."],
+    "regles": [
+     "Gibier sédentaire, bécasse et caille : pas de chasse le mardi et le vendredi, sauf jours fériés."
+    ],
     "sources": [
      ["Arrêté préfectoral 30-2026-05-22-00007", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-30.pdf"]
     ],
@@ -225,7 +253,9 @@
      ["Faisan, Perdrix rouge, Perdrix grise", "2026-09-13", "2027-01-31", ""],
      ["Lièvre", "2026-09-13", "2026-12-25", "Dans les communes du groupement La Lèbe : du 27 septembre au 10 janvier, nombre limité. Voir la liste dans l'arrêté."]
     ],
-    "regles": ["Bécasse : 2 par jour, 6 par semaine, 30 par saison. En novembre : de 8 h à 17 h 30."],
+    "regles": [
+     "Bécasse : 2 par jour, 6 par semaine, 30 par saison. En novembre : de 8 h à 17 h 30."
+    ],
     "sources": [
      ["Arrêté préfectoral 2026/714 du 28 mai 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-40.pdf"]
     ],
@@ -250,7 +280,11 @@
      ["Perdrix rouge, Perdrix grise", "2026-12-07", "2027-01-31", "Seulement en Sologne et dans cinq communes voisines : voir la liste dans l'arrêté."],
      ["Lapin de garenne", "2026-09-27", "2027-02-28", "Furet autorisé."]
     ],
-    "regles": ["Petit gibier et oiseaux de passage : de 9 h à 17 h 30 en novembre et décembre, de 9 h à 18 h en janvier et février. Exceptions : lapin, pigeon ramier à poste fixe.", "Bécasse : 2 par jour, 3 par semaine, 30 par saison.", "Neige : chasse interdite, sauf exceptions (gibier d'eau, plan de chasse, sanglier, renard, lapin, pigeon ramier, ragondin)."],
+    "regles": [
+     "Petit gibier et oiseaux de passage : de 9 h à 17 h 30 en novembre et décembre, de 9 h à 18 h en janvier et février. Exceptions : lapin, pigeon ramier à poste fixe.",
+     "Bécasse : 2 par jour, 3 par semaine, 30 par saison.",
+     "Neige : chasse interdite, sauf exceptions (gibier d'eau, plan de chasse, sanglier, renard, lapin, pigeon ramier, ragondin)."
+    ],
     "sources": [
      ["Arrêté préfectoral du 29 mai 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-41.pdf"]
     ],
@@ -274,7 +308,10 @@
      ["Perdrix grise", "2026-09-20", "2026-12-06", "Seulement avec un plan de gestion et une bague. Ferme plus tôt dans certaines communes."],
      ["Lièvre", "2026-10-04", "2026-12-06", "Plan de chasse ou dates plus courtes dans certaines communes : voir l'arrêté."]
     ],
-    "regles": ["Petit gibier : de 9 h à 17 h du 1er novembre au 14 janvier, de 9 h à 18 h ensuite.", "Neige : chasse interdite, sauf exceptions (plan de chasse, sanglier, lapin, renard, pigeon ramier, gibier d'eau...)."],
+    "regles": [
+     "Petit gibier : de 9 h à 17 h du 1er novembre au 14 janvier, de 9 h à 18 h ensuite.",
+     "Neige : chasse interdite, sauf exceptions (plan de chasse, sanglier, lapin, renard, pigeon ramier, gibier d'eau...)."
+    ],
     "sources": [
      ["Arrêté préfectoral DDT-SEEF-2026-063 du 13 mai 2026", "https://www.loiret.gouv.fr/sites/default/files/contenu/telechargement/81047/620364/file/RAA%20-AP_Chasse_OF_26-27.pdf"]
     ],
@@ -297,7 +334,11 @@
      ["Renard", "2026-09-20", "2027-02-28", ""],
      ["Bécasse des bois", "2026-09-20", "2027-02-20", "3 par semaine, 30 par saison. À partir du 11 janvier : seulement avec un chien muni d'un repère sonore."]
     ],
-    "regles": ["Petit gibier et oiseaux de passage : de 9 h à 17 h 30 jusqu'au 10 janvier, de 9 h à 18 h 30 ensuite.", "Pigeons à partir du 11 janvier : à l'affût seulement.", "Neige : chasse interdite, sauf gibier d'eau, sanglier, renard, ragondin et plan de chasse (pas le lièvre)."],
+    "regles": [
+     "Petit gibier et oiseaux de passage : de 9 h à 17 h 30 jusqu'au 10 janvier, de 9 h à 18 h 30 ensuite.",
+     "Pigeons à partir du 11 janvier : à l'affût seulement.",
+     "Neige : chasse interdite, sauf gibier d'eau, sanglier, renard, ragondin et plan de chasse (pas le lièvre)."
+    ],
     "sources": [
      ["Arrêté préfectoral du 27 mai 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-35.pdf"],
      ["Arrêté complémentaire (faisan et lièvre)", "https://www.domagne.fr/assets/uploads/Publications/Actualit%C3%A9s/2026_06_12_DDTM_AP_ouv-et-clot_2026-2027_compl%C3%A9mentaire_signe.pdf"]
@@ -321,7 +362,9 @@
      ["Faisan", "2026-09-20", "2027-01-17", "Faisan commun : coqs seulement. Dans une partie des communes : plan de chasse, et fin le 31 décembre."],
      ["Bécasse des bois", "2026-09-20", "2027-02-20", "3 par semaine, 30 par saison. Pas à la passée ni à la croule."]
     ],
-    "regles": ["Neige : chasse interdite, sauf exceptions de l'arrêté."],
+    "regles": [
+     "Neige : chasse interdite, sauf exceptions de l'arrêté."
+    ],
     "sources": [
      ["Arrêté préfectoral du 19 mai 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-53.pdf"]
     ],
@@ -347,7 +390,10 @@
      ["Renard", "2026-06-01", "2026-09-19", "Avec le chevreuil ou le sanglier. Battue à partir du 15 août, déclarée avant."],
      ["Renard", "2026-09-20", "2027-02-28", ""]
     ],
-    "regles": ["Heures : de 9 h à 17 h jusqu'au 17 janvier, de 9 h à 18 h ensuite. Exceptions : affût et approche du grand gibier et du renard, gibier d'eau...", "Bécasse : 3 par jour, 30 par saison."],
+    "regles": [
+     "Heures : de 9 h à 17 h jusqu'au 17 janvier, de 9 h à 18 h ensuite. Exceptions : affût et approche du grand gibier et du renard, gibier d'eau...",
+     "Bécasse : 3 par jour, 30 par saison."
+    ],
     "sources": [
      ["Arrêté préfectoral 2026-2027", "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-62.pdf"]
     ],
@@ -373,7 +419,9 @@
      ["Faisan", "2026-09-13", "2027-01-24", "Règles à part dans les communes en plan de gestion faisan : voir l'arrêté."],
      ["Lapin de garenne, Renard", "2026-09-13", "2027-02-28", ""]
     ],
-    "regles": ["Bécasse : 2 par jour, 6 par semaine, 30 par saison. Fin de la chasse à la bécasse à 17 h depuis novembre."],
+    "regles": [
+     "Bécasse : 2 par jour, 6 par semaine, 30 par saison. Fin de la chasse à la bécasse à 17 h depuis novembre."
+    ],
     "sources": [
      ["Arrêté préfectoral 2026-DDT-231", "https://www.vienne.gouv.fr/sites/default/files/contenu/telechargement/49242/303803/file/AP_2026-DDT-231%20ouverture_fermeture_g%C3%A9n%C3%A9rale_chasse_2026-2027_sign%C3%A9.pdf"]
     ],
@@ -399,7 +447,11 @@
      ["Perdrix grise", "2026-10-04", "2026-10-25", "En montagne. Mercredi, samedi et dimanche."],
      ["Renard, Ragondin", "2026-09-13", "2027-02-28", "En montagne : à partir du 20 septembre."]
     ],
-    "regles": ["Pas de chasse à tir le mardi et le vendredi, sauf jours fériés. Exceptions : gibier d'eau, oiseaux de passage, affût ou approche du gibier à plan de chasse.", "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, renard, sanglier sous conditions et palombe.", "Sur le lac de Montbel et 3 m autour : chasse interdite."],
+    "regles": [
+     "Pas de chasse à tir le mardi et le vendredi, sauf jours fériés. Exceptions : gibier d'eau, oiseaux de passage, affût ou approche du gibier à plan de chasse.",
+     "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, renard, sanglier sous conditions et palombe.",
+     "Sur le lac de Montbel et 3 m autour : chasse interdite."
+    ],
     "sources": [
      ["Arrêté préfectoral du 19 mai 2026", "https://www.chasse-nature-occitanie.fr/ariege/documents/chasse-2026-2027.pdf"]
     ],
@@ -426,7 +478,10 @@
      ["Faisan", "2026-09-13", "2027-01-10", "Tir du faisan obscur interdit."],
      ["Renard, Ragondin", "2026-09-13", "2027-02-28", ""]
     ],
-    "regles": ["Bécasse : 3 par jour, 30 par saison.", "Neige : chasse interdite, sauf plan de chasse, sanglier, renard, ragondin et gibier d'eau."],
+    "regles": [
+     "Bécasse : 3 par jour, 30 par saison.",
+     "Neige : chasse interdite, sauf plan de chasse, sanglier, renard, ragondin et gibier d'eau."
+    ],
     "sources": [
      ["Extrait de l'arrêté préfectoral du 2 juin 2026", "https://www.chasse-nature-occitanie.fr/tarn/documents/AR-O-F-2026.pdf"]
     ],
@@ -448,7 +503,11 @@
      ["Lièvre", "2026-10-04", "2026-10-25", "Jusqu'au 1er novembre dans les communes viticoles de la liste, jusqu'au 11 novembre avec un plan de gestion : voir l'arrêté."],
      ["Bécasse des bois", "2026-09-20", "2027-02-20", "3 par jour, 5 par semaine, 30 par saison. Pas à la passée ni à la croule."]
     ],
-    "regles": ["Battue du grand gibier : samedi, dimanche et jours fériés, sauf autres jours déclarés par le territoire.", "Neige : chasse interdite, sauf grand gibier, renard, gibier d'eau, pigeon ramier et ragondin.", "Dans le cœur du Parc national de forêts : règles plus strictes, voir l'arrêté."],
+    "regles": [
+     "Battue du grand gibier : samedi, dimanche et jours fériés, sauf autres jours déclarés par le territoire.",
+     "Neige : chasse interdite, sauf grand gibier, renard, gibier d'eau, pigeon ramier et ragondin.",
+     "Dans le cœur du Parc national de forêts : règles plus strictes, voir l'arrêté."
+    ],
     "sources": [
      ["Arrêté préfectoral 888 du 22 mai 2026", "https://www.fdc21.com/wp-content/uploads/2026/06/AP-mai-2026-dates-ouverture-et-fermeture-chasse-2026-2027.pdf"]
     ],
@@ -474,7 +533,10 @@
      ["Perdrix rouge", "2026-09-20", "2027-02-28", "Règles à part dans certaines communes : voir l'arrêté."],
      ["Faisan", "2026-09-20", "2027-01-31", "Faisan commun. Ferme plus tôt dans certaines communes : voir l'arrêté."]
     ],
-    "regles": ["Petit gibier et bécasse : de 9 h à 17 h jusqu'au 31 janvier, de 9 h à 18 h en février. Exceptions : cerf, chevreuil, sanglier, renard, lapin, pigeon ramier et autres oiseaux de passage.", "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, renard, sanglier et pigeon ramier."],
+    "regles": [
+     "Petit gibier et bécasse : de 9 h à 17 h jusqu'au 31 janvier, de 9 h à 18 h en février. Exceptions : cerf, chevreuil, sanglier, renard, lapin, pigeon ramier et autres oiseaux de passage.",
+     "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, renard, sanglier et pigeon ramier."
+    ],
     "sources": [
      ["Arrêté préfectoral du 18 mai 2026", "https://www.fdc60.fr/wp-content/uploads/2026/05/ARRETE-OUVERTURE-2026-2027-VERSION-COURTE-A3.pdf"]
     ],
@@ -496,7 +558,11 @@
      ["Lapin de garenne", "2026-09-13", "2027-02-28", "Furet autorisé."],
      ["Faisan, Perdrix rouge, Perdrix grise, Renard, Ragondin", "2026-09-13", "2027-02-28", ""]
     ],
-    "regles": ["Bécasse : 5 par semaine, 30 par saison.", "Pigeons et grives : depuis le 21 novembre, 10 palombes et 20 grives par jour au plus.", "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, sanglier, renard, lapin et ragondin."],
+    "regles": [
+     "Bécasse : 5 par semaine, 30 par saison.",
+     "Pigeons et grives : depuis le 21 novembre, 10 palombes et 20 grives par jour au plus.",
+     "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, sanglier, renard, lapin et ragondin."
+    ],
     "sources": [
      ["Arrêté préfectoral du 20 mai 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-33.pdf"]
     ],
@@ -520,7 +586,12 @@
      ["Perdrix rouge, Perdrix grise", "2026-09-13", "2026-11-29", "Dimanche et jours fériés."],
      ["Renard", "2026-09-13", "2027-02-28", "Tous les jours."]
     ],
-    "regles": ["Petit gibier et bécasse : de 8 h à 17 h en décembre, 17 h 30 en janvier, 18 h en février.", "Bécasse : pas de chasse le mardi et le vendredi, sauf jours fériés.", "Oiseaux de passage et gibier d'eau : en dehors du samedi, dimanche, lundi, mercredi et des jours fériés, tir à poste fixe ou à l'affût seulement. Le colvert se chasse aussi le jeudi.", "Neige : chasse interdite, sauf gibier d'eau, plan de chasse et renard."],
+    "regles": [
+     "Petit gibier et bécasse : de 8 h à 17 h en décembre, 17 h 30 en janvier, 18 h en février.",
+     "Bécasse : pas de chasse le mardi et le vendredi, sauf jours fériés.",
+     "Oiseaux de passage et gibier d'eau : en dehors du samedi, dimanche, lundi, mercredi et des jours fériés, tir à poste fixe ou à l'affût seulement. Le colvert se chasse aussi le jeudi.",
+     "Neige : chasse interdite, sauf gibier d'eau, plan de chasse et renard."
+    ],
     "sources": [
      ["Arrêté préfectoral du 12 mai 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-24.pdf"]
     ],
@@ -547,7 +618,10 @@
      ["Tourterelle turque", "2026-09-13", "2027-02-20", "Pas à moins de 150 m des maisons."],
      ["Canard colvert", "2026-08-21", "2027-01-31", "1 par jour et par chasseur."]
     ],
-    "regles": ["Petit gibier : 3 pièces par jour au plus, lièvre, perdrix et faisan comptés ensemble.", "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, sanglier, renard et ragondin."],
+    "regles": [
+     "Petit gibier : 3 pièces par jour au plus, lièvre, perdrix et faisan comptés ensemble.",
+     "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, sanglier, renard et ragondin."
+    ],
     "sources": [
      ["Arrêté préfectoral du 8 juin 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-47.pdf"]
     ],
@@ -575,7 +649,11 @@
      ["Renard", "2026-09-20", "2027-02-28", ""],
      ["Renard", "2027-03-01", "2027-03-31", "Seulement avec le sanglier, dans les mêmes conditions."]
     ],
-    "regles": ["Heures : de 9 h à 17 h jusqu'au 31 janvier, de 9 h à 18 h ensuite. Exceptions : affût et approche du grand gibier, lapin, renard, pigeons, grives, gibier d'eau.", "Pigeons, tourterelle turque, grives et merle : 25 par jour et par famille au plus.", "Neige : chasse interdite, sauf gibier d'eau, grand gibier, lapin, renard et pigeon ramier."],
+    "regles": [
+     "Heures : de 9 h à 17 h jusqu'au 31 janvier, de 9 h à 18 h ensuite. Exceptions : affût et approche du grand gibier, lapin, renard, pigeons, grives, gibier d'eau.",
+     "Pigeons, tourterelle turque, grives et merle : 25 par jour et par famille au plus.",
+     "Neige : chasse interdite, sauf gibier d'eau, grand gibier, lapin, renard et pigeon ramier."
+    ],
     "sources": [
      ["Arrêté préfectoral du 8 juin 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-80.pdf"]
     ],
@@ -601,7 +679,11 @@
      ["Lapin de garenne", "2026-09-20", "2027-02-28", "Furet autorisé."],
      ["Renard, Ragondin", "2026-09-20", "2027-02-28", ""]
     ],
-    "regles": ["Heures : de 9 h à 17 h. Exceptions : affût et approche du grand gibier, gibier d'eau, oiseaux de passage à poste fixe.", "Bécasse : 3 par jour, 30 par saison.", "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, sanglier, lapin, renard et pigeon ramier."],
+    "regles": [
+     "Heures : de 9 h à 17 h. Exceptions : affût et approche du grand gibier, gibier d'eau, oiseaux de passage à poste fixe.",
+     "Bécasse : 3 par jour, 30 par saison.",
+     "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, sanglier, lapin, renard et pigeon ramier."
+    ],
     "sources": [
      ["Arrêté préfectoral du 26 juin 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-59.pdf"]
     ],
@@ -626,7 +708,13 @@
      ["Renard", "2026-06-01", "2026-09-12", "Seulement avec une autorisation chevreuil ou sanglier."],
      ["Renard, Ragondin", "2026-09-13", "2027-02-28", "Tous les jours."]
     ],
-    "regles": ["Carnet du chasseur 66 obligatoire pour tous. Chaque prise doit y être notée, ou sur ChassAdapt.", "Bécasse : 3 par jour, 6 par semaine, 30 par saison.", "Oiseaux, limites par jour et par chasseur : 15 grives, 10 merles, 7 canards, 10 foulques, 10 poules d'eau.", "Perdrix grise : interdite en plaine, règles à part en montagne.", "Neige : chasse interdite, sauf plan de chasse, gibier d'eau, renard, sanglier, et lapin là où il est classé nuisible."],
+    "regles": [
+     "Carnet du chasseur 66 obligatoire pour tous. Chaque prise doit y être notée, ou sur ChassAdapt.",
+     "Bécasse : 3 par jour, 6 par semaine, 30 par saison.",
+     "Oiseaux, limites par jour et par chasseur : 15 grives, 10 merles, 7 canards, 10 foulques, 10 poules d'eau.",
+     "Perdrix grise : interdite en plaine, règles à part en montagne.",
+     "Neige : chasse interdite, sauf plan de chasse, gibier d'eau, renard, sanglier, et lapin là où il est classé nuisible."
+    ],
     "sources": [
      ["Arrêté préfectoral 2026-2027", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-66.pdf"]
     ],
@@ -657,7 +745,10 @@
      ["Pigeon ramier (palombe)", "2026-09-13", "2027-02-10", ""],
      ["Pigeon ramier (palombe)", "2027-02-11", "2027-02-20", "Seulement à un poste fixe construit, sur des oiseaux posés dans les arbres, avec appelants."]
     ],
-    "regles": ["Pas de chasse à tir du gibier sédentaire le mardi et le vendredi, sauf jours fériés. Exceptions : plan de chasse, sanglier et renard.", "Neige : chasse interdite, sauf sanglier, plan de chasse, renard, ragondin et quelques exceptions."],
+    "regles": [
+     "Pas de chasse à tir du gibier sédentaire le mardi et le vendredi, sauf jours fériés. Exceptions : plan de chasse, sanglier et renard.",
+     "Neige : chasse interdite, sauf sanglier, plan de chasse, renard, ragondin et quelques exceptions."
+    ],
     "sources": [
      ["Affiche de la préfecture, arrêté du 27 mai 2026", "https://www.chasse-nature-occitanie.fr/haute-garonne/documents/2026-Affiche-OUVERTURES-FERMET.pdf"],
      ["Fédération des chasseurs de la Haute-Garonne", "https://www.chasse-nature-occitanie.fr/haute-garonne/ouvertures-fermetures-chasse.php"]
@@ -689,7 +780,11 @@
      ["Tourterelle turque", "2026-09-13", "2027-02-20", "Tous les jours."],
      ["Grive musicienne, Grive draine, Grive litorne, Grive mauvis, Merle noir", "2026-09-13", "2027-02-10", "Tous les jours."]
     ],
-    "regles": ["Petit gibier (lièvre, faisan, perdrix, lapin) : de 8 h 30 à 17 h 30 depuis le 25 octobre.", "Carnet obligatoire, à remplir tout de suite après chaque prise.", "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, renard et ragondin."],
+    "regles": [
+     "Petit gibier (lièvre, faisan, perdrix, lapin) : de 8 h 30 à 17 h 30 depuis le 25 octobre.",
+     "Carnet obligatoire, à remplir tout de suite après chaque prise.",
+     "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, renard et ragondin."
+    ],
     "sources": [
      ["Arrêté préfectoral du 22 mai 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-17.pdf"]
     ],
@@ -717,7 +812,10 @@
      ["Perdrix rouge, Perdrix grise", "2026-09-27", "2026-12-06", ""],
      ["Faisan", "2026-09-27", "2027-01-10", "Tir de la poule interdit dans beaucoup de communes. Règles à part à Heugnes, Orville et dans la vallée de la Ringoire. Interdit à Vicq-Exemplet."]
     ],
-    "regles": ["Petit gibier : de 8 h au coucher du soleil.", "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, sanglier, renard, ragondin, et pigeon ramier dans certaines cultures."],
+    "regles": [
+     "Petit gibier : de 8 h au coucher du soleil.",
+     "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, sanglier, renard, ragondin, et pigeon ramier dans certaines cultures."
+    ],
     "sources": [
      ["Arrêté préfectoral 36-2026-06-02-00001 du 29 mai 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-36.pdf"]
     ],
@@ -745,7 +843,12 @@
      ["Renard", "2026-06-01", "2026-09-19", "Seulement avec une autorisation chevreuil ou sanglier, ou en battue au sanglier à partir du 1er août."],
      ["Renard, Ragondin", "2026-09-20", "2027-02-28", ""]
     ],
-    "regles": ["Heures : de 8 h 30 à 17 h 30. Exceptions : gibier d'eau, oiseaux de passage, affût et approche du grand gibier, animaux classés nuisibles.", "Bécasse : 3 par jour, 30 par saison.", "Canards et oies : 10 par jour et par chasseur, hors hutte de nuit.", "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, sanglier, lapin, renard, ragondin et pigeon ramier."],
+    "regles": [
+     "Heures : de 8 h 30 à 17 h 30. Exceptions : gibier d'eau, oiseaux de passage, affût et approche du grand gibier, animaux classés nuisibles.",
+     "Bécasse : 3 par jour, 30 par saison.",
+     "Canards et oies : 10 par jour et par chasseur, hors hutte de nuit.",
+     "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, sanglier, lapin, renard, ragondin et pigeon ramier."
+    ],
     "sources": [
      ["Arrêté préfectoral du 20 mai 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-51.pdf"]
     ],
@@ -771,7 +874,10 @@
      ["Renard", "2026-06-01", "2026-09-19", "Seulement avec une autorisation chevreuil ou sanglier."],
      ["Renard", "2026-09-20", "2027-02-28", ""]
     ],
-    "regles": ["Heures : de 9 h à 17 h jusqu'au 31 janvier, de 9 h à 18 h ensuite. Exceptions : affût et approche du grand gibier, renard, ragondin, lapin, pigeons et grives à l'affût, gibier d'eau.", "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, sanglier, lapin, renard, ragondin et pigeon ramier."],
+    "regles": [
+     "Heures : de 9 h à 17 h jusqu'au 31 janvier, de 9 h à 18 h ensuite. Exceptions : affût et approche du grand gibier, renard, ragondin, lapin, pigeons et grives à l'affût, gibier d'eau.",
+     "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, sanglier, lapin, renard, ragondin et pigeon ramier."
+    ],
     "sources": [
      ["Arrêté préfectoral PN-2026-55 du 13 mai 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-02.pdf"]
     ],
@@ -800,7 +906,10 @@
      ["Renard", "2027-06-01", "2027-06-30", "Seulement avec une autorisation chevreuil ou sanglier."],
      ["Bécasse des bois", "2026-09-27", "2027-02-20", "3 par jour, 30 par saison."]
     ],
-    "regles": ["Heures : à partir de 9 h pendant la chasse générale. Exceptions : plan de chasse et animaux classés nuisibles.", "Neige : chasse interdite, sauf plan de chasse, sanglier, renard, ragondin, pigeon ramier, et gibier d'eau au-dessus de l'eau."],
+    "regles": [
+     "Heures : à partir de 9 h pendant la chasse générale. Exceptions : plan de chasse et animaux classés nuisibles.",
+     "Neige : chasse interdite, sauf plan de chasse, sanglier, renard, ragondin, pigeon ramier, et gibier d'eau au-dessus de l'eau."
+    ],
     "sources": [
      ["Arrêté préfectoral du 9 juin 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-72.pdf"]
     ],
@@ -824,7 +933,13 @@
      ["Renard", "2026-09-13", "2027-02-28", ""],
      ["Bécasse des bois", "2026-09-13", "2027-02-20", "Depuis le 1er décembre : interdit le mardi et le vendredi, sauf jours fériés. Nombre par jour : voir la fédération."]
     ],
-    "regles": ["Deux arrêtés : un pour la montagne, un pour la plaine. La carte de la montagne est dans l'arrêté.", "Avant le 13 septembre : règles à part, voir la préfecture.", "Grand gibier : à déclarer sous 48 h à la fédération.", "Ours : si vous en voyez un, arrêtez la chasse et prévenez les autres. Trois zones sont fermées à Borce et à Laruns.", "Neige : chasse interdite, sauf gibier d'eau, cerf, chevreuil, sanglier, renard, isard, mouflon, et pigeon ramier à poste fixe."],
+    "regles": [
+     "Deux arrêtés : un pour la montagne, un pour la plaine. La carte de la montagne est dans l'arrêté.",
+     "Avant le 13 septembre : règles à part, voir la préfecture.",
+     "Grand gibier : à déclarer sous 48 h à la fédération.",
+     "Ours : si vous en voyez un, arrêtez la chasse et prévenez les autres. Trois zones sont fermées à Borce et à Laruns.",
+     "Neige : chasse interdite, sauf gibier d'eau, cerf, chevreuil, sanglier, renard, isard, mouflon, et pigeon ramier à poste fixe."
+    ],
     "sources": [
      ["Arrêtés 64-2026-05-11-00005 (montagne) et 64-2026-05-11-00007 (plaine)", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-64.pdf"]
     ],
@@ -847,7 +962,12 @@
      ["Renard", "2026-09-20", "2027-02-28", "Avant le 20 septembre : seulement avec une autorisation chevreuil ou sanglier."],
      ["Lapin de garenne", "2026-09-20", "2027-02-28", "Furet autorisé."]
     ],
-    "regles": ["Heures : à partir de 9 h pour le petit gibier et les battues. Affût et approche du grand gibier et du renard : dès une heure avant le lever du soleil.", "Bécasse : 2 par jour, 3 par semaine, 30 par an. À noter tout de suite.", "Neige : chasse interdite, sauf plan de chasse, sanglier, renard, ragondin, pigeon ramier, et gibier d'eau au-dessus de l'eau.", "Timbre grand gibier obligatoire pour cerf, daim, mouflon, chevreuil et sanglier."],
+    "regles": [
+     "Heures : à partir de 9 h pour le petit gibier et les battues. Affût et approche du grand gibier et du renard : dès une heure avant le lever du soleil.",
+     "Bécasse : 2 par jour, 3 par semaine, 30 par an. À noter tout de suite.",
+     "Neige : chasse interdite, sauf plan de chasse, sanglier, renard, ragondin, pigeon ramier, et gibier d'eau au-dessus de l'eau.",
+     "Timbre grand gibier obligatoire pour cerf, daim, mouflon, chevreuil et sanglier."
+    ],
     "sources": [
      ["Arrêté préfectoral du 29 mai 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-37.pdf"]
     ],
@@ -877,7 +997,9 @@
      ["Pigeon ramier (palombe), Grive musicienne, Grive draine, Grive litorne, Grive mauvis, Merle noir", "2026-09-13", "2027-02-10", "Tous les jours."],
      ["Tourterelle turque", "2026-09-13", "2027-02-20", "Tous les jours."]
     ],
-    "regles": ["Neige : chasse interdite, sauf plan de chasse, sanglier, renard, ragondin et gibier d'eau."],
+    "regles": [
+     "Neige : chasse interdite, sauf plan de chasse, sanglier, renard, ragondin et gibier d'eau."
+    ],
     "sources": [
      ["Arrêté préfectoral DT-26-0306", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-42.pdf"]
     ],
@@ -910,185 +1032,65 @@
     "nom": "Aude",
     "annee": 2026,
     "lignes": [
-     {
-      "e": "Truite fario, Omble de fontaine",
-      "c1": [
-       ["2026-03-14", "2026-09-20"]
-      ],
-      "c2": [
-       ["2026-03-14", "2026-09-20"]
-      ],
-      "t": "20 cm, ou 23 cm sur certaines rivières (carte de la fédération)"
-     },
-     {
-      "e": "Truite arc-en-ciel",
-      "c1": [
-       ["2026-03-14", "2026-09-20"]
-      ],
-      "c2": [
-       ["2026-01-01", "2026-12-31"]
-      ],
-      "t": "20 cm"
-     },
-     {
-      "e": "Ombre commun",
-      "c1": [
-       ["2026-05-16", "2026-09-20"]
-      ],
-      "c2": [
-       ["2026-05-16", "2026-12-31"]
-      ],
-      "t": "35 cm",
-      "c1n": "Jusqu'au 11 octobre 2026 sur une partie de l'Aude."
-     },
-     {
-      "e": "Brochet",
-      "c1": [
-       ["2026-04-25", "2026-09-20"]
-      ],
-      "c2": [
-       ["2026-01-01", "2026-01-25"],
-       ["2026-04-25", "2026-12-31"]
-      ],
-      "t": "60 cm"
-     },
-     {
-      "e": "Sandre",
-      "c1": [
-       ["2026-04-25", "2026-09-20"]
-      ],
-      "c2": [
-       ["2026-01-01", "2026-01-25"],
-       ["2026-04-25", "2026-12-31"]
-      ],
-      "t": "50 cm"
-     },
-     {
-      "e": "Perche",
-      "c1": [
-       ["2026-04-25", "2026-09-20"]
-      ],
-      "c2": [
-       ["2026-01-01", "2026-01-25"],
-       ["2026-04-25", "2026-12-31"]
-      ]
-     },
-     {
-      "e": "Black-bass",
-      "c1": [
-       ["2026-06-27", "2026-09-20"]
-      ],
-      "c2": [
-       ["2026-01-01", "2026-01-25"],
-       ["2026-06-27", "2026-12-31"]
-      ],
-      "t": "30 cm"
-     },
-     {
-      "e": "*",
-      "c1": [
-       ["2026-03-14", "2026-09-20"]
-      ],
-      "c2": [
-       ["2026-01-01", "2026-12-31"]
-      ]
-     }
+     {"e": "Truite fario, Omble de fontaine", "c1": [["2026-03-14", "2026-09-20"]], "c2": [["2026-03-14", "2026-09-20"]], "t": "20 cm, ou 23 cm sur certaines rivières (carte de la fédération)"},
+     {"e": "Truite arc-en-ciel", "c1": [["2026-03-14", "2026-09-20"]], "c2": [["2026-01-01", "2026-12-31"]], "t": "20 cm"},
+     {"e": "Ombre commun", "c1": [["2026-05-16", "2026-09-20"]], "c2": [["2026-05-16", "2026-12-31"]], "t": "35 cm", "c1n": "Jusqu'au 11 octobre 2026 sur une partie de l'Aude."},
+     {"e": "Brochet", "c1": [["2026-04-25", "2026-09-20"]], "c2": [["2026-01-01", "2026-01-25"], ["2026-04-25", "2026-12-31"]], "t": "60 cm"},
+     {"e": "Sandre", "c1": [["2026-04-25", "2026-09-20"]], "c2": [["2026-01-01", "2026-01-25"], ["2026-04-25", "2026-12-31"]], "t": "50 cm"},
+     {"e": "Perche", "c1": [["2026-04-25", "2026-09-20"]], "c2": [["2026-01-01", "2026-01-25"], ["2026-04-25", "2026-12-31"]]},
+     {"e": "Black-bass", "c1": [["2026-06-27", "2026-09-20"]], "c2": [["2026-01-01", "2026-01-25"], ["2026-06-27", "2026-12-31"]], "t": "30 cm"},
+     {"e": "*", "c1": [["2026-03-14", "2026-09-20"]], "c2": [["2026-01-01", "2026-12-31"]]}
     ],
-    "regles": ["Quand le brochet, la perche, le sandre ou le black-bass est fermé : pas de pêche au vif, au poisson mort ou au leurre en 2e catégorie, sauf sur certaines parties de l'Aude."],
+    "regles": [
+     "Quand le brochet, la perche, le sandre ou le black-bass est fermé : pas de pêche au vif, au poisson mort ou au leurre en 2e catégorie, sauf sur certaines parties de l'Aude."
+    ],
     "sources": [
      ["Fédération de pêche de l'Aude : règles et arrêtés 2026", "https://www.fedepeche11.fr/4184-reglementation.htm"]
     ],
-    "verifie": "2026-12-30"
+    "verifie": "2026-12-30",
+    "suite": {
+     "nom": "Aude",
+     "annee": 2027,
+     "projet": 1,
+     "lignes": [
+      {"e": "Truite fario", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "20 cm. 23 cm dans l'Aude après l'usine de Nentilla, et dans le bassin de la Boulzane.", "n": "5 par jour, toutes truites et ombres comptées, dont 2 ombres. Bassin de la Boulzane : 3 truites fario."},
+      {"e": "Omble de fontaine", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "20 cm", "n": "5 par jour, toutes truites et ombres comptées, dont 2 ombres"},
+      {"e": "Truite arc-en-ciel", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "20 cm. 23 cm dans l'Aude après l'usine de Nentilla, et dans le bassin de la Boulzane.", "n": "5 par jour, toutes truites et ombres comptées, dont 2 ombres"},
+      {"e": "Ombre commun", "c1": [["2027-05-15", "2027-10-10"]], "c2": [["2027-05-15", "2027-12-31"]], "t": "35 cm", "n": "2 par jour au plus", "c1n": "Seulement sur l'Aude, entre Couiza et les gorges de la Pierre-Lys."},
+      {"e": "Brochet", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-24"], ["2027-04-25", "2027-12-31"]], "t": "60 cm", "n": "3 carnassiers par jour, dont 2 brochets et 1 black-bass", "c1n": "Du 13 mars au 23 avril : remettre tout brochet à l'eau."},
+      {"e": "Sandre", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-24"], ["2027-04-25", "2027-12-31"]], "t": "50 cm", "n": "3 carnassiers par jour, dont 2 brochets et 1 black-bass"},
+      {"e": "Perche", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-24"], ["2027-04-25", "2027-12-31"]]},
+      {"e": "Black-bass", "c1": [["2027-06-26", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-24"], ["2027-06-26", "2027-12-31"]], "t": "30 cm en 2e catégorie", "n": "1 par jour"},
+      {"e": "*", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]]}
+     ],
+     "regles": [
+      "Quand le brochet, la perche, le sandre ou le black-bass est fermé : pas de pêche au vif, au poisson mort ou au leurre en 2e catégorie. Le canal du Midi reste ouvert aux leurres : remettez alors ces poissons à l'eau."
+     ],
+     "sources": [
+      ["Préfecture de l'Aude : projets d'arrêtés 2027", "https://www.aude.gouv.fr/actions-de-letat/environnement-eau-foret-chasse-risques-naturels-technologiques/eau/peche/consultation-du-public-projets-darretes-reglementant-lexercice-et-les-periodes-douverture-de-la"],
+      ["Fédération de pêche de l'Aude", "https://www.fedepeche11.fr/4184-reglementation.htm"]
+     ],
+     "verifie": "2026-12-30"
+    }
    },
    "48": {
     "nom": "Lozère",
     "annee": 2027,
     "lignes": [
-     {
-      "e": "Truite fario",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "t": "20, 23, 25 ou 30 cm selon la rivière (liste dans l'arrêté)",
-      "n": "5 par jour avec les autres truites, 3 là où la taille est de 30 cm"
-     },
-     {
-      "e": "Truite arc-en-ciel",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ],
-      "t": "23 cm",
-      "n": "5 par jour avec les autres truites, 3 là où la taille est de 30 cm"
-     },
-     {
-      "e": "Omble de fontaine",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": "voir l'arrêté"
-     },
-     {
-      "e": "Ombre commun",
-      "c1": [
-       ["2027-05-15", "2027-09-19"]
-      ],
-      "c2": "voir l'arrêté",
-      "t": "38 cm",
-      "n": "À remettre à l'eau sur l'Allier et le Chapeauroux."
-     },
-     {
-      "e": "Brochet",
-      "c1": [
-       ["2027-04-24", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-24"],
-       ["2027-04-24", "2027-12-31"]
-      ],
-      "t": "50 cm en 1re catégorie, 60 cm en 2e",
-      "n": "1 par jour en 1re catégorie. En 2e : 3 par jour avec les sandres, dont 2 brochets.",
-      "c1n": "Avant le 24 avril : remettre tout brochet à l'eau."
-     },
-     {
-      "e": "Sandre",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-03-14"],
-       ["2027-06-12", "2027-12-31"]
-      ],
-      "t": "50 cm en 2e catégorie",
-      "n": "En 2e catégorie : 3 par jour avec les brochets"
-     },
-     {
-      "e": "Black-bass",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-05-09"],
-       ["2027-07-03", "2027-12-31"]
-      ],
-      "t": "30 cm en 2e catégorie"
-     },
-     {
-      "e": "*",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ]
-     }
+     {"e": "Truite fario", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "20, 23, 25 ou 30 cm selon la rivière (liste dans l'arrêté)", "n": "5 par jour avec les autres truites, 3 là où la taille est de 30 cm"},
+     {"e": "Truite arc-en-ciel", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "23 cm", "n": "5 par jour avec les autres truites, 3 là où la taille est de 30 cm"},
+     {"e": "Omble de fontaine", "c1": [["2027-03-13", "2027-09-19"]], "c2": "voir l'arrêté"},
+     {"e": "Ombre commun", "c1": [["2027-05-15", "2027-09-19"]], "c2": "voir l'arrêté", "t": "38 cm", "n": "À remettre à l'eau sur l'Allier et le Chapeauroux."},
+     {"e": "Brochet", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-24"], ["2027-04-24", "2027-12-31"]], "t": "50 cm en 1re catégorie, 60 cm en 2e", "n": "1 par jour en 1re catégorie. En 2e : 3 par jour avec les sandres, dont 2 brochets.", "c1n": "Avant le 24 avril : remettre tout brochet à l'eau."},
+     {"e": "Sandre", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-03-14"], ["2027-06-12", "2027-12-31"]], "t": "50 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour avec les brochets"},
+     {"e": "Black-bass", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-05-09"], ["2027-07-03", "2027-12-31"]], "t": "30 cm en 2e catégorie"},
+     {"e": "*", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]]}
     ],
-    "regles": ["Hameçons sans ardillon, ou ardillon écrasé, partout.", "1 ligne en 1re catégorie, 4 lignes en 2e.", "Lacs de Charpal, Naussac et Villefort, et retenue de Grandval : règles à part, voir l'arrêté."],
+    "regles": [
+     "Hameçons sans ardillon, ou ardillon écrasé, partout.",
+     "1 ligne en 1re catégorie, 4 lignes en 2e.",
+     "Lacs de Charpal, Naussac et Villefort, et retenue de Grandval : règles à part, voir l'arrêté."
+    ],
     "sources": [
      ["Arrêté préfectoral DDT-SEB-2026-357-0001 du 23 décembre 2026", "https://www.montsderandon.fr/userfile/fichier-telechargement/0d2fa69626aa-Ap-peche_modifie_2027_RAA.pdf"]
     ],
@@ -1098,97 +1100,20 @@
     "nom": "Côte-d'Or",
     "annee": 2027,
     "lignes": [
-     {
-      "e": "Truite fario",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "t": "30 cm (23 cm dans le Tournesac, la Romanée, le Vernidard, le Cousin et ses affluents)",
-      "n": "6 par jour en comptant tous les poissons de la famille des truites, dont 3 truites fario et 1 ombre au maximum"
-     },
-     {
-      "e": "Truite arc-en-ciel",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-12-31"]
-      ],
-      "t": "25 cm",
-      "n": "6 par jour en comptant tous les poissons de la famille des truites, dont 3 truites fario et 1 ombre au maximum"
-     },
-     {
-      "e": "Omble de fontaine",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "t": "25 cm",
-      "n": "6 par jour en comptant tous les poissons de la famille des truites, dont 3 truites fario et 1 ombre au maximum"
-     },
-     {
-      "e": "Ombre commun",
-      "c1": [
-       ["2027-05-15", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-05-15", "2027-12-31"]
-      ],
-      "t": "35 cm",
-      "n": "6 par jour en comptant tous les poissons de la famille des truites, dont 3 truites fario et 1 ombre au maximum"
-     },
-     {
-      "e": "Brochet",
-      "c1": [
-       ["2027-04-24", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-04-24", "2027-12-31"]
-      ],
-      "t": "60 cm",
-      "n": "1 par jour"
-     },
-     {
-      "e": "Sandre",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-03-07"],
-       ["2027-05-15", "2027-12-31"]
-      ],
-      "t": "50 cm en 2e catégorie",
-      "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"
-     },
-     {
-      "e": "Black-bass",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-04-30"],
-       ["2027-07-01", "2027-12-31"]
-      ],
-      "t": "30 cm en 2e catégorie",
-      "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"
-     },
-     {
-      "e": "*",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ]
-     }
+     {"e": "Truite fario", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "30 cm (23 cm dans le Tournesac, la Romanée, le Vernidard, le Cousin et ses affluents)", "n": "6 par jour en comptant tous les poissons de la famille des truites, dont 3 truites fario et 1 ombre au maximum"},
+     {"e": "Truite arc-en-ciel", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-12-31"]], "t": "25 cm", "n": "6 par jour en comptant tous les poissons de la famille des truites, dont 3 truites fario et 1 ombre au maximum"},
+     {"e": "Omble de fontaine", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "25 cm", "n": "6 par jour en comptant tous les poissons de la famille des truites, dont 3 truites fario et 1 ombre au maximum"},
+     {"e": "Ombre commun", "c1": [["2027-05-15", "2027-09-19"]], "c2": [["2027-05-15", "2027-12-31"]], "t": "35 cm", "n": "6 par jour en comptant tous les poissons de la famille des truites, dont 3 truites fario et 1 ombre au maximum"},
+     {"e": "Brochet", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "60 cm", "n": "1 par jour"},
+     {"e": "Sandre", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-03-07"], ["2027-05-15", "2027-12-31"]], "t": "50 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"},
+     {"e": "Black-bass", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-04-30"], ["2027-07-01", "2027-12-31"]], "t": "30 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"},
+     {"e": "*", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]]}
     ],
-    "regles": ["1re catégorie : pas de pêche les jeudis et vendredis jusqu'au 30 avril, sauf jours fériés.", "Sur certaines rivières, truite fario et ombre sont à remettre à l'eau : voir l'article 4 de l'arrêté.", "Pêche en marchant dans l'eau interdite du 13 mars au 14 mai sur l'Aube, la Seine, la Bèze et une partie de la Tille et de la Norges."],
+    "regles": [
+     "1re catégorie : pas de pêche les jeudis et vendredis jusqu'au 30 avril, sauf jours fériés.",
+     "Sur certaines rivières, truite fario et ombre sont à remettre à l'eau : voir l'article 4 de l'arrêté.",
+     "Pêche en marchant dans l'eau interdite du 13 mars au 14 mai sur l'Aube, la Seine, la Bèze et une partie de la Tille et de la Norges."
+    ],
     "sources": [
      ["Affiche de la préfecture, arrêté 1955 du 11 décembre 2026", "https://panneau-pocket.s3.gra.perf.cloud.ovh.net/source/sign_pdf/7703094096b21279b2a0b28.00141412-1797334939.pdf"],
      ["Préfecture de la Côte-d'Or : pêche", "https://www.cote-dor.gouv.fr/Actions-de-l-Etat/Environnement/Peche/Conditions-de-peche-AP-annuel"]
@@ -1199,86 +1124,19 @@
     "nom": "Aube",
     "annee": 2027,
     "lignes": [
-     {
-      "e": "Truite fario, Omble de fontaine",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "t": "25 cm",
-      "n": "6 par jour, toutes truites et ombres comptées"
-     },
-     {
-      "e": "Truite arc-en-ciel",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ],
-      "t": "25 cm",
-      "n": "6 par jour, toutes truites et ombres comptées"
-     },
-     {
-      "e": "Ombre commun",
-      "c1": [
-       ["2027-05-15", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-05-15", "2027-12-31"]
-      ],
-      "t": "30 cm",
-      "n": "6 par jour, toutes truites et ombres comptées. À remettre à l'eau dans une partie du département."
-     },
-     {
-      "e": "Brochet",
-      "c1": [
-       ["2027-04-24", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-04-24", "2027-12-31"]
-      ],
-      "t": "60 cm",
-      "n": "2 par jour en 1re catégorie. En 2e : 3 par jour avec sandres et black-bass, dont 2 brochets.",
-      "c1n": "Du 13 mars au 23 avril : remettre tout brochet à l'eau."
-     },
-     {
-      "e": "Sandre",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-06-12", "2027-12-31"]
-      ],
-      "t": "50 cm en 2e catégorie",
-      "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"
-     },
-     {
-      "e": "Black-bass",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ],
-      "t": "30 cm en 2e catégorie",
-      "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"
-     },
-     {
-      "e": "*",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ]
-     }
+     {"e": "Truite fario, Omble de fontaine", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "25 cm", "n": "6 par jour, toutes truites et ombres comptées"},
+     {"e": "Truite arc-en-ciel", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "25 cm", "n": "6 par jour, toutes truites et ombres comptées"},
+     {"e": "Ombre commun", "c1": [["2027-05-15", "2027-09-19"]], "c2": [["2027-05-15", "2027-12-31"]], "t": "30 cm", "n": "6 par jour, toutes truites et ombres comptées. À remettre à l'eau dans une partie du département."},
+     {"e": "Brochet", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "60 cm", "n": "2 par jour en 1re catégorie. En 2e : 3 par jour avec sandres et black-bass, dont 2 brochets.", "c1n": "Du 13 mars au 23 avril : remettre tout brochet à l'eau."},
+     {"e": "Sandre", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-06-12", "2027-12-31"]], "t": "50 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"},
+     {"e": "Black-bass", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "30 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"},
+     {"e": "*", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]]}
     ],
-    "regles": ["4 lignes au plus en 2e catégorie, 1 ligne en 1re (2 dans certains endroits).", "Quand le brochet est fermé : pas de pêche au vif, au poisson mort ou au leurre à brochet en 2e catégorie.", "Lacs de la Forêt d'Orient : ouverture le 1er avril, brochet le 24 avril, sandre le 12 juin 2027."],
+    "regles": [
+     "4 lignes au plus en 2e catégorie, 1 ligne en 1re (2 dans certains endroits).",
+     "Quand le brochet est fermé : pas de pêche au vif, au poisson mort ou au leurre à brochet en 2e catégorie.",
+     "Lacs de la Forêt d'Orient : ouverture le 1er avril, brochet le 24 avril, sandre le 12 juin 2027."
+    ],
     "sources": [
      ["Affiche de la préfecture, arrêtés du 6 et du 16 novembre 2026", "https://panneau-pocket.s3.gra.perf.cloud.ovh.net/source/sign_pdf/20247514126b056472946838.10784472-1795515506.pdf"]
     ],
@@ -1288,82 +1146,20 @@
     "nom": "Cher",
     "annee": 2027,
     "lignes": [
-     {
-      "e": "Truite fario, Omble de fontaine",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "t": "25 cm"
-     },
-     {
-      "e": "Truite arc-en-ciel",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ],
-      "t": "25 cm",
-      "c2n": "Sur la Loire et l'Allier : du 13 mars au 19 septembre seulement."
-     },
-     {
-      "e": "Ombre commun",
-      "c1": [
-       ["2027-05-15", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-05-15", "2027-12-31"]
-      ],
-      "t": "30 cm"
-     },
-     {
-      "e": "Brochet",
-      "c1": [
-       ["2027-04-24", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-04-24", "2027-12-31"]
-      ],
-      "t": "60 cm",
-      "c1n": "Du 13 mars au 23 avril : remettre tout brochet à l'eau."
-     },
-     {
-      "e": "Sandre",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-04-24", "2027-12-31"]
-      ],
-      "t": "50 cm en 2e catégorie"
-     },
-     {
-      "e": "Black-bass",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-04-25"],
-       ["2027-07-03", "2027-12-31"]
-      ],
-      "t": "30 cm en 2e catégorie"
-     },
-     {
-      "e": "*",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ]
-     }
+     {"e": "Truite fario, Omble de fontaine", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "25 cm"},
+     {"e": "Truite arc-en-ciel", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "25 cm", "c2n": "Sur la Loire et l'Allier : du 13 mars au 19 septembre seulement."},
+     {"e": "Ombre commun", "c1": [["2027-05-15", "2027-09-19"]], "c2": [["2027-05-15", "2027-12-31"]], "t": "30 cm"},
+     {"e": "Brochet", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "60 cm", "c1n": "Du 13 mars au 23 avril : remettre tout brochet à l'eau."},
+     {"e": "Sandre", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "50 cm en 2e catégorie"},
+     {"e": "Black-bass", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-04-25"], ["2027-07-03", "2027-12-31"]], "t": "30 cm en 2e catégorie"},
+     {"e": "*", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]]}
     ],
-    "regles": ["Pêche en marchant dans l'eau en 1re catégorie : seulement du 1er mai au 19 septembre.", "Saumon et truite de mer : pêche interdite.", "Plan d'eau de Sidiailles : dates à part, voir l'arrêté.", "Dans certains endroits, brochet, sandre, perche et black-bass sont à remettre à l'eau : voir l'arrêté 2026-513."],
+    "regles": [
+     "Pêche en marchant dans l'eau en 1re catégorie : seulement du 1er mai au 19 septembre.",
+     "Saumon et truite de mer : pêche interdite.",
+     "Plan d'eau de Sidiailles : dates à part, voir l'arrêté.",
+     "Dans certains endroits, brochet, sandre, perche et black-bass sont à remettre à l'eau : voir l'arrêté 2026-513."
+    ],
     "sources": [
      ["Arrêté préfectoral DDT-2026-553 (pêche en 2027)", "https://www.cher.gouv.fr/sites/default/files/2026-12/Arr%C3%AAt%C3%A9%20N%C2%B0%20DDT-2026%20-%20553%20ouverture%20p%C3%AAche%202027%20sign%C3%A9.odt.pdf"],
      ["Préfecture du Cher : tous les arrêtés de pêche", "https://www.cher.gouv.fr/actions-de-letat/environnement-eau-foret-chasse-peche-reserves-naturelles-especes-protegees/chasse-peche/peche/peche"]
@@ -1374,84 +1170,20 @@
     "nom": "Territoire de Belfort",
     "annee": 2027,
     "lignes": [
-     {
-      "e": "Truite fario",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "t": "30 cm",
-      "n": "6 par jour avec les autres truites, dont 3 truites fario"
-     },
-     {
-      "e": "Truite arc-en-ciel",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ],
-      "t": "25 cm",
-      "n": "6 par jour, toutes truites comptées"
-     },
-     {
-      "e": "Omble de fontaine",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "t": "25 cm",
-      "n": "6 par jour, toutes truites comptées"
-     },
-     {
-      "e": "Ombre commun",
-      "c1": "interdit, à remettre à l'eau",
-      "c2": "interdit, à remettre à l'eau"
-     },
-     {
-      "e": "Brochet",
-      "c1": [
-       ["2027-04-24", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-04-24", "2027-12-31"]
-      ],
-      "t": "60 cm",
-      "n": "1 par jour, brochet ou sandre. Aucun sur la Bourbeuse."
-     },
-     {
-      "e": "Sandre",
-      "c1": "voir l'arrêté",
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-05-29", "2027-12-31"]
-      ],
-      "t": "50 cm en 2e catégorie",
-      "n": "1 par jour, brochet ou sandre"
-     },
-     {
-      "e": "Black-bass",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": "interdit, à remettre à l'eau"
-     },
-     {
-      "e": "*",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ]
-     }
+     {"e": "Truite fario", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "30 cm", "n": "6 par jour avec les autres truites, dont 3 truites fario"},
+     {"e": "Truite arc-en-ciel", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "25 cm", "n": "6 par jour, toutes truites comptées"},
+     {"e": "Omble de fontaine", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "25 cm", "n": "6 par jour, toutes truites comptées"},
+     {"e": "Ombre commun", "c1": "interdit, à remettre à l'eau", "c2": "interdit, à remettre à l'eau"},
+     {"e": "Brochet", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "60 cm", "n": "1 par jour, brochet ou sandre. Aucun sur la Bourbeuse."},
+     {"e": "Sandre", "c1": "voir l'arrêté", "c2": [["2027-01-01", "2027-01-31"], ["2027-05-29", "2027-12-31"]], "t": "50 cm en 2e catégorie", "n": "1 par jour, brochet ou sandre"},
+     {"e": "Black-bass", "c1": [["2027-03-13", "2027-09-19"]], "c2": "interdit, à remettre à l'eau"},
+     {"e": "*", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]]}
     ],
-    "regles": ["1 ligne en 1re catégorie, 4 lignes en 2e.", "Du dernier dimanche de janvier au dernier samedi d'avril, en 2e catégorie : pas de pêche au vif, au poisson mort ou au leurre à brochet (sauf mouche artificielle).", "Poisson-chat et perche soleil : ne pas les remettre à l'eau, les transporter morts."],
+    "regles": [
+     "1 ligne en 1re catégorie, 4 lignes en 2e.",
+     "Du dernier dimanche de janvier au dernier samedi d'avril, en 2e catégorie : pas de pêche au vif, au poisson mort ou au leurre à brochet (sauf mouche artificielle).",
+     "Poisson-chat et perche soleil : ne pas les remettre à l'eau, les transporter morts."
+    ],
     "sources": [
      ["Arrêté préfectoral 90-2026-11-23-00008 du 23 novembre 2026", "https://www.mairie-de-cravanche.fr/wp-content/uploads/ARP_2027_signe.pdf"]
     ],
@@ -1461,102 +1193,21 @@
     "nom": "Allier",
     "annee": 2027,
     "lignes": [
-     {
-      "e": "Truite fario",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "t": "30 cm dans la Sioule ; 23 cm dans le Cher et ses affluents, le bas de la Besbre et du Sichon ; ailleurs 20 cm en 1re catégorie et 23 cm en 2e",
-      "n": "6 par jour, toutes truites comptées"
-     },
-     {
-      "e": "Omble de fontaine",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "t": "23 cm",
-      "n": "6 par jour, toutes truites comptées"
-     },
-     {
-      "e": "Truite arc-en-ciel",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ],
-      "n": "6 par jour, toutes truites comptées"
-     },
-     {
-      "e": "Ombre commun",
-      "c1": [
-       ["2027-05-15", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-05-15", "2027-12-31"]
-      ],
-      "n": "À remettre à l'eau, toujours"
-     },
-     {
-      "e": "Brochet",
-      "c1": [
-       ["2027-04-24", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-04-24", "2027-12-31"]
-      ],
-      "t": "60 cm. Au-dessus de 80 cm : à remettre à l'eau.",
-      "n": "1 par jour",
-      "c1n": "Du 13 mars au 23 avril : remettre tout brochet à l'eau."
-     },
-     {
-      "e": "Sandre",
-      "c1": "voir l'arrêté",
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-04-24", "2027-12-31"]
-      ],
-      "t": "50 cm en 2e catégorie",
-      "n": "En 2e catégorie : 2 par jour avec les brochets, dont 1 brochet",
-      "c2n": "Retenue de Rochebut : du 1er janvier au 5 mars, puis du 5 juin au 31 décembre."
-     },
-     {
-      "e": "Black-bass",
-      "c1": "voir l'arrêté",
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-06-12", "2027-12-31"]
-      ],
-      "n": "À remettre à l'eau, toujours"
-     },
-     {
-      "e": "Carpe",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ],
-      "t": "Au-dessus de 60 cm : à remettre à l'eau."
-     },
-     {
-      "e": "*",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ]
-     }
+     {"e": "Truite fario", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "30 cm dans la Sioule ; 23 cm dans le Cher et ses affluents, le bas de la Besbre et du Sichon ; ailleurs 20 cm en 1re catégorie et 23 cm en 2e", "n": "6 par jour, toutes truites comptées"},
+     {"e": "Omble de fontaine", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "23 cm", "n": "6 par jour, toutes truites comptées"},
+     {"e": "Truite arc-en-ciel", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "n": "6 par jour, toutes truites comptées"},
+     {"e": "Ombre commun", "c1": [["2027-05-15", "2027-09-19"]], "c2": [["2027-05-15", "2027-12-31"]], "n": "À remettre à l'eau, toujours"},
+     {"e": "Brochet", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "60 cm. Au-dessus de 80 cm : à remettre à l'eau.", "n": "1 par jour", "c1n": "Du 13 mars au 23 avril : remettre tout brochet à l'eau."},
+     {"e": "Sandre", "c1": "voir l'arrêté", "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "50 cm en 2e catégorie", "n": "En 2e catégorie : 2 par jour avec les brochets, dont 1 brochet", "c2n": "Retenue de Rochebut : du 1er janvier au 5 mars, puis du 5 juin au 31 décembre."},
+     {"e": "Black-bass", "c1": "voir l'arrêté", "c2": [["2027-01-01", "2027-01-31"], ["2027-06-12", "2027-12-31"]], "n": "À remettre à l'eau, toujours"},
+     {"e": "Carpe", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "Au-dessus de 60 cm : à remettre à l'eau."},
+     {"e": "*", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]]}
     ],
-    "regles": ["1 ligne en 1re catégorie.", "Lac des Moines (Le Mayet-de-Montagne) : ouvert jusqu'au 10 octobre, sauf pour la truite fario. 4 truites par jour.", "Saumon et truite de mer : pêche interdite."],
+    "regles": [
+     "1 ligne en 1re catégorie.",
+     "Lac des Moines (Le Mayet-de-Montagne) : ouvert jusqu'au 10 octobre, sauf pour la truite fario. 4 truites par jour.",
+     "Saumon et truite de mer : pêche interdite."
+    ],
     "sources": [
      ["Arrêté préfectoral 2894bis/2026 (pêche en 2027)", "https://www.federation-peche-allier.fr/wp-content/uploads/2026/12/Arrete-reglementation-peche-2027-1.pdf"],
      ["Fédération de pêche de l'Allier : règles 2027", "https://www.federation-peche-allier.fr/reglementation/"]
@@ -1567,86 +1218,19 @@
     "nom": "Mayenne",
     "annee": 2027,
     "lignes": [
-     {
-      "e": "Truite fario",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "t": "25 cm",
-      "n": "6 par jour, toutes truites comptées, dont 2 truites fario"
-     },
-     {
-      "e": "Omble de fontaine",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "t": "23 cm",
-      "n": "6 par jour, toutes truites comptées, dont 2 truites fario"
-     },
-     {
-      "e": "Truite arc-en-ciel",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ],
-      "t": "23 cm",
-      "n": "6 par jour, toutes truites comptées, dont 2 truites fario"
-     },
-     {
-      "e": "Brochet",
-      "c1": [
-       ["2027-04-24", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-04-24", "2027-12-31"]
-      ],
-      "t": "60 cm. En 2e catégorie, au-dessus de 75 cm : à remettre à l'eau.",
-      "n": "2 par jour en 1re catégorie. En 2e : 3 par jour avec sandres et black-bass, dont 2 brochets."
-     },
-     {
-      "e": "Sandre",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-05-29", "2027-12-31"]
-      ],
-      "t": "50 cm en 2e catégorie",
-      "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"
-     },
-     {
-      "e": "Black-bass",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-07-01", "2027-12-31"]
-      ],
-      "t": "40 cm en 2e catégorie",
-      "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"
-     },
-     {
-      "e": "*",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ]
-     }
+     {"e": "Truite fario", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "25 cm", "n": "6 par jour, toutes truites comptées, dont 2 truites fario"},
+     {"e": "Omble de fontaine", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "23 cm", "n": "6 par jour, toutes truites comptées, dont 2 truites fario"},
+     {"e": "Truite arc-en-ciel", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "23 cm", "n": "6 par jour, toutes truites comptées, dont 2 truites fario"},
+     {"e": "Brochet", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "60 cm. En 2e catégorie, au-dessus de 75 cm : à remettre à l'eau.", "n": "2 par jour en 1re catégorie. En 2e : 3 par jour avec sandres et black-bass, dont 2 brochets."},
+     {"e": "Sandre", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-05-29", "2027-12-31"]], "t": "50 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"},
+     {"e": "Black-bass", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-07-01", "2027-12-31"]], "t": "40 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"},
+     {"e": "*", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]]}
     ],
-    "regles": ["1 ligne en 1re catégorie, 4 lignes au plus en 2e.", "Plan d'eau de la Rincerie : brochet et sandre fermés en janvier, novembre et décembre.", "Plan d'eau de Haute-Vilaine (Bourgon) : sandre fermé du 1er février au 14 mai."],
+    "regles": [
+     "1 ligne en 1re catégorie, 4 lignes au plus en 2e.",
+     "Plan d'eau de la Rincerie : brochet et sandre fermés en janvier, novembre et décembre.",
+     "Plan d'eau de Haute-Vilaine (Bourgon) : sandre fermé du 1er février au 14 mai."
+    ],
     "sources": [
      ["Arrêté préfectoral du 14 décembre 2026", "https://www.niafles.fr/wp-content/uploads/2026/12/Arr%C3%AAt%C3%A9_p%C3%AAche_2027.pdf"],
      ["Affiche de la préfecture, pêche 2027", "https://www.niafles.fr/wp-content/uploads/2026/12/Affiche_p%C3%AAche-2027.pdf"]
@@ -1657,97 +1241,20 @@
     "nom": "Marne",
     "annee": 2027,
     "lignes": [
-     {
-      "e": "Truite fario",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "t": "25 cm ; 30 cm dans la Suippe ; 35 cm dans la Saulx et l'Ornain",
-      "n": "4 par jour, toutes truites et ombres comptées"
-     },
-     {
-      "e": "Omble de fontaine",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "t": "25 cm",
-      "n": "4 par jour, toutes truites et ombres comptées"
-     },
-     {
-      "e": "Truite arc-en-ciel",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ],
-      "t": "25 cm",
-      "n": "4 par jour, toutes truites et ombres comptées"
-     },
-     {
-      "e": "Ombre commun",
-      "c1": [
-       ["2027-05-15", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-05-15", "2027-12-31"]
-      ],
-      "t": "35 cm",
-      "n": "4 par jour, toutes truites et ombres comptées"
-     },
-     {
-      "e": "Brochet",
-      "c1": [
-       ["2027-04-24", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-04-24", "2027-12-31"]
-      ],
-      "t": "60 cm",
-      "n": "2 par jour en 1re catégorie. En 2e : 3 par jour avec sandres et black-bass, dont 2 brochets.",
-      "c1n": "Du 13 mars au 23 avril : remettre tout brochet à l'eau."
-     },
-     {
-      "e": "Sandre",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-05-29", "2027-12-31"]
-      ],
-      "t": "50 cm en 2e catégorie",
-      "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"
-     },
-     {
-      "e": "Black-bass",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ],
-      "t": "30 cm en 2e catégorie",
-      "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"
-     },
-     {
-      "e": "*",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ]
-     }
+     {"e": "Truite fario", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "25 cm ; 30 cm dans la Suippe ; 35 cm dans la Saulx et l'Ornain", "n": "4 par jour, toutes truites et ombres comptées"},
+     {"e": "Omble de fontaine", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "25 cm", "n": "4 par jour, toutes truites et ombres comptées"},
+     {"e": "Truite arc-en-ciel", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "25 cm", "n": "4 par jour, toutes truites et ombres comptées"},
+     {"e": "Ombre commun", "c1": [["2027-05-15", "2027-09-19"]], "c2": [["2027-05-15", "2027-12-31"]], "t": "35 cm", "n": "4 par jour, toutes truites et ombres comptées"},
+     {"e": "Brochet", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "60 cm", "n": "2 par jour en 1re catégorie. En 2e : 3 par jour avec sandres et black-bass, dont 2 brochets.", "c1n": "Du 13 mars au 23 avril : remettre tout brochet à l'eau."},
+     {"e": "Sandre", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-05-29", "2027-12-31"]], "t": "50 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"},
+     {"e": "Black-bass", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "30 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"},
+     {"e": "*", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]]}
     ],
-    "regles": ["4 lignes au plus en 2e catégorie, 1 ligne en 1re (2 dans certaines eaux pour les membres d'une association).", "Quand le brochet est fermé : pas de pêche au vif, au poisson mort ou au leurre à brochet en 2e catégorie.", "Lac du Der : règles à part."],
+    "regles": [
+     "4 lignes au plus en 2e catégorie, 1 ligne en 1re (2 dans certaines eaux pour les membres d'une association).",
+     "Quand le brochet est fermé : pas de pêche au vif, au poisson mort ou au leurre à brochet en 2e catégorie.",
+     "Lac du Der : règles à part."
+    ],
     "sources": [
      ["Avis de la préfecture : pêche en 2027", "https://panneau-pocket.s3.gra.perf.cloud.ovh.net/source/sign_pdf/18285819016b215fff31ee77.29590068-1797349375.pdf"],
      ["Arrêté préfectoral 08-2026-PE", "https://panneau-pocket.s3.gra.perf.cloud.ovh.net/source/sign_pdf/19669831296b216003c16a08.94991496-1797349379.pdf"]
@@ -1758,98 +1265,21 @@
     "nom": "Vienne",
     "annee": 2027,
     "lignes": [
-     {
-      "e": "Truite fario",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "t": "25 cm",
-      "n": "6 par jour, toutes truites et ombres comptées. À remettre à l'eau sur certaines rivières."
-     },
-     {
-      "e": "Omble de fontaine",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "t": "25 cm",
-      "n": "6 par jour, toutes truites et ombres comptées"
-     },
-     {
-      "e": "Truite arc-en-ciel",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "t": "25 cm",
-      "n": "6 par jour, toutes truites et ombres comptées",
-      "c2n": "Dans les plans d'eau qui ne sont pas classés en eau libre : toute l'année."
-     },
-     {
-      "e": "Ombre commun",
-      "c1": [
-       ["2027-05-15", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-05-15", "2027-12-31"]
-      ],
-      "t": "30 cm",
-      "n": "6 par jour, toutes truites et ombres comptées"
-     },
-     {
-      "e": "Brochet",
-      "c1": [
-       ["2027-04-24", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-04-24", "2027-12-31"]
-      ],
-      "t": "60 cm",
-      "n": "2 par jour en 1re catégorie. En 2e : 3 par jour avec sandres et black-bass, dont 2 brochets."
-     },
-     {
-      "e": "Sandre",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-06-05", "2027-12-31"]
-      ],
-      "t": "50 cm en 2e catégorie",
-      "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"
-     },
-     {
-      "e": "Black-bass",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-07-03", "2027-12-31"]
-      ],
-      "t": "30 cm en 2e catégorie",
-      "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass. À remettre à l'eau à L'Isle-Jourdain, Châtellerault et sur une partie de la Creuse."
-     },
-     {
-      "e": "*",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ]
-     }
+     {"e": "Truite fario", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "25 cm", "n": "6 par jour, toutes truites et ombres comptées. À remettre à l'eau sur certaines rivières."},
+     {"e": "Omble de fontaine", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "25 cm", "n": "6 par jour, toutes truites et ombres comptées"},
+     {"e": "Truite arc-en-ciel", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "25 cm", "n": "6 par jour, toutes truites et ombres comptées", "c2n": "Dans les plans d'eau qui ne sont pas classés en eau libre : toute l'année."},
+     {"e": "Ombre commun", "c1": [["2027-05-15", "2027-09-19"]], "c2": [["2027-05-15", "2027-12-31"]], "t": "30 cm", "n": "6 par jour, toutes truites et ombres comptées"},
+     {"e": "Brochet", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "60 cm", "n": "2 par jour en 1re catégorie. En 2e : 3 par jour avec sandres et black-bass, dont 2 brochets."},
+     {"e": "Sandre", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-06-05", "2027-12-31"]], "t": "50 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass"},
+     {"e": "Black-bass", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-07-03", "2027-12-31"]], "t": "30 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass. À remettre à l'eau à L'Isle-Jourdain, Châtellerault et sur une partie de la Creuse."},
+     {"e": "*", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]]}
     ],
-    "regles": ["1re catégorie : pas de pêche le vendredi jusqu'au 31 mai, sauf jours fériés.", "1 ligne en 1re catégorie, 4 lignes en 2e.", "Saumon et truite de mer : pêche interdite.", "Silure : interdit de le transporter vivant."],
+    "regles": [
+     "1re catégorie : pas de pêche le vendredi jusqu'au 31 mai, sauf jours fériés.",
+     "1 ligne en 1re catégorie, 4 lignes en 2e.",
+     "Saumon et truite de mer : pêche interdite.",
+     "Silure : interdit de le transporter vivant."
+    ],
     "sources": [
      ["Arrêté préfectoral 2026-DDT-633 (pêche en 2027)", "https://www.moncontour-de-poitou.fr/wp-content/uploads/2026/12/Arrete-Peche-2027.pdf"]
     ],
@@ -1859,92 +1289,20 @@
     "nom": "Charente",
     "annee": 2027,
     "lignes": [
-     {
-      "e": "Truite fario",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "t": "23 cm",
-      "n": "6 par jour, toutes truites et ombres comptées. À remettre à l'eau dans la Touvre, le Viville, la Font Noire, l'Aume, la Couture et leurs affluents."
-     },
-     {
-      "e": "Truite arc-en-ciel, Omble de fontaine",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "t": "23 cm ; 30 cm dans la Touvre et le Viville",
-      "n": "6 par jour, toutes truites et ombres comptées. Dans la Touvre : 3 truites arc-en-ciel."
-     },
-     {
-      "e": "Ombre commun",
-      "c1": [
-       ["2027-05-15", "2027-09-19"]
-      ],
-      "c2": "voir l'arrêté",
-      "t": "30 cm",
-      "n": "6 par jour, toutes truites et ombres comptées. Dans la Touvre : 3 truites arc-en-ciel."
-     },
-     {
-      "e": "Brochet",
-      "c1": [
-       ["2027-04-24", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-04-24", "2027-12-31"]
-      ],
-      "t": "60 cm. Autour de Cognac, sur la Charente : au-dessus de 80 cm, à remettre à l'eau.",
-      "n": "3 par jour en comptant brochet, sandre et black-bass, dont 2 brochets"
-     },
-     {
-      "e": "Sandre",
-      "c1": "voir l'arrêté",
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-04-24", "2027-12-31"]
-      ],
-      "t": "50 cm en 2e catégorie",
-      "n": "3 par jour en comptant brochet, sandre et black-bass. À Frégeneuil : 1 sandre par jour.",
-      "c2n": "À Mas-Chaban, Lavaud, la Guerlie, le Sérail, Saint-Yrieix et Frégeneuil : du 1er janvier au 12 mars, puis du 12 juin au 31 décembre."
-     },
-     {
-      "e": "Black-bass",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ],
-      "t": "40 cm en 2e catégorie",
-      "n": "3 par jour en comptant brochet, sandre et black-bass"
-     },
-     {
-      "e": "Perche",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ],
-      "t": "Autour de Cognac, sur la Charente : au-dessus de 30 cm, à remettre à l'eau."
-     },
-     {
-      "e": "*",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ]
-     }
+     {"e": "Truite fario", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "23 cm", "n": "6 par jour, toutes truites et ombres comptées. À remettre à l'eau dans la Touvre, le Viville, la Font Noire, l'Aume, la Couture et leurs affluents."},
+     {"e": "Truite arc-en-ciel, Omble de fontaine", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "23 cm ; 30 cm dans la Touvre et le Viville", "n": "6 par jour, toutes truites et ombres comptées. Dans la Touvre : 3 truites arc-en-ciel."},
+     {"e": "Ombre commun", "c1": [["2027-05-15", "2027-09-19"]], "c2": "voir l'arrêté", "t": "30 cm", "n": "6 par jour, toutes truites et ombres comptées. Dans la Touvre : 3 truites arc-en-ciel."},
+     {"e": "Brochet", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "60 cm. Autour de Cognac, sur la Charente : au-dessus de 80 cm, à remettre à l'eau.", "n": "3 par jour en comptant brochet, sandre et black-bass, dont 2 brochets"},
+     {"e": "Sandre", "c1": "voir l'arrêté", "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "50 cm en 2e catégorie", "n": "3 par jour en comptant brochet, sandre et black-bass. À Frégeneuil : 1 sandre par jour.", "c2n": "À Mas-Chaban, Lavaud, la Guerlie, le Sérail, Saint-Yrieix et Frégeneuil : du 1er janvier au 12 mars, puis du 12 juin au 31 décembre."},
+     {"e": "Black-bass", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "40 cm en 2e catégorie", "n": "3 par jour en comptant brochet, sandre et black-bass"},
+     {"e": "Perche", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "Autour de Cognac, sur la Charente : au-dessus de 30 cm, à remettre à l'eau."},
+     {"e": "*", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]]}
     ],
-    "regles": ["Arrêté permanent de janvier 2026, toujours valable tant qu'il n'est pas remplacé. Un nouveau peut sortir début 2027.", "1 ligne en 1re catégorie, 4 lignes en 2e.", "Saumon et truite de mer : pêche interdite."],
+    "regles": [
+     "Arrêté permanent de janvier 2026, toujours valable tant qu'il n'est pas remplacé. Un nouveau peut sortir début 2027.",
+     "1 ligne en 1re catégorie, 4 lignes en 2e.",
+     "Saumon et truite de mer : pêche interdite."
+    ],
     "sources": [
      ["Arrêté permanent 16-2026-01-12-00002", "https://soyaux.fr/wp-content/uploads/2026/01/2026_01_12_ARP_Peche_Charente.pdf"]
     ],
@@ -1954,101 +1312,155 @@
     "nom": "Deux-Sèvres",
     "annee": 2027,
     "lignes": [
-     {
-      "e": "Truite fario",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "t": "25 cm",
-      "n": "6 par jour, toutes truites et ombres comptées, dont 2 truites fario au maximum"
-     },
-     {
-      "e": "Truite arc-en-ciel",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ],
-      "t": "25 cm",
-      "n": "6 par jour, toutes truites et ombres comptées, dont 2 truites fario au maximum",
-      "c2n": "Fermée quelques jours sur certains secteurs : voir l'arrêté."
-     },
-     {
-      "e": "Ombre commun",
-      "c1": [
-       ["2027-05-15", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-05-15", "2027-12-31"]
-      ],
-      "n": "6 par jour, toutes truites et ombres comptées, dont 2 truites fario au maximum"
-     },
-     {
-      "e": "Brochet",
-      "c1": [
-       ["2027-04-24", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-04-24", "2027-12-31"]
-      ],
-      "t": "voir l'arrêté",
-      "n": "3 par jour en comptant les poissons carnassiers, dont 1 brochet au maximum",
-      "c2n": "Au lac du Cébron : jusqu'au 31 janvier, puis à partir du 1er juin."
-     },
-     {
-      "e": "Sandre",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-04-24", "2027-12-31"]
-      ],
-      "t": "voir l'arrêté",
-      "n": "3 par jour en comptant les poissons carnassiers, dont 1 brochet au maximum",
-      "c2n": "Au lac du Cébron : jusqu'au 31 janvier, puis à partir du 1er juin. Sur les zones où le sandre pond : fermé jusqu'au 31 mai."
-     },
-     {
-      "e": "Black-bass",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-01-31"],
-       ["2027-07-01", "2027-12-31"]
-      ],
-      "t": "voir l'arrêté",
-      "n": "3 par jour en comptant les poissons carnassiers, dont 1 brochet au maximum"
-     },
-     {
-      "e": "*",
-      "c1": [
-       ["2027-03-13", "2027-09-19"]
-      ],
-      "c2": [
-       ["2027-01-01", "2027-12-31"]
-      ]
-     }
+     {"e": "Truite fario", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "25 cm", "n": "6 par jour, toutes truites et ombres comptées, dont 2 truites fario au maximum"},
+     {"e": "Truite arc-en-ciel", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "25 cm", "n": "6 par jour, toutes truites et ombres comptées, dont 2 truites fario au maximum", "c2n": "Fermée quelques jours sur certains secteurs : voir l'arrêté."},
+     {"e": "Ombre commun", "c1": [["2027-05-15", "2027-09-19"]], "c2": [["2027-05-15", "2027-12-31"]], "n": "6 par jour, toutes truites et ombres comptées, dont 2 truites fario au maximum"},
+     {"e": "Brochet", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "voir l'arrêté", "n": "3 par jour en comptant les poissons carnassiers, dont 1 brochet au maximum", "c2n": "Au lac du Cébron : jusqu'au 31 janvier, puis à partir du 1er juin."},
+     {"e": "Sandre", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "voir l'arrêté", "n": "3 par jour en comptant les poissons carnassiers, dont 1 brochet au maximum", "c2n": "Au lac du Cébron : jusqu'au 31 janvier, puis à partir du 1er juin. Sur les zones où le sandre pond : fermé jusqu'au 31 mai."},
+     {"e": "Black-bass", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-07-01", "2027-12-31"]], "t": "voir l'arrêté", "n": "3 par jour en comptant les poissons carnassiers, dont 1 brochet au maximum"},
+     {"e": "*", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]]}
     ],
-    "regles": ["Lac du Cébron : pêche à la ligne à partir du 1er juin seulement, sauf brochet et sandre en janvier.", "1re catégorie : pêche en marchant dans l'eau interdite du 13 au 31 mars.", "Saumon et truite de mer : pêche interdite."],
+    "regles": [
+     "Lac du Cébron : pêche à la ligne à partir du 1er juin seulement, sauf brochet et sandre en janvier.",
+     "1re catégorie : pêche en marchant dans l'eau interdite du 13 au 31 mars.",
+     "Saumon et truite de mer : pêche interdite."
+    ],
     "sources": [
      ["Avis annuel de la préfecture, 26 novembre 2026", "https://www.deux-sevres.gouv.fr/contenu/telechargement/64810/518290/file/20261126_avis_annuel_2027.pdf"],
      ["Arrêté préfectoral pêche 2027", "https://www.deux-sevres.gouv.fr/contenu/telechargement/64806/518270/file/20261126_AR_peche_2027.pdf"]
     ],
     "verifie": "2026-12-30"
+   },
+   "88": {
+    "nom": "Vosges",
+    "annee": 2027,
+    "lignes": [
+     {"e": "Truite fario, Truite arc-en-ciel", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "de 20 à 30 cm selon la rivière", "n": "6 par jour, toutes truites et ombres comptées"},
+     {"e": "Omble de fontaine", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "23 cm", "n": "6 par jour, toutes truites et ombres comptées"},
+     {"e": "Ombre commun", "c1": [["2027-05-15", "2027-09-19"]], "c2": [["2027-05-15", "2027-12-31"]], "t": "30 ou 35 cm selon la rivière", "n": "2 par jour au plus"},
+     {"e": "Brochet", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "60 cm en 2e catégorie et dans les lacs de Gérardmer et Longemer, 50 cm en 1re", "n": "2 par jour. En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass."},
+     {"e": "Sandre", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-05-29", "2027-12-31"]], "t": "50 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass."},
+     {"e": "Black-bass", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "30 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass."},
+     {"e": "Perche", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "c2n": "Canal des Vosges : toute l'année."},
+     {"e": "*", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]]}
+    ],
+    "regles": [
+     "1 ligne en 1re catégorie (2 sur les rivières de l'État), 4 lignes en 2e."
+    ],
+    "sources": [
+     ["Avis annuel 2027 de pêche dans les Vosges", "https://www.peche88.fr/wp-content/uploads/2026/12/Avis_annuel_2027.pdf"]
+    ],
+    "verifie": "2026-12-30"
+   },
+   "29": {
+    "nom": "Finistère",
+    "annee": 2027,
+    "lignes": [
+     {"e": "Truite fario", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "23 cm, ou 20 cm sur les rivières de Brasparts, Leuhan et Trégourez", "n": "6 par jour, truites fario et arc-en-ciel comptées ensemble. Moins sur certains étangs."},
+     {"e": "Truite arc-en-ciel", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "23 cm, ou 20 cm sur les rivières de Brasparts, Leuhan et Trégourez", "n": "6 par jour, truites fario et arc-en-ciel comptées ensemble. Moins sur certains étangs."},
+     {"e": "Brochet", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "60 cm", "n": "2 par jour en 1re catégorie. En 2e : 3 par jour avec sandres et black-bass, dont 2 brochets."},
+     {"e": "Sandre", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-05-29", "2027-12-31"]], "t": "50 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass."},
+     {"e": "Black-bass", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "40 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass."},
+     {"e": "*", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]]}
+    ],
+    "regles": [
+     "1 ligne en 1re catégorie (2 sur les rivières de l'État), 4 lignes en 2e. Moins sur certains étangs.",
+     "À Quimper et sur plusieurs rivières (Odet, Steir, Jet, Ellez, Mignonne, Camfrout) : des parties où tout poisson est remis à l'eau."
+    ],
+    "sources": [
+     ["Arrêté préfectoral 29-2026-12-18-00011 du 18 décembre 2026", "https://www.finistere.gouv.fr/sites/default/files/2026-12/20261218_AP_sign%C3%A9_3.pdf"]
+    ],
+    "verifie": "2026-12-30"
+   },
+   "43": {
+    "nom": "Haute-Loire",
+    "annee": 2027,
+    "lignes": [
+     {"e": "Truite fario, Omble de fontaine", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "20 cm. 23 cm sur plusieurs rivières, 25 cm sur l'Allier et la Loire.", "n": "7 par jour, toutes truites et ombres comptées, dont 1 ombre. 3 par jour sur certaines rivières."},
+     {"e": "Truite arc-en-ciel", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "20 cm. 23 cm sur plusieurs rivières, 25 cm sur l'Allier et la Loire.", "n": "7 par jour, toutes truites et ombres comptées, dont 1 ombre. 3 par jour sur certaines rivières."},
+     {"e": "Ombre commun", "c1": [["2027-05-15", "2027-09-19"]], "c2": [["2027-05-15", "2027-12-31"]], "t": "35 cm", "n": "1 par jour au plus"},
+     {"e": "Brochet", "c1": [["2027-04-25", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "60 cm. Barrage de Lavalette : entre 60 et 80 cm.", "n": "3 par jour en comptant brochet et sandre, dont 1 brochet", "c2n": "Loire à Aurec, sur 3 km : seulement du 5 juin au 31 décembre, et en janvier."},
+     {"e": "Sandre", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-03-14"], ["2027-06-05", "2027-12-31"]], "t": "50 cm", "n": "3 par jour en comptant brochet et sandre, dont 1 brochet"},
+     {"e": "Black-bass", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-03-14"], ["2027-06-01", "2027-12-31"]], "t": "30 cm"},
+     {"e": "*", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]]}
+    ],
+    "regles": [
+     "2e catégorie : la Loire après le pont de Chadron, l'Allier après le pont de Saint-Arcons, l'Alagnon après le barrage de Lempdes, les plans d'eau de Passouira, Saint-Préjet et Lavalette. Tout le reste est en 1re catégorie.",
+     "Saumon : pêche interdite."
+    ],
+    "sources": [
+     ["Arrêté DDT-SEF 2026-562 (pêche en 2027)", "https://www.haute-loire.gouv.fr/sites/default/files/2026-12/AP%20r%C3%A8glementaire%20p%C3%AAche%20Haute-Loire%202027.pdf"]
+    ],
+    "verifie": "2026-12-30"
+   },
+   "40": {
+    "nom": "Landes",
+    "annee": 2027,
+    "lignes": [
+     {"e": "Truite fario, Omble de fontaine", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "n": "10 par jour, toutes truites et ombres comptées"},
+     {"e": "Truite arc-en-ciel", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-03-13", "2027-12-31"]], "n": "10 par jour, toutes truites et ombres comptées"},
+     {"e": "Ombre commun", "c1": [["2027-05-15", "2027-09-19"]], "c2": [["2027-05-15", "2027-12-31"]], "t": "35 cm", "n": "10 par jour, toutes truites et ombres comptées"},
+     {"e": "Brochet", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "entre 60 et 80 cm. Plus petit ou plus grand : à remettre à l'eau.", "n": "2 par jour en 1re catégorie. En 2e : 3 par jour avec sandres et black-bass, dont 2 brochets.", "c1n": "Du 13 mars au 23 avril : remettre tout brochet à l'eau."},
+     {"e": "Sandre", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "50 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass."},
+     {"e": "Black-bass", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "40 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass."},
+     {"e": "Perche", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]]},
+     {"e": "*", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]]}
+    ],
+    "regles": [
+     "Du 1er février au 23 avril : pas de pêche au vif, au poisson mort ou au leurre en 2e catégorie.",
+     "Certains étangs : 1 ou 2 lignes, et 1 seul carnassier par jour. Regardez l'arrêté."
+    ],
+    "sources": [
+     ["Arrêté DDTM/SPEMA/2026/1453 du 4 décembre 2026", "https://www.landes.gouv.fr/sites/default/files/2026-12/AP%20p%C3%AAche%20autre%20que%20migrateurs%202027-1.pdf"]
+    ],
+    "verifie": "2026-12-30"
+   },
+   "70": {
+    "nom": "Haute-Saône",
+    "annee": 2027,
+    "lignes": [
+     {"e": "Truite fario, Omble de fontaine", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "25 cm", "n": "6 par jour, toutes truites comptées, dont 4 truites fario ou ombles"},
+     {"e": "Truite arc-en-ciel", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "25 cm", "n": "6 par jour, toutes truites comptées"},
+     {"e": "Ombre commun", "c1": [["2027-05-15", "2027-09-19"]], "c2": [["2027-05-15", "2027-12-31"]], "n": "Tout ombre pêché doit être remis à l'eau."},
+     {"e": "Brochet", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "60 cm", "n": "2 par jour en 1re catégorie. En 2e : 3 par jour avec sandres et black-bass, dont 2 brochets.", "c1n": "Du 13 mars au 23 avril : remettre tout brochet à l'eau."},
+     {"e": "Sandre", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-05-29", "2027-12-31"]], "t": "50 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass.", "c2n": "Dans la Saône : aussi jusqu'au 6 mars."},
+     {"e": "Black-bass", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "40 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass."},
+     {"e": "*", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]]}
+    ],
+    "regles": [
+     "1 ligne en 1re catégorie, 4 lignes en 2e.",
+     "Du 1er février au 24 avril : pas de pêche au vif, au poisson mort ou au leurre en 2e catégorie.",
+     "Asticots interdits comme appât en 1re catégorie.",
+     "Sécheresse : la 1re catégorie peut fermer plus tôt."
+    ],
+    "sources": [
+     ["Arrêté DDT/2026 n° 419 du 7 décembre 2026", "https://www.peche-haute-saone.com/images/ARP_FD70.pdf"]
+    ],
+    "verifie": "2026-12-30"
+   },
+   "09": {
+    "nom": "Ariège",
+    "annee": 2027,
+    "lignes": [
+     {"e": "Truite fario, Omble de fontaine", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-03-13", "2027-09-19"]], "t": "20 cm", "n": "10 par jour, toutes truites comptées. 2 truites fario au plus sur une partie de l'Ariège et du Salat.", "c1n": "Lacs à plus de 1 000 m : du 29 mai au 10 octobre (Bethmale et Lers ont leurs dates)."},
+     {"e": "Truite arc-en-ciel", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "20 cm en 1re catégorie", "n": "10 par jour, toutes truites comptées. 2 truites fario au plus sur une partie de l'Ariège et du Salat.", "c1n": "Lacs à plus de 1 000 m : du 29 mai au 10 octobre (Bethmale et Lers ont leurs dates).", "c2n": "Dans la rivière Ariège : seulement du 13 mars au 19 septembre."},
+     {"e": "Ombre commun", "ban": 1, "c1": [], "c2": []},
+     {"e": "Brochet", "c1": [["2027-04-24", "2027-09-19"]], "c2": [["2027-01-01", "2027-01-31"], ["2027-04-24", "2027-12-31"]], "t": "50 cm", "n": "2 par jour en 1re catégorie. En 2e : 3 par jour avec sandres et black-bass, dont 2 brochets.", "c1n": "Du 13 mars au 23 avril : remettre tout brochet à l'eau."},
+     {"e": "Sandre", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "40 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass."},
+     {"e": "Black-bass", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]], "t": "30 cm en 2e catégorie", "n": "En 2e catégorie : 3 par jour en comptant brochet, sandre et black-bass."},
+     {"e": "*", "c1": [["2027-03-13", "2027-09-19"]], "c2": [["2027-01-01", "2027-12-31"]]}
+    ],
+    "regles": [
+     "Arrêté permanent : il donne des jours (« deuxième samedi de mars »), calculés ici pour 2027. Vérifiez qu'il n'a pas changé depuis mars 2026.",
+     "1 ligne en 1re catégorie (2 sur les rivières de l'État), 4 lignes en 2e.",
+     "Saumon et truite de mer : pêche interdite."
+    ],
+    "sources": [
+     ["Arrêté préfectoral de l'Ariège, version du 13 mars 2026", "https://www.le-mas-dazil.fr/IMG/pdf/6/4/0/4_-_ap_peche_du_22-02-2023_consolide_au_13-03-2026.pdf"]
+    ],
+    "verifie": "2026-12-30"
    }
   },
-  "national": {
-   "regles": ["Carte de pêche obligatoire dans les rivières, canaux et la plupart des étangs.", "Heures : d'une demi-heure avant le lever du soleil à une demi-heure après le coucher. Exceptions pour la carpe de nuit, sur certains parcours."],
-   "sources": [
-    ["Service-public : pêche de loisir en eau douce", "https://www.service-public.gouv.fr/particuliers/vosdroits/F2117"]
-   ],
-   "verifie": "2026-12-30"
-  }
+  "national": {"regles": ["Carte de pêche obligatoire dans les rivières, canaux et la plupart des étangs.", "Heures : d'une demi-heure avant le lever du soleil à une demi-heure après le coucher. Exceptions pour la carpe de nuit, sur certains parcours."], "sources": [["Service-public : pêche de loisir en eau douce", "https://www.service-public.gouv.fr/particuliers/vosdroits/F2117"]], "verifie": "2026-12-30"}
  }
 }

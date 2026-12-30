@@ -5,8 +5,7 @@
 <title>Chasse &amp; Pêche près de chez toi</title>
 <meta name="description" content="Carte de chasse et de pêche en France : gibier et poissons signalés près de chez vous, météo, limites de terrain, dates et règles.">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600&display=swap">
-<style>/*LEAFLET_CSS*/</style>
+<style>/*FONTS*//*LEAFLET_CSS*/</style>
 <style>
 :root{--ink:#14211a;--soft:#4b5a51;--deep:#1f3a2a;--moss:#e9eee5;--bg:#fff;--line:#a9b5ac;--link:#075a96;--acc:#b83c08;--sun:#f5b700;--mode:#b83c08;--edge:0 solid;--z:1;--ease:cubic-bezier(.22,1,.36,1);--safe:env(safe-area-inset-bottom,0px)}
 body.fish{--mode:#075a96;--acc:#075a96}
@@ -16,7 +15,7 @@ body.bright{--ink:#000;--soft:#000;--deep:#000;--moss:#fff;--line:#000;--link:#0
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 body{background:var(--moss);color:var(--ink);font:500 19px/1.42 Barlow,system-ui,sans-serif}
 h1,h2,h3,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
-button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-action:manipulation}
+button,input,select{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-action:manipulation}
 button:active{transform:scale(.97)}
 :focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 #map{position:fixed;inset:0;z-index:0;background:var(--moss)}
@@ -106,7 +105,7 @@ ul{padding-left:20px}li{margin:6px 0}
 /* premier écran */
 #hello{position:fixed;inset:0;z-index:40;background:#1f3a2a;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;overflow:auto}#hello[hidden]{display:none}
 #hello>img{position:fixed;inset:0;width:100%;height:68%;object-fit:cover;opacity:0;transition:opacity 1.2s}#hello>img.ok{opacity:1}#hello>img.ok+img.ok{animation:sw 12s ease-in-out infinite}@keyframes sw{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
-#hello div{position:relative;padding:150px 20px calc(24px + var(--safe));background:linear-gradient(#0000,#0b1a11d9 30%,#0b1a11 48%);width:100%}#hello div>*{max-width:520px;margin-inline:auto}
+#hello>div{position:relative;padding:150px 20px calc(24px + var(--safe));background:linear-gradient(#0000,#0b1a11d9 30%,#0b1a11 48%);width:100%}#hello>div>*{max-width:520px;margin-inline:auto}
 #hello h1{font-size:clamp(46px,14.5vw,72px);line-height:.95}#hello p{font-size:21px;line-height:1.35;margin:14px auto 20px}#hello .go{min-height:72px;font-size:24px}#hello .go.alt{background:#ffffff24;color:#fff;border:2px solid #fff}
 #list,#grip{zoom:var(--z)}
 /* la journée */
@@ -123,6 +122,17 @@ ul{padding-left:20px}li{margin:6px 0}
 .stp{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;margin-top:6px;background:var(--moss);border-radius:16px}.stp button{height:60px;font-size:32px;background:none}.stp b{text-align:center;font-size:28px}
 .lg,.wat{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.lg button{background:var(--bg);border:2px solid var(--line);border-radius:12px;min-height:48px;padding:0 12px;font-size:16px}
 .wat svg{width:120px;height:44px}.wat polyline{fill:none;stroke:var(--link);stroke-width:3.500;stroke-linecap:round;stroke-linejoin:round}.trd{font-weight:600}.trd.up{color:var(--acc)}.trd.dn{color:var(--link)}
+/* prochaines dates */
+.next{display:block;width:100%;text-align:left;margin-top:14px;border-radius:18px;border:var(--edge);background:var(--moss);padding:14px 16px;line-height:1.2}.next i{display:block;font-style:normal;font-weight:600;color:var(--acc);font-size:17px;margin-bottom:3px}.next b{display:block;font:700 27px/1.08 "Barlow Condensed","Arial Narrow",sans-serif}
+.ev{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start;padding:12px 0;border-bottom:2px solid var(--moss)}.ev>div>b{display:block;font-size:22px;font-weight:600;line-height:1.2}.ev>div>span{display:block}
+.cal{border-radius:14px;overflow:hidden;text-align:center;background:#8a2a12;color:#fff;line-height:1;padding:8px 0 9px}.op .cal{background:#1d6b35}.cal span{font-size:17px;font-weight:600}.ev .cal b{font:700 38px/1 "Barlow Condensed","Arial Narrow",sans-serif;margin-top:4px}
+.off{border-left:10px solid var(--sun);margin-bottom:12px}.off b{display:block;font-size:21px;font-weight:600}
+/* carnet */
+.hid{position:absolute;opacity:0;width:1px;height:1px}.pho{cursor:pointer;flex-direction:column;gap:10px;position:relative}.pho:focus-within{outline:4px solid var(--sun);outline-offset:2px}.pho img{width:100%;max-height:260px;object-fit:cover;border-radius:10px}.pho img[hidden]{display:none}
+.lg .snap{grid-column:1/-1;border:0;padding:0;border-radius:16px;overflow:hidden;background:var(--moss);aspect-ratio:3/2}.snap img{width:100%;height:100%;object-fit:cover;display:block}.full{width:100%;border-radius:16px;display:block}
+.bar{position:relative;display:flex;justify-content:space-between;align-items:center;min-height:46px;margin-top:8px;padding:0 14px;border-radius:12px;overflow:hidden;background:var(--moss);isolation:isolate}.bar::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--mode);opacity:.24;z-index:-1}.bar b{font-size:22px;font-weight:600}
+.yrs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.yrs button{min-height:52px;padding:0 18px;border-radius:14px;border:var(--edge);background:var(--moss);font-size:20px;font-weight:600}.yrs [aria-pressed=true]{background:#1f5a38;color:#fff}
+#hoff[hidden]{display:none}#hoff b{display:block;margin-top:16px;font-size:20px;font-weight:600;color:var(--sun)}
 </style></head><body>
 <div id="map" aria-label="Carte de France"></div>
 <form id="top" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Nom de la commune" aria-label="Nom de la commune"><button type="button" id="look" aria-label="Affichage : taille du texte et couleurs">Aa</button><div id="hits" aria-live="polite"></div></form>
@@ -135,7 +145,7 @@ ul{padding-left:20px}li{margin:6px 0}
 <p class="note">Ces animaux ont été vus dans le coin depuis 2015. Leur présence aujourd'hui n'est pas garantie. Vérifiez toujours les dates, le territoire et votre permis.</p>
 <button class="go alt" id="look2">Gros texte, nuit, plein soleil</button><button class="go alt" id="info">Sources et photos</button></div></main>
 <nav id="nav" aria-label="Mes pages"></nav>
-<section id="hello" hidden><div><h1>Chasse &amp; Pêche près de chez toi</h1><p>Le gibier et les poissons autour de vous, et ce qui est ouvert aujourd'hui.</p><button class="go" id="me">Se localiser</button><button class="go alt" id="find">Chercher une commune</button><button class="go alt" id="mine" hidden>Mes coins</button></div></section>
+<section id="hello" hidden><div><h1>Chasse &amp; Pêche près de chez toi</h1><p>Le gibier et les poissons autour de vous, et ce qui est ouvert aujourd'hui.</p><button class="go" id="me">Se localiser</button><button class="go alt" id="find">Chercher une commune</button><button class="go alt" id="mine" hidden>Mes coins</button><div id="hoff" hidden><b>Pas de réseau. Ceci marche quand même :</b><button class="go alt" id="h-tips">Conseils et 112</button><button class="go alt" id="h-book">Mon carnet</button></div></div></section>
 <dialog id="dlg" aria-labelledby="dt"><div id="body"></div><button class="back" id="back">Retour</button></dialog>
 <script>/*LEAFLET_JS*/</script>
 <script>/*APP_JS*/</script>
