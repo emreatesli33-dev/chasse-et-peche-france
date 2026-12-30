@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f3a2a"><meta name="apple-mobile-web-app-title" content="Chasse Pêche">
 <title>Chasse et pêche France</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600&display=swap">
 <style>/* required styles */
 
 .leaflet-pane,
@@ -666,52 +668,74 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 </style>
 <style>
-:root{--ink:#16241b;--soft:#54645a;--line:#d9e0d8;--moss:#e8eee4;--hunt:#c8430a;--fish:#0a62a3;--deep:#1f3a2a}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
-body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#fff;color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
-h1,h2,h3,.tabs button{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.1;margin:0}
-button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid #f2b400;outline-offset:2px}
-header{background:var(--deep);color:#fff;padding:10px 12px;display:grid;gap:10px;position:relative;z-index:1100}
-h1{font-size:25px}
-.row{display:flex;gap:8px}
-#q{flex:1;height:44px;border:0;border-radius:6px;padding:0 12px;background:#fff;color:var(--ink)}
-.row button{height:44px;border:0;border-radius:6px;background:#f2b400;color:#16241b;font-weight:600;padding:0 14px}
-#hits{position:absolute;left:12px;right:12px;top:100%;background:#fff;color:var(--ink);border-radius:0 0 6px 6px;box-shadow:0 8px 20px #0004;overflow:hidden}
-#hits button{display:block;width:100%;min-height:46px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 12px}
-#map{z-index:1;background:var(--moss)}
-#sheet{max-height:50vh;overflow-y:auto;border-top:4px solid var(--deep);padding:14px 14px 22px;overscroll-behavior:contain}
-h2{font-size:29px}
-.sub{color:var(--soft);margin:2px 0 0}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0;border:2px solid var(--deep);border-radius:6px;overflow:hidden}
-.tabs button{height:44px;border:0;background:#fff;font-size:19px;font-weight:600}
-.tabs button[aria-pressed=true]{background:var(--deep);color:#fff}
-.group{margin-top:18px}
-h3{font-size:21px;padding-bottom:5px;border-bottom:3px solid}
-.hunt h3{color:var(--hunt)}.fish h3{color:var(--fish)}
-.sp{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;width:100%;min-height:50px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:7px 0}
-.sp b{font-weight:600;font-size:17px}
-.sp span{color:var(--soft);font-size:15px;text-align:right}
-.sp small{grid-column:1/-1;font-size:15px;color:var(--soft)}
-.sp small:empty{display:none}
-.box{background:var(--moss);border-radius:6px;padding:11px 12px;margin-top:16px;font-size:15px}
-.box p{margin:0 0 7px}.box p:last-child{margin:0}
-a{color:var(--fish);font-weight:600}
-label{display:flex;align-items:center;gap:8px;font-size:15px}
-select{height:44px;border:1px solid #9aa79d;border-radius:6px;background:#fff;padding:0 8px;font-size:16px}
-@media(min-width:800px){body{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 420px}header{grid-column:1/-1;grid-template-columns:auto minmax(0,460px);align-items:center;justify-content:space-between}#sheet{max-height:none;border-top:0;border-left:4px solid var(--deep)}#hits{left:auto;width:460px}}
+:root{--ink:#14211a;--soft:#4b5a51;--deep:#1f3a2a;--moss:#e9eee5;--sun:#f5b700;--mode:#b83c08;--ease:cubic-bezier(.22,1,.36,1);--safe:env(safe-area-inset-bottom,0px)}
+body.fish{--mode:#075a96}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--moss);color:var(--ink);font:500 18px/1.4 Barlow,system-ui,sans-serif}
+h1,h2,h3,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.97)}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+#map{position:fixed;inset:0;z-index:0;background:var(--moss)}
+.leaflet-bottom{display:none}
+#top{position:fixed;z-index:20;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));max-width:560px;margin:auto}
+#q{width:100%;height:60px;border:0;border-radius:16px;padding:0 20px;background:#fff;box-shadow:0 3px 14px #0004;font-size:20px}
+#q::placeholder{color:var(--soft)}
+#hits{background:#fff;border-radius:16px;margin-top:8px;box-shadow:0 8px 24px #0005;overflow:hidden}
+#hits:empty{display:none}
+#hits button{display:block;width:100%;min-height:62px;text-align:left;background:none;padding:10px 20px;font-size:20px;border-bottom:1px solid #dde3da}
+#hits p{margin:0;padding:16px 20px}
+#tools{position:fixed;z-index:10;right:12px;top:calc(86px + env(safe-area-inset-top,0px));display:grid;gap:10px}
+#tools button{width:60px;height:56px;border-radius:14px;background:#fff;box-shadow:0 2px 10px #0004;font-weight:600;font-size:17px}
+#tools .z{font-size:32px;line-height:1}
+#sheet{position:fixed;z-index:30;left:0;right:0;bottom:0;height:calc(100dvh - 84px);max-width:640px;margin:auto;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -4px 24px #0004;display:grid;grid-template-rows:auto minmax(0,1fr);transform:translateY(var(--y,60%));transition:transform .42s var(--ease);will-change:transform}
+#sheet.drag{transition:none}
+#grip{touch-action:none;cursor:grab;padding:0 16px 12px;user-select:none;-webkit-user-select:none}
+#bar{display:block;width:100%;height:30px;background:none;position:relative}
+#bar::after{content:"";position:absolute;left:50%;top:11px;width:64px;height:7px;margin-left:-32px;border-radius:4px;background:#a9b5ac}
+h2{font-size:32px}
+#sub{margin:3px 0 12px;color:var(--soft)}
+#modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#modes button{height:62px;border-radius:16px;background:var(--moss);font-size:27px}
+#modes [aria-pressed=true]{background:var(--mode);color:#fff}
+#list{overflow-y:auto;overscroll-behavior:contain;padding:4px 16px calc(24px + var(--pad,0px) + var(--safe))}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;border-radius:16px;background:var(--sun);font-size:21px;font-weight:600;padding:10px 16px;margin-top:14px;text-align:center;text-decoration:none;color:var(--ink)}
+.go.alt{background:var(--moss)}
+h3{font-size:25px;margin:22px 0 10px;color:var(--mode)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{position:relative;aspect-ratio:1/1.02;border-radius:18px;overflow:hidden;padding:0;background:var(--deep);text-align:left}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.card img.ok{opacity:1}
+.card b{position:absolute;inset:auto 0 0;padding:34px 12px 10px;color:#fff;font:700 25px/1.02 "Barlow Condensed","Arial Narrow",sans-serif;background:linear-gradient(#0000,#000c)}
+.wait{aspect-ratio:1/1.02;border-radius:18px;background:var(--moss);animation:w 1s infinite alternate}@keyframes w{to{opacity:.45}}
+.note{background:var(--moss);border-radius:16px;padding:14px 16px;margin:18px 0 0}
+dialog{border:0;padding:0;margin:0 auto;width:100%;max-width:640px;height:100dvh;max-height:none;background:#fff;color:inherit;overflow-y:auto;overscroll-behavior:contain}
+dialog[open]{animation:up .36s var(--ease)}@keyframes up{from{transform:translateY(60%);opacity:.3}}
+dialog::backdrop{background:#0008}
+#photo{position:relative;height:46vh;background:var(--deep)}
+#photo img{width:100%;height:100%;object-fit:cover;display:block}
+.in{padding:20px 18px calc(110px + var(--safe))}
+.in h2{font-size:42px}.in p{margin:12px 0}
+.big{font-size:28px;color:var(--mode)}
+.small{font-size:16px;color:var(--soft)}
+.in a:not(.go),#list a:not(.go){color:#075a96;font-weight:600}
+.back{position:sticky;bottom:calc(14px + var(--safe));display:block;margin:-96px 16px 0;width:calc(100% - 32px);height:66px;border-radius:16px;background:var(--deep);color:#fff;font-size:23px;font-weight:600;box-shadow:0 4px 16px #0005}
+.pin{width:26px!important;height:26px!important;margin:-13px 0 0 -13px!important;border-radius:50%;background:var(--mode);border:5px solid #fff;box-shadow:0 2px 8px #0008}
+ul{padding-left:20px}li{margin:6px 0}
+@media(min-width:900px){#sheet{left:16px;right:auto;width:440px;margin:0}#top{left:16px;right:auto;width:440px;margin:0}.leaflet-bottom{display:block}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><h1>Chasse et pêche France</h1>
-<form class="row" id="f" role="search"><input id="q" type="search" autocomplete="off" placeholder="Chercher une commune" aria-label="Chercher une commune"><button type="button" id="me">Ma position</button></form>
-<div id="hits" aria-live="polite"></div></header>
 <div id="map" aria-label="Carte de France"></div>
-<main id="sheet"><h2 id="place">Touche un endroit sur la carte</h2>
-<p class="sub" id="sub">Tu verras le gibier et les poissons signalés autour.</p>
-<div class="tabs" id="tabs"><button data-m="all" aria-pressed="true">Les deux</button><button data-m="hunt" aria-pressed="false">Chasse</button><button data-m="fish" aria-pressed="false">Pêche</button></div>
-<label>Autour du point <select id="km"><option value="5">5 km</option><option value="8" selected>8 km</option><option value="15">15 km</option></select></label>
-<div id="out" aria-live="polite"></div>
-<div class="box"><p>Les listes viennent de signalements notés depuis 2015. Un animal affiché a été vu dans le coin, sa présence aujourd'hui n'est pas garantie. Un animal absent de la liste peut quand même être là.</p><p>Être dans la liste ne donne pas le droit de chasser ou de pêcher. Vérifie les dates, le territoire et ton permis avant de sortir.</p><p id="src"></p></div></main>
+<form id="top" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Nom de la commune" aria-label="Nom de la commune"><div id="hits" aria-live="polite"></div></form>
+<div id="tools"><button id="view">Photo</button><button class="z" id="plus" aria-label="Zoomer">+</button><button class="z" id="less" aria-label="Dézoomer">−</button></div>
+<main id="sheet"><div id="grip"><button id="bar" aria-label="Agrandir ou réduire la liste"></button>
+<h2 id="place">Où allez-vous ?</h2><p id="sub">Touchez la carte, ou utilisez votre position.</p>
+<div id="modes"><button class="big" data-m="hunt" aria-pressed="true">Chasse</button><button class="big" data-m="fish" aria-pressed="false">Pêche</button></div></div>
+<div id="list"><button class="go" id="me">Autour de moi</button><div id="out" aria-live="polite"></div>
+<p class="note">Ces animaux ont été vus dans le coin depuis 2015. Leur présence aujourd'hui n'est pas garantie. Vérifiez toujours les dates, le territoire et votre permis.</p>
+<button class="go alt" id="info">Sources et photos</button></div></main>
+<dialog id="dlg" aria-labelledby="dt"><div id="body"></div><button class="back" id="back">Retour</button></dialog>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -731,82 +755,131 @@ const FISH=[
 ['Carpes et poissons blancs','Carpe',['Cyprinus carpio']],['Carpes et poissons blancs','Tanche',['Tinca tinca']],['Carpes et poissons blancs','Brème commune',['Abramis brama']],['Carpes et poissons blancs','Gardon',['Rutilus rutilus']],['Carpes et poissons blancs','Rotengle',['Scardinius erythrophthalmus']],['Carpes et poissons blancs','Chevaine',['Squalius cephalus']],['Carpes et poissons blancs','Barbeau',['Barbus barbus']],['Carpes et poissons blancs','Ablette',['Alburnus alburnus']],['Carpes et poissons blancs','Goujon',['Gobio']],['Carpes et poissons blancs','Carassin',['Carassius']],
 ['Autres','Anguille',['Anguilla anguilla'],'Règles très strictes'],['Autres','Poisson-chat',['Ameiurus melas'],'Ne pas remettre à l\'eau'],['Autres','Perche soleil',['Lepomis gibbosus'],'Ne pas remettre à l\'eau'],
 ['En mer et estuaire','Bar (loup)',['Dicentrarchus labrax']],['En mer et estuaire','Dorade royale',['Sparus aurata']],['En mer et estuaire','Sar commun',['Diplodus sargus']],['En mer et estuaire','Mulet',['Chelon','Liza','Mugil cephalus']],['En mer et estuaire','Maquereau',['Scomber scombrus']],['En mer et estuaire','Lieu jaune',['Pollachius pollachius']]];
-const $=i=>document.getElementById(i), GB='https://api.gbif.org/v1/occurrence/search';
-const YEAR=new Date().getFullYear();
-let mode='all',pt=null,found=null,commune=null,run=0;
-const map=L.map('map',{zoomControl:false,minZoom:5}).setView([46.6,2.4],5);
-L.control.zoom({position:'topright',zoomInTitle:'Zoomer',zoomOutTitle:'Dézoomer'}).addTo(map);
-const ign=(l,f)=>L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+l+'&STYLE=normal&FORMAT='+f+'&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{maxZoom:18,attribution:'© IGN'});
-const plan=ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','image/png').addTo(map);
-L.control.layers({'Plan':plan,'Photo aérienne':ign('ORTHOIMAGERY.ORTHOPHOTOS','image/jpeg')},null,{position:'topright'}).addTo(map);
-let ring;
-const params=o=>{const p=new URLSearchParams({geoDistance:pt.lat.toFixed(4)+','+pt.lng.toFixed(4)+','+$('km').value+'km',country:'FR',license:'CC_BY_4_0',year:'2015,'+YEAR});for(const k in o)p.set(k,o[k]);return p};
+const PHOTO={"Sus scrofa":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Wildschwein%2C_N%C3%A4he_Pulverstampftor_(cropped).jpg/330px-Wildschwein%2C_N%C3%A4he_Pulverstampftor_(cropped).jpg","p":"https://commons.wikimedia.org/wiki/File:Wildschwein%2C_N%C3%A4he_Pulverstampftor_(cropped).jpg","a":"Valentin Panzirsch","l":"CC BY-SA 3.0 AT"},"Capreolus capreolus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Roe_deer_(Capreolus_capreolus)_young_male_Cumnor.jpg/330px-Roe_deer_(Capreolus_capreolus)_young_male_Cumnor.jpg","p":"https://commons.wikimedia.org/wiki/File:Roe_deer_(Capreolus_capreolus)_young_male_Cumnor.jpg","a":"Charles J. Sharp","l":"CC BY-SA 4.0"},"Cervus elaphus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Cervus_elaphus_Luc_Viatour_6.jpg/330px-Cervus_elaphus_Luc_Viatour_6.jpg","p":"https://commons.wikimedia.org/wiki/File:Cervus_elaphus_Luc_Viatour_6.jpg","a":"Luc Viatour","l":"CC BY-SA 3.0"},"Dama dama":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Fallow_deer_in_field.jpg/330px-Fallow_deer_in_field.jpg","p":"https://commons.wikimedia.org/wiki/File:Fallow_deer_in_field.jpg","a":"Johann-Nikolaus Andreae","l":"CC BY-SA 2.0"},"Rupicapra rupicapra":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/064_Wild_Chamois_Parc_r%C3%A9gional_Chasseral_Photo_by_Giles_Laurent.jpg/330px-064_Wild_Chamois_Parc_r%C3%A9gional_Chasseral_Photo_by_Giles_Laurent.jpg","p":"https://commons.wikimedia.org/wiki/File:064_Wild_Chamois_Parc_r%C3%A9gional_Chasseral_Photo_by_Giles_Laurent.jpg","a":"Giles Laurent","l":"CC BY-SA 4.0"},"Rupicapra pyrenaica":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Isard_des_pyrenees_bigorre_2003.jpg/330px-Isard_des_pyrenees_bigorre_2003.jpg","p":"https://commons.wikimedia.org/wiki/File:Isard_des_pyrenees_bigorre_2003.jpg","a":"Bernard-Boehne","l":"CC BY-SA 3.0"},"Ovis gmelini":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Cyprus_mouflon_(Ovis_gmelini_ophion).jpg/330px-Cyprus_mouflon_(Ovis_gmelini_ophion).jpg","p":"https://commons.wikimedia.org/wiki/File:Cyprus_mouflon_(Ovis_gmelini_ophion).jpg","a":"Charles J. Sharp","l":"CC BY-SA 4.0"},"Lepus europaeus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/European_hare_(_Lepus_europaeus).jpg/330px-European_hare_(_Lepus_europaeus).jpg","p":"https://commons.wikimedia.org/wiki/File:European_hare_(_Lepus_europaeus).jpg","a":"Nagusb","l":"CC BY-SA 4.0"},"Oryctolagus cuniculus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Oryctolagus_cuniculus_-_euqirneto_-_419737670_(cropped).jpeg/330px-Oryctolagus_cuniculus_-_euqirneto_-_419737670_(cropped).jpeg","p":"https://commons.wikimedia.org/wiki/File:Oryctolagus_cuniculus_-_euqirneto_-_419737670_(cropped).jpeg","a":"euqirneto","l":"CC BY 4.0"},"Alectoris rufa":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Perdrix_rouge.jpg/330px-Perdrix_rouge.jpg","p":"https://commons.wikimedia.org/wiki/File:Perdrix_rouge.jpg","a":"Pierre Dalous","l":"CC BY-SA 3.0"},"Perdix perdix":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Perdix_perdix_Turvey_3.jpg/330px-Perdix_perdix_Turvey_3.jpg","p":"https://commons.wikimedia.org/wiki/File:Perdix_perdix_Turvey_3.jpg","a":"david galavan","l":"CC BY 2.0"},"Phasianus colchicus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Phasianus_colchicus_Oulu_20200524_02.jpg/330px-Phasianus_colchicus_Oulu_20200524_02.jpg","p":"https://commons.wikimedia.org/wiki/File:Phasianus_colchicus_Oulu_20200524_02.jpg","a":"Estormiz","l":"CC0"},"Vulpes vulpes":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_(4%C3%973).jpg/330px-Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_(4%C3%973).jpg","p":"https://commons.wikimedia.org/wiki/File:Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_(4%C3%973).jpg","a":"ClaudiaTen","l":"CC BY-SA 4.0"},"Myocastor coypus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Myocastor_coypus_02.jpg/330px-Myocastor_coypus_02.jpg","p":"https://commons.wikimedia.org/wiki/File:Myocastor_coypus_02.jpg","a":"Petar Milošević","l":"CC BY-SA 3.0"},"Columba palumbus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Columba_palumbus_EM1B1397_(27445478998).jpg/330px-Columba_palumbus_EM1B1397_(27445478998).jpg","p":"https://commons.wikimedia.org/wiki/File:Columba_palumbus_EM1B1397_(27445478998).jpg","a":"Bengt Nyman","l":"CC BY 2.0"},"Scolopax rusticola":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Woodcock_earthworm.jpg/330px-Woodcock_earthworm.jpg","p":"https://commons.wikimedia.org/wiki/File:Woodcock_earthworm.jpg","a":"Ronald Slabke","l":"CC BY-SA 3.0"},"Coturnix coturnix":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Coturnix_coturnix%2C_Fraunberg%2C_Bayern%2C_Deutschland_1%2C_Ausschnitt.jpg/330px-Coturnix_coturnix%2C_Fraunberg%2C_Bayern%2C_Deutschland_1%2C_Ausschnitt.jpg","p":"https://commons.wikimedia.org/wiki/File:Coturnix_coturnix%2C_Fraunberg%2C_Bayern%2C_Deutschland_1%2C_Ausschnitt.jpg","a":"christoph_moning","l":"CC BY 4.0"},"Turdus philomelos":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/%D0%9F%D0%B5%D0%B2%D1%87%D0%B8%D0%B9_%D0%B4%D1%80%D0%BE%D0%B7%D0%B4_%D0%BD%D0%B0_%D0%BF%D0%B5%D0%BD%D1%8C%D0%BA%D0%B5_(Turdus_philomelos)%2C_%D0%91%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81.jpg/330px-%D0%9F%D0%B5%D0%B2%D1%87%D0%B8%D0%B9_%D0%B4%D1%80%D0%BE%D0%B7%D0%B4_%D0%BD%D0%B0_%D0%BF%D0%B5%D0%BD%D1%8C%D0%BA%D0%B5_(Turdus_philomelos)%2C_%D0%91%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81.jpg","p":"https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D0%B2%D1%87%D0%B8%D0%B9_%D0%B4%D1%80%D0%BE%D0%B7%D0%B4_%D0%BD%D0%B0_%D0%BF%D0%B5%D0%BD%D1%8C%D0%BA%D0%B5_(Turdus_philomelos)%2C_%D0%91%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81.jpg","a":"Dion Art","l":"CC BY-SA 4.0"},"Turdus viscivorus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Turdus_viscivorus.001_-_Cardiff.jpg/330px-Turdus_viscivorus.001_-_Cardiff.jpg","p":"https://commons.wikimedia.org/wiki/File:Turdus_viscivorus.001_-_Cardiff.jpg","a":"Fernando Losada Rodríguez","l":"CC BY-SA 4.0"},"Turdus pilaris":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Turdus_pilaris_EM1B9020_(34450664312).jpg/330px-Turdus_pilaris_EM1B9020_(34450664312).jpg","p":"https://commons.wikimedia.org/wiki/File:Turdus_pilaris_EM1B9020_(34450664312).jpg","a":"Bengt Nyman","l":"CC BY 2.0"},"Turdus iliacus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Redwing_Turdus_iliacus.jpg/330px-Redwing_Turdus_iliacus.jpg","p":"https://commons.wikimedia.org/wiki/File:Redwing_Turdus_iliacus.jpg","a":"Andreas Trepte","l":"CC BY-SA 2.5"},"Turdus merula":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Common_Blackbird.jpg/330px-Common_Blackbird.jpg","p":"https://commons.wikimedia.org/wiki/File:Common_Blackbird.jpg","a":"Andreas Trepte","l":"CC BY-SA 2.5"},"Streptopelia decaocto":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/2022-04-06_Streptopelia_decaocto%2C_Plovdiv%2C_Bulgaria_1.jpg/330px-2022-04-06_Streptopelia_decaocto%2C_Plovdiv%2C_Bulgaria_1.jpg","p":"https://commons.wikimedia.org/wiki/File:2022-04-06_Streptopelia_decaocto%2C_Plovdiv%2C_Bulgaria_1.jpg","a":"stevem4560","l":"CC BY 4.0"},"Anas platyrhynchos":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Anas_platyrhynchos_male_female_quadrat.jpg/330px-Anas_platyrhynchos_male_female_quadrat.jpg","p":"https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female_quadrat.jpg","a":"Richard Bartz","l":"CC BY-SA 2.5"},"Anas crecca":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Eurasian_teal_(Anas_crecca_crecca)_male_Qingshui.jpg/330px-Eurasian_teal_(Anas_crecca_crecca)_male_Qingshui.jpg","p":"https://commons.wikimedia.org/wiki/File:Eurasian_teal_(Anas_crecca_crecca)_male_Qingshui.jpg","a":"Charles J. Sharp","l":"CC BY-SA 4.0"},"Mareca penelope":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Eurasian_wigeon_in_Sakai%2C_Osaka%2C_February_2016.jpg/330px-Eurasian_wigeon_in_Sakai%2C_Osaka%2C_February_2016.jpg","p":"https://commons.wikimedia.org/wiki/File:Eurasian_wigeon_in_Sakai%2C_Osaka%2C_February_2016.jpg","a":"Laitche","l":"CC BY-SA 4.0"},"Spatula clypeata":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Northern_shoveler_(Spatula_clypeata)_male_Marken.jpg/330px-Northern_shoveler_(Spatula_clypeata)_male_Marken.jpg","p":"https://commons.wikimedia.org/wiki/File:Northern_shoveler_(Spatula_clypeata)_male_Marken.jpg","a":"Charles J. Sharp","l":"CC BY-SA 4.0"},"Gallinago gallinago":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Common_snipe_(Gallinago_gallinago)_2022.jpg/330px-Common_snipe_(Gallinago_gallinago)_2022.jpg","p":"https://commons.wikimedia.org/wiki/File:Common_snipe_(Gallinago_gallinago)_2022.jpg","a":"TRinaud","l":"CC BY 4.0"},"Fulica atra":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Eurasian_Coot_2023_11_25_03.jpg/330px-Eurasian_Coot_2023_11_25_03.jpg","p":"https://commons.wikimedia.org/wiki/File:Eurasian_Coot_2023_11_25_03.jpg","a":"Alexis Lours","l":"CC BY 4.0"},"Gallinula chloropus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Common_moorhen_(Gallinula_chloropus)_France.jpg/330px-Common_moorhen_(Gallinula_chloropus)_France.jpg","p":"https://commons.wikimedia.org/wiki/File:Common_moorhen_(Gallinula_chloropus)_France.jpg","a":"Alexis Lours","l":"CC BY 4.0"},"Esox lucius":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Esox_lucius_ZOO_1.jpg/330px-Esox_lucius_ZOO_1.jpg","p":"https://commons.wikimedia.org/wiki/File:Esox_lucius_ZOO_1.jpg","a":"Jik jik","l":"CC BY-SA 3.0"},"Sander lucioperca":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Sander_lucioperca_1.jpg/330px-Sander_lucioperca_1.jpg","p":"https://commons.wikimedia.org/wiki/File:Sander_lucioperca_1.jpg","a":"eLNuko","l":"Domaine public"},"Perca fluviatilis":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Perca_fluviatilis_-_Perche_commune_-_European_perch_(cropped).jpg/330px-Perca_fluviatilis_-_Perche_commune_-_European_perch_(cropped).jpg","p":"https://commons.wikimedia.org/wiki/File:Perca_fluviatilis_-_Perche_commune_-_European_perch_(cropped).jpg","a":"Gilles San Martin","l":"CC BY-SA 2.0"},"Silurus glanis":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Silurus_glanis_02.jpg/330px-Silurus_glanis_02.jpg","p":"https://commons.wikimedia.org/wiki/File:Silurus_glanis_02.jpg","a":"Dieter Florian","l":"CC BY-SA 3.0 DE"},"Micropterus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Largemouth_Bass_(Micropterus_salmoides)_June_2023_(cropped).jpg/330px-Largemouth_Bass_(Micropterus_salmoides)_June_2023_(cropped).jpg","p":"https://commons.wikimedia.org/wiki/File:Largemouth_Bass_(Micropterus_salmoides)_June_2023_(cropped).jpg","a":"USFWS Mountain Prairie","l":"Domaine public"},"Salmo trutta":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Brown_Trout_(Salmo_trutta)_(53678765394).jpg/330px-Brown_Trout_(Salmo_trutta)_(53678765394).jpg","p":"https://commons.wikimedia.org/wiki/File:Brown_Trout_(Salmo_trutta)_(53678765394).jpg","a":"USFWS Mountain Prairie","l":"Domaine public"},"Oncorhynchus mykiss":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Close_up_of_rainbow_trout_fish_underwater_oncorhynchus_mykiss.jpg/330px-Close_up_of_rainbow_trout_fish_underwater_oncorhynchus_mykiss.jpg","p":"https://commons.wikimedia.org/wiki/File:Close_up_of_rainbow_trout_fish_underwater_oncorhynchus_mykiss.jpg","a":"Eric Engbretson, USFWS","l":"Domaine public"},"Thymallus thymallus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Thymallus_thymallus_P%C3%A9nzes_p%C3%A9r.jpg/330px-Thymallus_thymallus_P%C3%A9nzes_p%C3%A9r.jpg","p":"https://commons.wikimedia.org/wiki/File:Thymallus_thymallus_P%C3%A9nzes_p%C3%A9r.jpg","a":"Zsoldos Márton","l":"CC BY-SA 3.0"},"Salvelinus fontinalis":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Brook_trout_in_water.jpg/330px-Brook_trout_in_water.jpg","p":"https://commons.wikimedia.org/wiki/File:Brook_trout_in_water.jpg","a":"Jay Fleming, US National Park Service","l":"Domaine public"},"Salmo salar":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Wst_atlantischer_lachs_stoer_001.jpg/330px-Wst_atlantischer_lachs_stoer_001.jpg","p":"https://commons.wikimedia.org/wiki/File:Wst_atlantischer_lachs_stoer_001.jpg","a":"Wolfgang Striewski","l":"Domaine public"},"Cyprinus carpio":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Cyprinus_carpio_2008_G1_(cropped).jpg/330px-Cyprinus_carpio_2008_G1_(cropped).jpg","p":"https://commons.wikimedia.org/wiki/File:Cyprinus_carpio_2008_G1_(cropped).jpg","a":"George Chernilevsky","l":"CC BY-SA 3.0"},"Tinca tinca":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Tinca_tinca_Natural_History_Museum_University_of_Pisa.jpg/330px-Tinca_tinca_Natural_History_Museum_University_of_Pisa.jpg","p":"https://commons.wikimedia.org/wiki/File:Tinca_tinca_Natural_History_Museum_University_of_Pisa.jpg","a":"Mattia Nocciola","l":"CC BY-SA 4.0"},"Abramis brama":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Carp_bream1.jpg/330px-Carp_bream1.jpg","p":"https://commons.wikimedia.org/wiki/File:Carp_bream1.jpg","a":"Микова Наталия","l":"Domaine public"},"Rutilus rutilus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Rutilus_rutilus_by_Algirdas_cropped.jpg/330px-Rutilus_rutilus_by_Algirdas_cropped.jpg","p":"https://commons.wikimedia.org/wiki/File:Rutilus_rutilus_by_Algirdas_cropped.jpg","a":"Algirdas","l":"CC BY-SA 3.0"},"Scardinius erythrophthalmus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Scardinius_erythropthalmus_2009_G1.jpg/330px-Scardinius_erythropthalmus_2009_G1.jpg","p":"https://commons.wikimedia.org/wiki/File:Scardinius_erythropthalmus_2009_G1.jpg","a":"George Chernilevsky","l":"Domaine public"},"Squalius cephalus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Squalius_cephalus_Prague_Vltava_2.jpg/330px-Squalius_cephalus_Prague_Vltava_2.jpg","p":"https://commons.wikimedia.org/wiki/File:Squalius_cephalus_Prague_Vltava_2.jpg","a":"Karelj","l":"Domaine public"},"Barbus barbus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Barbel.jpg/330px-Barbel.jpg","p":"https://commons.wikimedia.org/wiki/File:Barbel.jpg","a":"Neil Phillips","l":"CC BY 2.0"},"Alburnus alburnus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/AlburnusAlburnus1.JPG/330px-AlburnusAlburnus1.JPG","p":"https://commons.wikimedia.org/wiki/File:AlburnusAlburnus1.JPG","a":"Piet Spaans","l":"CC BY-SA 2.5"},"Gobio":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Riviergrondel.jpg/330px-Riviergrondel.jpg","p":"https://commons.wikimedia.org/wiki/File:Riviergrondel.jpg","a":"Piet Spaans, Viridiflavus","l":"CC BY-SA 3.0"},"Carassius":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Carassius_gibelio_2008_G1.jpg/330px-Carassius_gibelio_2008_G1.jpg","p":"https://commons.wikimedia.org/wiki/File:Carassius_gibelio_2008_G1.jpg","a":"George Chernilevsky","l":"CC BY-SA 3.0"},"Anguilla anguilla":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Anguilla_anguilla.jpg/330px-Anguilla_anguilla.jpg","p":"https://commons.wikimedia.org/wiki/File:Anguilla_anguilla.jpg","a":"GerardM","l":"CC BY-SA 3.0"},"Ameiurus melas":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Ameiurus_melas_2021_G1.jpg/330px-Ameiurus_melas_2021_G1.jpg","p":"https://commons.wikimedia.org/wiki/File:Ameiurus_melas_2021_G1.jpg","a":"George Chernilevsky","l":"CC BY-SA 4.0"},"Lepomis gibbosus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Lepomis_adult.jpg/330px-Lepomis_adult.jpg","p":"https://commons.wikimedia.org/wiki/File:Lepomis_adult.jpg","a":"Lorenz Seebauer","l":"CC BY-SA 4.0"},"Dicentrarchus labrax":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Sealife%2C_Bray%2C_Ireland._(6985874908).jpg/330px-Sealife%2C_Bray%2C_Ireland._(6985874908).jpg","p":"https://commons.wikimedia.org/wiki/File:Sealife%2C_Bray%2C_Ireland._(6985874908).jpg","a":"Miguel Mendez","l":"CC BY 2.0"},"Sparus aurata":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Sparus_aurata%2C_Alpes-Maritimes%2C_Provence-Alpes-C%C3%B4te_d'Azur%2C_FR_imported_from_iNaturalist_photo_207799710.jpg/330px-Sparus_aurata%2C_Alpes-Maritimes%2C_Provence-Alpes-C%C3%B4te_d'Azur%2C_FR_imported_from_iNaturalist_photo_207799710.jpg","p":"https://commons.wikimedia.org/wiki/File:Sparus_aurata%2C_Alpes-Maritimes%2C_Provence-Alpes-C%C3%B4te_d'Azur%2C_FR_imported_from_iNaturalist_photo_207799710.jpg","a":"Julien Renoult","l":"CC BY 4.0"},"Diplodus sargus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Sargo_com%C3%BAn_(Diplodus_sargus)%2C_Madeira%2C_Portugal%2C_2019-05-31%2C_DD_29.jpg/330px-Sargo_com%C3%BAn_(Diplodus_sargus)%2C_Madeira%2C_Portugal%2C_2019-05-31%2C_DD_29.jpg","p":"https://commons.wikimedia.org/wiki/File:Sargo_com%C3%BAn_(Diplodus_sargus)%2C_Madeira%2C_Portugal%2C_2019-05-31%2C_DD_29.jpg","a":"Diego Delso","l":"CC BY-SA 4.0"},"Chelon":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/M%C3%BAjol_(Mugil_cephalus)%2C_Parque_natural_de_la_Arr%C3%A1bida%2C_Portugal%2C_2021-09-09%2C_DD_25.jpg/330px-M%C3%BAjol_(Mugil_cephalus)%2C_Parque_natural_de_la_Arr%C3%A1bida%2C_Portugal%2C_2021-09-09%2C_DD_25.jpg","p":"https://commons.wikimedia.org/wiki/File:M%C3%BAjol_(Mugil_cephalus)%2C_Parque_natural_de_la_Arr%C3%A1bida%2C_Portugal%2C_2021-09-09%2C_DD_25.jpg","a":"Diego Delso","l":"CC BY-SA 4.0"},"Scomber scombrus":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Scomber_scombrus_217326414.jpg/330px-Scomber_scombrus_217326414.jpg","p":"https://commons.wikimedia.org/wiki/File:Scomber_scombrus_217326414.jpg","a":"Mikael Nyman","l":"CC BY 4.0"},"Pollachius pollachius":{"u":"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Pollachius_pollachius_aquarium.jpg/330px-Pollachius_pollachius_aquarium.jpg","p":"https://commons.wikimedia.org/wiki/File:Pollachius_pollachius_aquarium.jpg","a":"Citron","l":"CC BY-SA 3.0"}};
+const $=i=>document.getElementById(i), GB='https://api.gbif.org/v1/occurrence/search', YEAR=new Date().getFullYear();
+let mode='hunt',pt=null,km=8,found=null,commune=null,run=0,ring,pin;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+const link=(t,h,c)=>{const a=el('a',c,t);a.href=h;a.target='_blank';a.rel='noopener';return a};
 const get=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(25000)});if(!r.ok)throw Error(r.status);return r.json()};
+
+// --- carte
+const map=L.map('map',{zoomControl:false,minZoom:5,attributionControl:false}).setView([46.2,2.4],5);
+const ign=(l,f)=>L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+l+'&STYLE=normal&FORMAT='+f+'&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{maxZoom:18});
+const plan=ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','image/png').addTo(map),air=ign('ORTHOIMAGERY.ORTHOPHOTOS','image/jpeg');
+$('view').onclick=()=>{const p=map.hasLayer(plan);map.removeLayer(p?plan:air).addLayer(p?air:plan);$('view').textContent=p?'Plan':'Photo'};
+$('plus').onclick=()=>map.zoomIn();$('less').onclick=()=>map.zoomOut();
+
+// --- panneau qui glisse : 0 = grand, 1 = moitié, 2 = petit
+const sheet=$('sheet'),stops=()=>{const h=sheet.offsetHeight;return [0,h-Math.max(330,innerHeight*.52),h-$('grip').offsetHeight-10]};
+let at=1,y=0;
+const snap=n=>{at=n;y=Math.max(0,stops()[n]);sheet.style.setProperty('--y',y+'px');$('list').style.setProperty('--pad',y+'px')};
+let d=null;const grip=$('grip');
+grip.onpointerdown=e=>{d={y0:e.clientY,s:y,t:e.timeStamp,on:false,id:e.pointerId}};
+grip.onpointermove=e=>{if(!d)return;const m=e.clientY-d.y0;if(!d.on&&Math.abs(m)<8)return;
+  if(!d.on){d.on=true;grip.setPointerCapture(d.id);sheet.classList.add('drag')}
+  y=Math.min(stops()[2],Math.max(0,d.s+m));sheet.style.setProperty('--y',y+'px')};
+grip.onpointerup=grip.onpointercancel=e=>{if(!d)return;const g=d;d=null;if(!g.on)return;sheet.classList.remove('drag');
+  const v=(e.clientY-g.y0)/(e.timeStamp-g.t||1),s=stops(),aim=y+v*220;
+  snap(s.reduce((b,p,i)=>Math.abs(p-aim)<Math.abs(s[b]-aim)?i:b,0));
+  // un glissé ne doit pas aussi compter comme un appui sur un bouton
+  addEventListener('click',c=>{c.stopPropagation();c.preventDefault()},{capture:true,once:true});setTimeout(()=>dispatchEvent(new Event('click')),0)};
+$('bar').onclick=()=>snap(at===1?0:1);
+addEventListener('resize',()=>snap(at));
+
+// --- données
+const params=o=>{const p=new URLSearchParams({geoDistance:pt.lat.toFixed(4)+','+pt.lng.toFixed(4)+','+km+'km',country:'FR',license:'CC_BY_4_0',year:'2015,'+YEAR});for(const k in o)p.set(k,o[k]);return p};
 // « Sus scrofa » doit trouver « Sus scrofa Linnaeus » mais pas « Sus scrofaX »
 const count=(facets,names)=>facets.reduce((n,c)=>n+(names.some(s=>c.name===s||c.name.startsWith(s+' '))?c.count:0),0);
-const word=n=>n>=20?'Souvent signalé':n>=4?'Signalé plusieurs fois':'Rarement signalé';
-const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
-const link=(t,h)=>{const a=el('a','',t);a.href=h;a.target='_blank';a.rel='noopener';return a};
-
-async function pick(ll,zoom){
-  pt=L.latLng(ll);const me=++run;found=null;commune=null;$('hits').replaceChildren();
-  if(ring)ring.remove();
-  ring=L.circle(pt,{radius:$('km').value*1000,color:'#c8430a',weight:3,fillOpacity:.1}).addTo(map);
-  if(zoom)map.fitBounds(ring.getBounds());
-  $('place').textContent='Recherche en cours';$('sub').textContent='Quelques secondes.';$('out').replaceChildren();$('src').replaceChildren();
+function show(){ // cadre la zone dans la partie visible, au-dessus du panneau
+  const wide=innerWidth>=900;map.flyToBounds(ring.getBounds(),{duration:.7,paddingTopLeft:[wide?470:20,90],paddingBottomRight:[20,wide?20:sheet.offsetHeight-stops()[1]+16]})}
+async function pick(ll,r=8){
+  pt=L.latLng(ll);km=r;const me=++run;found=null;commune=null;$('hits').replaceChildren();navigator.vibrate?.(12);
+  ring?.remove();pin?.remove();
+  ring=L.circle(pt,{radius:km*1000,color:'#fff',weight:5,fillColor:'#f5b700',fillOpacity:.2,interactive:false}).addTo(map);
+  pin=L.marker(pt,{icon:L.divIcon({className:'pin'}),interactive:false}).addTo(map);
+  $('place').textContent='On regarde…';$('sub').textContent='Quelques secondes.';$('me').hidden=true;$('me').style.display='none';
+  const w=el('div','grid');w.style.marginTop='14px';for(let i=0;i<4;i++)w.append(el('div','wait'));$('out').replaceChildren(w);
+  snap(1);$('list').scrollTop=0;show();
   try{
-    const [g,c]=await Promise.all([
-      get(GB+'?'+params({phylumKey:44,limit:0,facet:'scientificName',facetLimit:1000})),
+    const [g,c]=await Promise.all([get(GB+'?'+params({phylumKey:44,limit:0,facet:'scientificName',facetLimit:1000})),
       get('https://geo.api.gouv.fr/communes?lat='+pt.lat+'&lon='+pt.lng+'&fields=nom,code,departement').catch(()=>undefined)]);
     if(me!==run)return;
     found=g.facets?.[0]?.counts||[];commune=c===undefined?undefined:c[0]||null;draw();
-    $('src').append('Données : ',link('observations GBIF sous licence CC BY',"https://www.gbif.org/fr/occurrence/search?"+params({phylum_key:44}).toString().replace('geoDistance','geo_distance')),'. Carte : IGN.');
     try{localStorage.setItem('cp-last',JSON.stringify([pt.lat,pt.lng]))}catch{}
-  }catch(e){
+  }catch{
     if(me!==run)return;
-    $('place').textContent='Les données ne répondent pas';$('sub').textContent='Vérifie ta connexion internet, puis réessaie.';
-    const b=el('button','sp','Réessayer');b.onclick=()=>pick(pt);$('out').append(b);
-  }
+    $('place').textContent='Pas de réponse';$('sub').textContent='Vérifiez votre connexion internet.';
+    const b=el('button','go','Réessayer');b.onclick=()=>pick(pt,km);$('out').replaceChildren(b)}
 }
+const dep=()=>commune?.departement?.nom;
+const rules=()=>{const s=new Date().getMonth()>=5?YEAR:YEAR-1,h=mode==='hunt';
+  return link((h?'Dates de chasse : ':'Règles de pêche : ')+dep(),'https://www.google.com/search?q='+encodeURIComponent(h?'arrêté préfectoral ouverture chasse '+s+'-'+(s+1)+' '+dep():'fédération de pêche réglementation '+YEAR+' '+dep()),'go')};
 function draw(){
-  if(!found)return;const sea=commune===null,out=$('out');out.replaceChildren();
-  $('place').textContent=commune?commune.nom:sea?'En mer ou hors commune':'Zone choisie';
-  $('sub').textContent=(commune?commune.departement.nom+', ':'')+'signalements à moins de '+$('km').value+' km'+(sea?'. Seuls les poissons sont affichés.':'');
-  for(const [k,list] of [['hunt',sea?[]:HUNT],['fish',FISH]]){
-    if(mode!=='all'&&mode!==k)continue;
-    const rows=list.map(([g,n,s,r])=>({g,n,s,r,c:count(found,s)})).filter(x=>x.c);
-    for(const g of new Set(rows.map(x=>x.g))){
-      const sec=el('section','group '+k);sec.append(el('h3','',g));
-      for(const x of rows.filter(x=>x.g===g).sort((a,b)=>b.c-a.c)){
-        const b=el('button','sp');b.append(el('b','',x.n),el('span','',word(x.c)),el('small','',x.r||''));
-        b.onclick=()=>detail(b,x);sec.append(b)}
-      out.append(sec)}
-    if(!rows.length&&!(sea&&k==='hunt'))out.append(el('p','box',(k==='hunt'?'Aucun gibier signalé ici. ':'Aucun poisson signalé ici. ')+'Personne n\'a peut-être rien noté : essaie 15 km ou un point voisin.'));
-    if(commune&&rows.length){const y=new Date().getMonth()>=5?YEAR:YEAR-1,p=el('p','box');
-      p.append(link(k==='hunt'?'Voir les dates de chasse : '+commune.departement.nom:'Voir les règles de pêche : '+commune.departement.nom,'https://www.google.com/search?q='+encodeURIComponent(k==='hunt'?'arrêté préfectoral ouverture chasse '+y+'-'+(y+1)+' '+commune.departement.nom:'fédération de pêche réglementation '+YEAR+' '+commune.departement.nom)));out.append(p)}
-  }
+  document.body.classList.toggle('fish',mode==='fish');
+  for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.m===mode);
+  if(!found)return;const out=$('out'),sea=commune===null,hunt=mode==='hunt';out.replaceChildren();
+  $('place').textContent=commune?commune.nom:sea?'En mer':'Votre zone';
+  const rows=(hunt?(sea?[]:HUNT):FISH).map(([g,n,s,r])=>({g,n,s,r,c:count(found,s)})).filter(x=>x.c);
+  $('sub').textContent=(rows.length?rows.length+(hunt?' gibiers':' poissons')+' à moins de ':'Rien de signalé à moins de ')+km+' km';
+  if(rows.length===1)$('sub').textContent='1 '+(hunt?'gibier':'poisson')+' à moins de '+km+' km';
+  if(sea&&hunt)out.append(el('p','note','Ce point est en mer ou hors de France. Appuyez sur Pêche, ou touchez la terre.'));
+  if(rows.length&&dep())out.append(rules());
+  for(const g of new Set(rows.map(x=>x.g))){
+    out.append(el('h3','',g));const box=el('div','grid');
+    for(const x of rows.filter(x=>x.g===g).sort((a,b)=>b.c-a.c)){
+      const b=el('button','card'),p=PHOTO[x.s[0]];
+      if(p){const i=el('img');i.alt='';i.loading='lazy';i.decoding='async';i.onload=()=>i.classList.add('ok');i.onerror=()=>i.remove();i.src=p.u;b.append(i)}
+      b.append(el('b','',x.n));b.onclick=()=>detail(x);box.append(b)}
+    out.append(box)}
+  if(rows.length<6&&km<20&&!(sea&&hunt)){const b=el('button','go','Chercher plus loin (20 km)');b.onclick=()=>pick(pt,20);out.append(b)}
 }
-async function detail(b,x){
-  const s=b.querySelector('small');s.textContent='Recherche de la date…';
-  try{
-    const all=await Promise.all(x.s.map(n=>get(GB+'?'+params({scientificName:n,limit:0,facet:'year',facetLimit:20}))));
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;$('list').scrollTop=0;draw();if(at===2)snap(1)};
+
+// --- fiche : le bouton retour du téléphone la ferme aussi
+const dlg=$('dlg');
+const open=(...n)=>{$('body').replaceChildren(...n);dlg.showModal();dlg.scrollTop=0;$('back').focus({preventScroll:true});history.pushState({f:1},'')};
+$('back').onclick=()=>history.back();dlg.oncancel=e=>{e.preventDefault();history.back()};
+addEventListener('popstate',()=>dlg.open&&dlg.close());
+async function detail(x){
+  const ph=el('div');ph.id='photo';const p=PHOTO[x.s[0]],box=el('div','in'),h=el('h2','',x.n);h.id='dt';
+  if(p){const i=el('img');i.alt=x.n;i.onerror=()=>{i.onerror=null;i.src=p.u};i.src=p.u.replace('/330px-','/960px-');ph.append(i)}
+  const when=el('p','big','On cherche la date…');
+  box.append(h,when,el('p','',x.c+(x.c>1?' signalements':' signalement')+' depuis 2015, à moins de '+km+' km.'));
+  if(x.r)box.append(el('p','note',x.r));
+  if(dep())box.append(rules());
+  box.append(el('p','note',"Voir un animal ici ne donne pas le droit de le "+(mode==='hunt'?'chasser.':'pêcher.')));
+  if(p){const c=el('p','small','Photo : ');c.append(link(p.a,p.p),', '+p.l);box.append(c)}
+  open(ph,box);
+  try{const all=await Promise.all(x.s.map(n=>get(GB+'?'+params({scientificName:n,limit:0,facet:'year',facetLimit:20}))));
     const ys=all.flatMap(r=>r.facets?.[0]?.counts||[]).map(c=>+c.name);
-    s.textContent=(ys.length?'Dernier signalement en '+Math.max(...ys)+'. ':'Date inconnue. ')+x.c+' au total depuis 2015.'+(x.r?' '+x.r+'.':'');
-  }catch{s.textContent=x.c+' signalements depuis 2015. La date ne répond pas.'}
+    when.textContent=ys.length?'Vu ici en '+Math.max(...ys):'Date inconnue'}catch{when.textContent='Date indisponible'}
 }
+$('info').onclick=()=>{
+  const box=el('div','in'),h=el('h2','','Sources et photos');h.id='dt';box.append(h,el('p','','Carte : IGN. Communes : geo.api.gouv.fr. Signalements : GBIF, seulement ceux sous licence CC BY 4.0. Fond de carte affiché avec Leaflet.'));
+  if(pt){const b=el('button','go','Qui a fourni les données ici ?');b.onclick=async()=>{b.disabled=true;b.textContent='Quelques secondes…';
+    try{const k=(await get(GB+'?'+params({phylumKey:44,limit:0,facet:'datasetKey',facetLimit:60}))).facets?.[0]?.counts||[];
+      const n=await Promise.all(k.map(c=>get('https://api.gbif.org/v1/dataset/'+c.name).then(r=>[r.title,'https://doi.org/'+r.doi]).catch(()=>[c.name,'https://www.gbif.org/dataset/'+c.name])));
+      const u=el('ul','small');u.append(...n.map(([t,l])=>{const li=el('li');li.append(link(t,l));return li}));b.replaceWith(u)
+    }catch{b.disabled=false;b.textContent='Pas de réponse, réessayer'}};box.append(b)}
+  box.append(el('h3','','Auteurs des photos'),el('p','small','Photos de Wikimedia Commons, recadrées à l\'affichage.'));
+  const u=el('ul','small');for(const [g,n,s] of [...HUNT,...FISH]){const p=PHOTO[s[0]];if(p){const li=el('li','',n+' : ');li.append(link(p.a,p.p),', '+p.l);u.append(li)}}
+  box.append(u);open(box)};
+
+// --- position et recherche
 map.on('click',e=>pick(e.latlng));
-$('km').onchange=()=>pt&&pick(pt,true);
-$('tabs').onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.m===m);draw()};
-$('me').onclick=()=>{const no=()=>{$('hits').replaceChildren(el('p','box','Position indisponible. Cherche ta commune ou touche la carte.'))};
-  navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>pick([p.coords.latitude,p.coords.longitude],true),no,{timeout:10000}):no()};
+$('me').onclick=()=>{const b=$('me'),no=()=>{b.textContent='Autour de moi';$('sub').textContent='Position bloquée. Tapez le nom de votre commune en haut.'};
+  b.textContent='On vous cherche…';
+  navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>pick([p.coords.latitude,p.coords.longitude]),no,{timeout:12000,maximumAge:60000}):no()};
+const loc=el('button','','Moi');loc.setAttribute('aria-label','Autour de moi');loc.onclick=()=>$('me').click();$('tools').prepend(loc);
 let t,sn=0;
 async function search(){const q=$('q').value.trim(),me=++sn;if(q.length<2)return $('hits').replaceChildren();
-  try{const r=await get('https://geo.api.gouv.fr/communes?nom='+encodeURIComponent(q)+'&fields=nom,centre,departement&boost=population&limit=6');if(me!==sn)return;
-    $('hits').replaceChildren(...(r.length?r.filter(c=>c.centre).map(c=>{const b=el('button','',c.nom+(c.departement?' ('+c.departement.nom+')':''));b.onclick=()=>{$('q').value=c.nom;$('q').blur();pick([c.centre.coordinates[1],c.centre.coordinates[0]],true)};return b}):[el('p','box','Aucune commune trouvée.')]))
-  }catch{if(me===sn)$('hits').replaceChildren(el('p','box','La recherche ne répond pas. Touche la carte.'))}}
-$('q').oninput=()=>{clearTimeout(t);t=setTimeout(search,300)};
-$('f').onsubmit=e=>{e.preventDefault();clearTimeout(t);search()};
-try{const l=JSON.parse(localStorage.getItem('cp-last'));if(l)pick(l,true)}catch{}
+  try{const r=await get('https://geo.api.gouv.fr/communes?nom='+encodeURIComponent(q)+'&fields=nom,centre,departement&boost=population&limit=5');if(me!==sn)return;
+    $('hits').replaceChildren(...(r.length?r.filter(c=>c.centre).map(c=>{const b=el('button','',c.nom+(c.departement?' ('+c.departement.nom+')':''));b.type='button';b.onclick=()=>{$('q').value='';$('q').blur();pick([c.centre.coordinates[1],c.centre.coordinates[0]])};return b}):[el('p','','Aucune commune trouvée.')]))
+  }catch{if(me===sn)$('hits').replaceChildren(el('p','','Pas de réponse. Touchez la carte.'))}}
+$('q').oninput=()=>{clearTimeout(t);t=setTimeout(search,250)};
+$('top').onsubmit=e=>{e.preventDefault();clearTimeout(t);search()};
+snap(1);draw();
+try{const l=JSON.parse(localStorage.getItem('cp-last'));if(l)pick(l)}catch{}
 }
 </script>
 </body></html>
