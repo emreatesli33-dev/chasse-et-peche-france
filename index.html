@@ -742,6 +742,21 @@ dialog::backdrop{background:#0008}
 ul{padding-left:20px}li{margin:6px 0}
 @media(min-width:900px){#sheet{left:16px;right:auto;width:440px;margin:0}#top{left:16px;right:auto;width:440px;margin:0}.leaflet-bottom{display:block}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* la journée */
+.day{background:var(--deep);color:#fff;border-radius:22px;padding:16px 16px 14px;margin-top:4px}.fish .day{background:#0b3b5e}
+.day p{margin:0}.day .ttl{font-weight:600}.hrs{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}.hrs b{font:700 32px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}.hrs span{color:var(--sun);font-weight:600}
+.day svg{display:block;width:100%;margin:2px 0 4px;overflow:visible}.day path{fill:none;stroke-linecap:round}.day .nx{stroke:#ffffff40;stroke-width:3}.day .lx{stroke:var(--sun);stroke-width:7}.day .hz{stroke:#ffffff55;stroke-width:1.5;stroke-dasharray:2 7}.day .su{fill:#fff;stroke:var(--sun);stroke-width:4}.day .mo{fill:#c9d4e6;stroke:var(--deep);stroke-width:3}
+.day .sml{font-size:15px;line-height:1.35;color:#ffffffc4}
+.day #wx{background:#ffffff1c;color:#fff;margin-top:12px;border-radius:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.tile{display:grid;justify-items:center;align-content:center;gap:6px;min-height:88px;border-radius:18px;background:var(--moss);font-weight:600;font-size:17px;line-height:1.1;padding:8px 4px}.tile svg{color:var(--mode)}.fish .tile{background:#e6eff6}
+.bdg{position:absolute;left:8px;top:8px;border-radius:8px;padding:3px 9px;font-size:15px;font-weight:600;line-height:1.3;background:#fff;color:#4b3a34}.bdg.on{background:#1d7a3a;color:#fff}
+.card:not(:has(.bdg.on)):has(.bdg) img{filter:grayscale(.75) brightness(.85)}
+#modes{position:relative;gap:0;background:var(--moss);border-radius:16px}#modes button{background:none!important;position:relative;transition:color .25s}#modes::before{content:"";position:absolute;inset:0 50% 0 0;border-radius:16px;background:var(--mode);transition:transform .34s var(--ease),background .3s}.fish #modes::before{transform:translateX(100%)}
+#out.in2>*{animation:i2 .34s var(--ease) both}@keyframes i2{from{transform:translateX(14px);opacity:0}}
+.fld{display:block;font-weight:600;margin-top:16px}.fld[hidden]{display:none}.txt{display:block;width:100%;height:60px;border:2px solid #a9b5ac;border-radius:16px;padding:0 14px;margin-top:6px;font-size:20px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+.stp{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;margin-top:6px;background:var(--moss);border-radius:16px}.stp button{height:60px;font-size:32px;background:none}.stp b{text-align:center;font-size:28px}
+.lg,.wat{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.lg button{background:#fff;border:2px solid #a9b5ac;border-radius:12px;min-height:48px;padding:0 12px;font-size:16px}
+.wat svg{width:120px;height:44px}.wat polyline{fill:none;stroke:#075a96;stroke-width:3.500;stroke-linecap:round;stroke-linejoin:round}.trd{font-weight:600}.trd.up{color:#b83c08}.trd.dn{color:#075a96}
 </style></head><body>
 <div id="map" aria-label="Carte de France"></div>
 <form id="top" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Nom de la commune" aria-label="Nom de la commune"><div id="hits" aria-live="polite"></div></form>
@@ -921,24 +936,98 @@ function draw(){
   for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.m===mode);
   if(!found)return;const out=$('out'),sea=commune===null,hunt=mode==='hunt';out.replaceChildren();
   $('place').textContent=commune?commune.nom:sea?'En mer':'Votre zone';
-  const rows=(hunt?(sea?[]:HUNT):FISH).map(([g,n,s,r])=>({g,n,s,r,c:count(found,s)})).filter(x=>x.c);
-  $('sub').textContent=(rows.length?rows.length+(hunt?' gibiers':' poissons')+' à moins de ':'Rien de signalé à moins de ')+km+' km';
+  const rows=(hunt?(sea?[]:HUNT):FISH).map(([g,n,s,r])=>({g,n,s,r,c:count(found,s)})).filter(x=>x.c).map(x=>({...x,o:dep()?badge(x):null}));
+  const no=rows.filter(x=>x.o?.[1]).length;
+  $('sub').textContent=(rows.length?rows.length+(hunt?' gibiers':' poissons')+' à moins de ':'Rien de signalé à moins de ')+km+' km'+(rows.length>1&&no?', '+no+' en période ouverte':'');
   if(rows.length===1)$('sub').textContent='1 '+(hunt?'gibier':'poisson')+' à moins de '+km+' km';
   if(!navigator.onLine)out.append(el('p','note','Pas de réseau. Voici ce que le téléphone a gardé de votre dernière visite ici.'));
-  const w=el('button');w.id='wx';w.onclick=weatherPage;out.append(w);wxBox();
+  out.append(dayPanel());const w=el('button');w.id='wx';w.onclick=weatherPage;out.lastChild.append(w);wxBox();
   if(sea&&hunt)out.append(el('p','note','Ce point est en mer ou hors de France. Appuyez sur Pêche, ou touchez la terre.'));
   if(rows.length&&dep())out.append(rules());
-  const m=el('button','go alt','Mes coins');m.onclick=coinsPage;out.append(m);
+  const T=el('div','tiles');T.append(tile('book','Mon carnet',()=>bookPage()),tile('star','Mes coins',coinsPage),hunt?tile('land','Terrain',()=>$('view').click()):tile('wave','Niveau d\'eau',waterPage));out.append(T);
   for(const g of new Set(rows.map(x=>x.g))){
     out.append(el('h3','',g));const box=el('div','grid');
-    for(const x of rows.filter(x=>x.g===g).sort((a,b)=>b.c-a.c)){
+    for(const x of rows.filter(x=>x.g===g).sort((a,b)=>(b.o?.[1]||0)-(a.o?.[1]||0)||b.c-a.c)){
       const b=el('button',['Perdrix grise','Sandre'].includes(x.n)?'card top':'card'),p=PHOTO[x.s[0]];
       if(p){const i=el('img');i.alt='';i.loading='lazy';i.decoding='async';i.onload=()=>i.classList.add('ok');i.onerror=()=>i.remove();i.src=p.u;b.append(i)}
-      b.append(el('b','',x.n));b.onclick=()=>detail(x);box.append(b)}
+      if(x.o)b.append(el('span','bdg'+(x.o[1]?' on':''),x.o[0]));b.append(el('b','',x.n));b.onclick=()=>detail(x);box.append(b)}
     out.append(box)}
   if(rows.length<6&&km<20&&!(sea&&hunt)){const b=el('button','go','Chercher plus loin (20 km)');b.onclick=()=>pick(pt,20);out.append(b)}
 }
-$('modes').onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;$('list').scrollTop=0;draw();if(at===2)snap(1)};
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;$('list').scrollTop=0;draw();$('out').classList.remove('in2');void $('out').offsetWidth;$('out').classList.add('in2');if(at===2)snap(1)};
+
+// étiquette courte sur la photo : ouvert ou fermé aujourd'hui
+function badge(x){
+  if(far())return null;const t=today();
+  if(mode==='hunt'){if(oldHunt())return null;const {ps}=huntRows(x.n);if(!ps.length)return null;const D=R.chasse.dep[depCode()],[a,on]=state(ps,!D||D.regles.length);return [on?/conditions/.test(a)?'Ouvert, conditions':'Ouvert':'Fermé',on]}
+  if(x.g===SEA||x.n==='Saumon atlantique')return null;if(BAN.includes(x.n))return ['Interdit',0];
+  const D=depFish(),L=D&&!D.old&&(D.lignes.find(l=>l.e.split(', ').includes(x.n))||D.lignes.find(l=>l.e==='*')),u=L||natFish(x.n);
+  if(typeof u.c1==='string'||typeof u.c2==='string')return null;const on=p=>!!p?.some(q=>q[0]<=t&&t<=q[1]),a=on(u.c1),b=on(u.c2);
+  return a&&b?['Ouvert',1]:b?['Ouvert en 2e cat.',1]:a?['Ouvert en 1re cat.',1]:['Fermé',0]}
+const ICON={book:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6',star:'M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 7.500v4M10 9.500h4',land:'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',wave:'M12 3v9M9 6h3M9 9h3M2 15c2 0 2 1.500 4 1.500S8 15 10 15s2 1.500 4 1.500S16 15 18 15s2 1.500 4 1.500M2 19.500c2 0 2 1.500 4 1.500s2-1.500 4-1.500 2 1.500 4 1.500 2-1.500 4-1.500 2 1.500 4 1.500'};
+const tile=(i,t,f)=>{const b=el('button','tile');b.innerHTML='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ICON[i]+'"/></svg>';b.append(el('span','',t));b.onclick=f;return b};
+// la journée : course du soleil, et heures où la loi permet de chasser (1 h avant et après) ou de pêcher (30 min)
+const inn=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
+function dayPanel(){
+  const box=el('div','day'),n=new Date,k=dayKey(n),[u,v]=sun(k,pt.lat,pt.lng);if(!u)return box;
+  const off=(mode==='hunt'?60:30)*6e4,a=new Date(+u-off),z=new Date(+v+off),mn=d=>{const [h,m]=d.toLocaleTimeString('en-GB',{timeZone:zone(),hour:'2-digit',minute:'2-digit'}).split(':');return h*60+ +m};
+  const A=mn(a),Z=mn(z),N=mn(n),mid=(mn(u)+mn(v))/2,X=m=>(m/1440*340).toFixed(1),Y=m=>(52-34*Math.cos((m-mid)/720*Math.PI)).toFixed(1),path=(p,q)=>{let d='';for(let m=p;m<=q;m+=10)d+=(d?'L':'M')+X(m)+' '+Y(m);return d+'L'+X(q)+' '+Y(q)};
+  const t=N<A?'Commence dans '+inn(A-N):N<=Z?'Encore '+inn(Z-N):'Fini pour aujourd\'hui';
+  const s=el('p','hrs');s.append(el('b','',hm(a)+' à '+hm(z)),el('span','',t));
+  const g=el('div');g.innerHTML='<svg viewBox="0 0 340 92" aria-hidden="true"><path class="nx" d="'+path(0,1440)+'"/><path class="lx" d="'+path(A,Z)+'"/><path class="hz" d="M0 '+Y(mn(u))+'H340"/><circle cx="'+X(N)+'" cy="'+Y(N)+'" r="8" class="'+(N>=mn(u)&&N<=mn(v)?'su':'mo')+'"/></svg>';
+  const mo=moon(n);
+  box.append(el('p','ttl',mode==='hunt'?'Heures légales de chasse':'Heures légales de pêche'),s,g.firstChild,el('p','sml','Soleil de '+hm(u)+' à '+hm(v)+'. '+mo+'. '+(mode==='hunt'?'Règle nationale : votre arrêté peut être plus strict.':'Règle nationale en rivière : des exceptions existent.')));
+  return box}
+// phase de la lune : âge depuis la nouvelle lune du 6 janvier 2000
+const moon=d=>{const x=((d/864e5-10962.76)%29.530588+29.530588)%29.530588;return ['Nouvelle lune','Premier croissant','Premier quartier','Lune presque pleine','Pleine lune','Lune qui diminue','Dernier quartier','Dernier croissant'][Math.round(x/29.530588*8)%8]};
+
+// --- niveau des rivières : mesures officielles (Hub'Eau, Vigicrues), l'heure et la tendance sur 24 h
+async function waterPage(){
+  const box=el('div','in'),h=el('h2','','Niveau d\'eau');h.id='dt';const st=el('p','','On regarde les rivières autour…');box.append(h,el('p','',$('place').textContent),st);open(box);
+  const H='https://hubeau.eaufrance.fr/api/v2/hydrometrie/';
+  try{const S=(await get(H+'referentiel/stations?latitude='+pt.lat.toFixed(3)+'&longitude='+pt.lng.toFixed(3)+'&distance=20&en_service=true&format=json&size=100&fields=code_station,libelle_station,libelle_cours_eau,longitude_station,latitude_station')).data
+      .map(s=>({...s,m:pt.distanceTo([s.latitude_station,s.longitude_station])})).sort((a,b)=>a.m-b.m).slice(0,8);
+    if(!S.length){st.textContent='Aucune mesure officielle à moins de 20 km.';return}
+    const from=new Date(Math.floor(Date.now()/36e5)*36e5-864e5).toISOString().slice(0,19)+'Z';
+    const O=(await Promise.all(S.map(s=>get(H+'observations_tr?code_entite='+s.code_station+'&grandeur_hydro=H&timestep=60&date_debut_obs='+from+'&size=100&fields=code_station,date_obs,resultat_obs').then(r=>r.data,()=>[])))).flat();
+    const L=S.map(s=>({...s,o:O.filter(o=>o.code_station===s.code_station&&o.resultat_obs!=null).sort((a,b)=>a.date_obs<b.date_obs?-1:1)})).filter(s=>s.o.length>1).slice(0,6);
+    if(!L.length){st.textContent='Les stations autour n\'ont pas envoyé de mesure depuis 24 heures.';return}
+    st.remove();
+    for(const s of L){const v=s.o.map(o=>o.resultat_obs/10),e=v[v.length-1],d=Math.round(e-v[0]),r=el('div','row wat'),lo=Math.min(...v),hi=Math.max(...v),am=Math.max(hi-lo,10),md=(hi+lo)/2;
+      const g=el('div');g.innerHTML='<svg viewBox="0 0 120 44" aria-hidden="true"><polyline points="'+v.map((y,i)=>(4+i/(v.length-1)*112).toFixed(1)+','+(22-(y-md)/am*34).toFixed(1)).join(' ')+'"/></svg>';
+      const x=el('div');x.append(el('b','',s.libelle_cours_eau||s.libelle_station),el('span','',s.libelle_station.replace(/^.*? à /,'')+', à '+Math.max(1,Math.round(s.m/1000))+' km'),el('span','trd'+(d>=3?' up':d<=-3?' dn':''),d>=3?'Ça monte : + '+d+' cm en 24 h':d<=-3?'Ça baisse : '+Math.abs(d)+' cm en 24 h':'Stable depuis 24 h'));
+      const at=new Date(s.o[s.o.length-1].date_obs);x.append(el('span','small','Mesure de '+hm(at)+(dayKey(at)!==today()?', hier':'')));r.append(x,g.firstChild);box.append(r)}
+    const c=el('p','small','Mesures officielles : ');c.append(link('Hub\'Eau, Vigicrues','https://hubeau.eaufrance.fr/page/api-hydrometrie'),', non validées.');
+    box.append(el('p','note','Une rivière peut monter très vite, surtout sous un barrage ou après l\'orage. Avant d\'entrer dans l\'eau, regardez Vigicrues.'),link('Voir Vigicrues','https://www.vigicrues.gouv.fr/','go alt'),c)
+  }catch{st.textContent='Pas de réponse. Réessayez dans un moment.'}}
+
+// --- carnet : sorties et prises, gardées sur ce téléphone seulement
+const book=()=>{try{const a=JSON.parse(localStorage.getItem('cp-carnet'));return Array.isArray(a)?a:[]}catch{return []}};
+const putBook=a=>{try{localStorage.setItem('cp-carnet',JSON.stringify(a));return true}catch{return false}};
+function bookPage(first){
+  const hunt=mode==='hunt',box=el('div','in'),h=el('h2','','Mon carnet');h.id='dt';let n=1;
+  const lab=(t,x)=>{const l=el('label','fld',t);l.append(x);return l},inp=(id,ty,at={})=>{const i=el('input','txt');i.id=id;i.type=ty;for(const k in at)i.setAttribute(k,at[k]);return i};
+  const sp=el('select','txt');sp.id='bk-e';const L=hunt?HUNT:FISH,near=found?L.filter(x=>count(found,x[2])):[],opt=(p,a)=>a.forEach(x=>p.append(new Option(x[1],x[1])));
+  sp.append(new Option('Rien, juste une sortie',''));if(near.length){const a=el('optgroup');a.label='Vus près d\'ici';opt(a,near);const b=el('optgroup');b.label='Les autres';opt(b,L.filter(x=>!near.includes(x)));sp.append(a,b)}else opt(sp,L);if(first)sp.value=first;
+  const da=inp('bk-d','date',{max:today()});da.value=today();
+  const nb=el('div','stp'),v=el('b','','1'),mi=el('button','','−'),pl=el('button','','+');mi.setAttribute('aria-label','Un de moins');pl.setAttribute('aria-label','Un de plus');mi.onclick=()=>{n=Math.max(1,n-1);v.textContent=n};pl.onclick=()=>{n++;v.textContent=n};nb.append(mi,v,pl);
+  const ta=inp('bk-t','number',{inputmode:'numeric',min:1,max:300,placeholder:'cm'}),no=inp('bk-x','text',{maxlength:120,placeholder:hunt?'Poste, chien, temps…':'Appât, montage, coin…'});
+  const nl=lab('Combien ?',nb),tl=lab('Taille du plus grand, en cm',ta),sv=el('button','go','Enregistrer'),said=el('p','note','');said.hidden=true;said.setAttribute('role','status');
+  const sync=()=>{nl.hidden=!sp.value;tl.hidden=!sp.value||hunt};sp.onchange=sync;sync();
+  sv.onclick=()=>{const e={d:da.value||today(),m:mode,e:sp.value,n:sp.value?n:0,t:!hunt&&+ta.value||0,l:pt?$('place').textContent:'',w:da.value===today()&&wx?.length?$('wx')?.querySelector('b')?.textContent||'':'',x:no.value.trim()};
+    said.hidden=false;if(putBook([e,...book()])){said.textContent='C\'est noté.';n=1;v.textContent=1;ta.value=no.value='';list();said.scrollIntoView({block:'center',behavior:'smooth'})}else said.textContent='Impossible : ce téléphone refuse de garder les données.'};
+  const l=el('div');box.append(h,lab('Date',da),lab(hunt?'Gibier':'Poisson',sp),nl,tl,lab('Note',no),sv,said,l);
+  if(hunt)box.append(el('p','note','Ce carnet est pour vous. Il ne remplace pas le carnet officiel ni ChassAdapt, obligatoires pour la bécasse et d\'autres espèces.'));
+  box.append(el('p','note','Votre carnet reste sur ce téléphone. Envoyez-le-vous de temps en temps pour ne pas le perdre.'));
+  function list(){const a=book().map((x,k)=>({...x,k})).filter(x=>x.m===mode).sort((p,q)=>p.d<q.d?1:-1);l.replaceChildren(el('h3','',a.length?'Mes sorties':'Rien de noté pour le moment'));if(!a.length)return;
+    const y=today().slice(0,4),Y=a.filter(x=>x.d.startsWith(y)),days=new Set(Y.map(x=>x.d)).size,tot=Y.reduce((s,x)=>s+x.n,0),big=Math.max(0,...a.map(x=>x.t)),s=el('div','sun');
+    for(const [t,b] of [['Jours dehors en '+y,days],[hunt?'Prises en '+y:big?'Plus grand poisson':'Poissons en '+y,!hunt&&big?big+' cm':tot]]){const p=el('p','',t);p.append(el('b','',b+''));s.append(p)}l.append(s);
+    for(const x of a){const r=el('div','row lg'),c=el('div'),b=el('button','','Effacer');c.append(el('b','',x.e?(x.n>1?x.n+' × ':'')+x.e+(x.t?', '+x.t+' cm':''):'Sortie sans prise'),el('span','',day(x.d,1)+(x.l?', '+x.l:'')));if(x.w)c.append(el('span','small',x.w));if(x.x)c.append(el('span','',x.x));
+      b.onclick=()=>{if(b.dataset.sure){putBook(book().filter((_,j)=>j!==x.k));list()}else{b.dataset.sure=1;b.textContent='Vraiment ?'}};r.append(c,b);l.append(r)}
+    const sh=el('button','go alt','Envoyer mon carnet');sh.onclick=async()=>{const t='Mon carnet de '+(hunt?'chasse':'pêche')+'\n'+a.map(x=>day(x.d,1)+' : '+(x.e?x.n+' '+x.e+(x.t?' ('+x.t+' cm)':''):'sortie')+(x.l?', '+x.l:'')+(x.x?', '+x.x:'')).join('\n');
+      if(navigator.share)try{return await navigator.share({text:t})}catch(e){if(e.name==='AbortError')return}
+      try{await navigator.clipboard.writeText(t);sh.textContent='Copié, collez-le où vous voulez'}catch{sh.textContent='Impossible ici'}};l.append(sh)}
+  list();open(box)}
 
 // --- météo : MET Norway (CC BY 4.0, usage commercial permis). Le navigateur respecte la durée de cache du serveur.
 const TZ={971:'America/Guadeloupe',972:'America/Martinique',973:'America/Cayenne',974:'Indian/Reunion',976:'Indian/Mayotte'};
@@ -1014,6 +1103,7 @@ async function detail(x){
   box.append(h,when,el('p','',x.c+(x.c>1?' signalements':' signalement')+' depuis 2015, à moins de '+km+' km.'));
   if(x.r)box.append(el('p','note',x.r));
   if(dep()){const r=(mode==='hunt'?huntRow:fishRow)(x.n,mode==='hunt'?'Période de chasse':'Règles de pêche');if(r){r.classList.add('note');const D=mode==='hunt'&&!oldHunt()&&R.chasse.dep[depCode()];const oth=x.g==='Grand gibier'?/^(Petit gibier|Bécasse|Faisan|Pigeons|Gibier sédentaire|Isard|Ragondin|En zone de montagne)/:x.n==='Bécasse des bois'?/^(Ragondin|Isard|Battue|Pigeons)/:/^(Bécasse|Ragondin|Isard|Battue|Pigeons) ?/;if(D)for(const t of D.regles)if(!oth.test(t))r.append(el('span','small',t));box.append(r)}box.append(rules())}
+  const nb=el('button','go alt','Noter une prise');nb.onclick=()=>{history.back();setTimeout(()=>bookPage(x.n),80)};box.append(nb);
   const fi=FICHE[x.n];if(fi){for(const [t,p] of fi[0])box.append(el('h3','',t),el('p','',p));const c=el('p','small','D\'après : ');fi[1].forEach(([t,u],i)=>c.append(i?', ':'',link(t,u)));box.append(c)}
   box.append(el('p','note',"Voir un animal ici ne donne pas le droit de le "+(mode==='hunt'?'chasser.':'pêcher.')));
   if(p){const c=el('p','small','Photo : ');c.append(link(p.a,p.p),', '+p.l);box.append(c)}
@@ -1023,7 +1113,7 @@ async function detail(x){
     when.textContent=ys.length?'Vu ici en '+Math.max(...ys):'Date inconnue'}catch{when.textContent='Date indisponible'}
 }
 $('info').onclick=()=>{
-  const box=el('div','in'),h=el('h2','','Sources et photos');h.id='dt';box.append(h,el('p','','Carte, photos du ciel et limites de terrain (cadastre) : IGN et DGFiP, Géoplateforme. Forêts publiques : ONF. Licence Ouverte 2.0. Météo : MET Norway, CC BY 4.0. Communes : geo.api.gouv.fr. Signalements : GBIF, seulement ceux sous licence CC BY 4.0. Fond de carte affiché avec Leaflet.'));
+  const box=el('div','in'),h=el('h2','','Sources et photos');h.id='dt';box.append(h,el('p','','Carte, photos du ciel et limites de terrain (cadastre) : IGN et DGFiP, Géoplateforme. Forêts publiques : ONF. Licence Ouverte 2.0. Météo : MET Norway, CC BY 4.0. Niveau des rivières : Hub\'Eau et Vigicrues, Licence Ouverte 2.0. Communes : geo.api.gouv.fr. Signalements : GBIF, seulement ceux sous licence CC BY 4.0. Fond de carte affiché avec Leaflet.'));
   if(pt){const b=el('button','go','Qui a fourni les données ici ?');b.onclick=async()=>{b.disabled=true;b.textContent='Quelques secondes…';
     try{const k=(await get(GB+'?'+params({phylumKey:44,limit:0,facet:'datasetKey',facetLimit:60}))).facets?.[0]?.counts||[];
       const n=await Promise.all(k.map(c=>get('https://api.gbif.org/v1/dataset/'+c.name).then(r=>[r.title,'https://doi.org/'+r.doi]).catch(()=>[c.name,'https://www.gbif.org/dataset/'+c.name])));

@@ -1,6 +1,6 @@
 // Hors ligne : garde l'appli et ce qui a été consulté, rien n'est téléchargé d'avance.
 const APP='app-1',DATA='donnees-1',IMG='images-1';
-const API=['api.gbif.org','geo.api.gouv.fr','api.met.no'],PIC=['data.geopf.fr','thumb.wikimedia.org','upload.wikimedia.org','fonts.googleapis.com','fonts.gstatic.com'];
+const API=['api.gbif.org','geo.api.gouv.fr','api.met.no','hubeau.eaufrance.fr'],PIC=['data.geopf.fr','thumb.wikimedia.org','upload.wikimedia.org','fonts.googleapis.com','fonts.gstatic.com'];
 self.oninstall=e=>{self.skipWaiting();e.waitUntil(caches.open(APP).then(c=>c.addAll(['./','manifest.json','icone-192.png'])))};
 self.onactivate=e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>![APP,DATA,IMG].includes(n)).map(n=>caches.delete(n)))).then(()=>clients.claim()));
 const keep=async(n,k,r,max)=>{try{const c=await caches.open(n);await c.put(k,r);const a=await c.keys();for(let i=0;i<a.length-max;i++)await c.delete(a[i])}catch{}};

@@ -74,4 +74,4 @@ let [x,q]=await go(['geolocation']);await q.screenshot({path:O+'l0.png'});await 
 [x,q]=await go([],()=>{navigator.geolocation.getCurrentPosition=(a,n)=>n({code:1})});await q.click('#loc');await q.waitForSelector('text=Position bloquée');await q.waitForTimeout(500);await q.screenshot({path:O+'l2.png'});await q.click('#back');A.equal((await q.innerText('#loc')).trim(),'Se localiser');await x.close();
 [x,q]=await go([],()=>{navigator.geolocation.getCurrentPosition=(a,n,o)=>o.enableHighAccuracy?n({code:3}):a({coords:{latitude:43.23,longitude:2.95}})});await q.click('#me');await q.waitForSelector('.card');await x.close();
 [x,q]=await go([],()=>{navigator.geolocation.getCurrentPosition=(a,n)=>n({code:2})});await q.click('#loc');await q.waitForSelector('text=Position introuvable');await x.close()}
-A.deepEqual(errs,[]);console.log('OK');await b.close()})().catch(e=>{console.error(e);process.exit(1)});
+A.match(await p.innerText('.day'),/Heures légales/);A(await p.locator('.bdg').count()>0);A.deepEqual(errs,[]);console.log('OK');await b.close()})().catch(e=>{console.error(e);process.exit(1)});
