@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chasse et pêche France</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>/*LEAFLET_CSS*/</style>
+<style>
+:root{--ink:#16241b;--soft:#54645a;--line:#d9e0d8;--moss:#e8eee4;--hunt:#c8430a;--fish:#0a62a3;--deep:#1f3a2a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#fff;color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+h1,h2,h3,.tabs button{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #f2b400;outline-offset:2px}
+header{background:var(--deep);color:#fff;padding:10px 12px;display:grid;gap:10px;position:relative;z-index:1100}
+h1{font-size:25px}
+.row{display:flex;gap:8px}
+#q{flex:1;height:44px;border:0;border-radius:6px;padding:0 12px;background:#fff;color:var(--ink)}
+.row button{height:44px;border:0;border-radius:6px;background:#f2b400;color:#16241b;font-weight:600;padding:0 14px}
+#hits{position:absolute;left:12px;right:12px;top:100%;background:#fff;color:var(--ink);border-radius:0 0 6px 6px;box-shadow:0 8px 20px #0004;overflow:hidden}
+#hits button{display:block;width:100%;min-height:46px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 12px}
+#map{z-index:1;background:var(--moss)}
+#sheet{max-height:50vh;overflow-y:auto;border-top:4px solid var(--deep);padding:14px 14px 22px;overscroll-behavior:contain}
+h2{font-size:29px}
+.sub{color:var(--soft);margin:2px 0 0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0;border:2px solid var(--deep);border-radius:6px;overflow:hidden}
+.tabs button{height:44px;border:0;background:#fff;font-size:19px;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--deep);color:#fff}
+.group{margin-top:18px}
+h3{font-size:21px;padding-bottom:5px;border-bottom:3px solid}
+.hunt h3{color:var(--hunt)}.fish h3{color:var(--fish)}
+.sp{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;width:100%;min-height:50px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:7px 0}
+.sp b{font-weight:600;font-size:17px}
+.sp span{color:var(--soft);font-size:15px;text-align:right}
+.sp small{grid-column:1/-1;font-size:15px;color:var(--soft)}
+.sp small:empty{display:none}
+.box{background:var(--moss);border-radius:6px;padding:11px 12px;margin-top:16px;font-size:15px}
+.box p{margin:0 0 7px}.box p:last-child{margin:0}
+a{color:var(--fish);font-weight:600}
+label{display:flex;align-items:center;gap:8px;font-size:15px}
+select{height:44px;border:1px solid #9aa79d;border-radius:6px;background:#fff;padding:0 8px;font-size:16px}
+@media(min-width:800px){body{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 420px}header{grid-column:1/-1;grid-template-columns:auto minmax(0,460px);align-items:center;justify-content:space-between}#sheet{max-height:none;border-top:0;border-left:4px solid var(--deep)}#hits{left:auto;width:460px}}
+</style></head><body>
+<header><h1>Chasse et pêche France</h1>
+<form class="row" id="f" role="search"><input id="q" type="search" autocomplete="off" placeholder="Chercher une commune" aria-label="Chercher une commune"><button type="button" id="me">Ma position</button></form>
+<div id="hits" aria-live="polite"></div></header>
+<div id="map" aria-label="Carte de France"></div>
+<main id="sheet"><h2 id="place">Touche un endroit sur la carte</h2>
+<p class="sub" id="sub">Tu verras le gibier et les poissons signalés autour.</p>
+<div class="tabs" id="tabs"><button data-m="all" aria-pressed="true">Les deux</button><button data-m="hunt" aria-pressed="false">Chasse</button><button data-m="fish" aria-pressed="false">Pêche</button></div>
+<label>Autour du point <select id="km"><option value="5">5 km</option><option value="8" selected>8 km</option><option value="15">15 km</option></select></label>
+<div id="out" aria-live="polite"></div>
+<div class="box"><p>Les listes viennent de signalements notés depuis 2015. Un animal affiché a été vu dans le coin, sa présence aujourd'hui n'est pas garantie. Un animal absent de la liste peut quand même être là.</p><p>Être dans la liste ne donne pas le droit de chasser ou de pêcher. Vérifie les dates, le territoire et ton permis avant de sortir.</p><p id="src"></p></div></main>
+<script>/*LEAFLET_JS*/</script>
+<script>/*APP_JS*/</script>
+</body></html>
