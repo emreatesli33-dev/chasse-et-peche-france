@@ -40,7 +40,7 @@
     "lignes": [
      ["Sanglier", "2026-08-15", "2026-09-12", "Battues selon l'unité de gestion ; affût ou approche."],
      ["Sanglier", "2026-09-13", "2027-01-03", "Tous modes de chasse."],
-     ["Sanglier", "2027-01-04", "2027-03-31", "En battue, selon l'unité de gestion."],
+     ["Sanglier", "2027-01-04", "2027-03-31", "En battue, selon l'unité de gestion. Tir de rencontre possible au petit gibier jusqu'au 20 février."],
      ["Sanglier", "2027-04-01", "2027-05-31", "Seulement pour protéger les semis, avec autorisation du préfet."],
      ["Chevreuil", "2026-09-13", "2027-02-28", "Plan de chasse. Affût, approche ou battue."],
      ["Cerf", "2026-10-01", "2027-02-28", "Plan de chasse. Affût ou approche ; battue à partir du 17 octobre."],
@@ -80,7 +80,7 @@
      ["Renard", "2026-06-01", "2026-09-12", "Dans les mêmes conditions que le sanglier."],
      ["Renard", "2026-09-13", "2027-02-28", ""]
     ],
-    "regles": ["Bécasse : 2 par jour pour un chasseur seul, 6 par semaine, 30 par saison."],
+    "regles": ["Bécasse : 2 par jour pour un chasseur seul, 3 par jour pour un groupe, 6 par semaine, 30 par saison.", "Neige : chasse interdite, sauf plan de chasse, sanglier, renard, pigeon ramier et gibier d'eau."],
     "sources": [
      ["Arrêté préfectoral 32-2026-05-29-00006", "https://www.chasse-nature-occitanie.fr/gers/documents/32-2026-05-29-00006-AP-ouvertu.pdf"]
     ],
@@ -774,6 +774,82 @@
     "regles": ["Heures : de 9 h à 17 h jusqu'au 31 janvier, de 9 h à 18 h ensuite. Exceptions : affût et approche du grand gibier, renard, ragondin, lapin, pigeons et grives à l'affût, gibier d'eau.", "Neige : chasse interdite, sauf gibier d'eau, plan de chasse, sanglier, lapin, renard, ragondin et pigeon ramier."],
     "sources": [
      ["Arrêté préfectoral PN-2026-55 du 13 mai 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-02.pdf"]
+    ],
+    "verifie": "2026-12-30"
+   },
+   "72": {
+    "nom": "Sarthe",
+    "general": ["2026-09-27", "2027-02-28", "à partir de 9 h"],
+    "lignes": [
+     ["Sanglier", "2026-07-01", "2026-07-31", "Affût ou approche, avec autorisation du préfet. Déclaration sous 48 h."],
+     ["Sanglier", "2026-08-01", "2026-08-14", "Battue, affût ou approche, avec autorisation du préfet. Déclaration sous 48 h."],
+     ["Sanglier", "2026-08-15", "2027-03-31", "Battue, affût ou approche. Plan de gestion. Déclaration sous 48 h."],
+     ["Sanglier", "2027-04-01", "2027-05-31", "Affût ou approche. Seulement pour protéger les semis, avec autorisation du préfet. Déclaration sous 48 h."],
+     ["Sanglier", "2027-06-01", "2027-06-30", "Affût ou approche, avec autorisation du préfet. Déclaration sous 48 h."],
+     ["Chevreuil, Daim", "2026-07-01", "2026-09-26", "Plan de chasse. Affût ou approche, avec autorisation du préfet."],
+     ["Chevreuil, Daim", "2026-09-27", "2027-02-28", "Plan de chasse."],
+     ["Chevreuil, Daim", "2027-06-01", "2027-06-30", "Plan de chasse. Affût ou approche, avec autorisation du préfet."],
+     ["Cerf", "2026-09-01", "2026-09-26", "Plan de chasse. Mâles seulement, affût ou approche."],
+     ["Cerf", "2026-09-27", "2027-02-28", "Plan de chasse."],
+     ["Lièvre", "2026-09-27", "2026-12-14", "Plan de gestion."],
+     ["Perdrix rouge, Perdrix grise", "2026-09-27", "2026-12-14", "Sauf chasses commerciales, pour la perdrix rouge."],
+     ["Faisan", "2026-09-27", "2027-01-15", "Plan de gestion dans certaines communes. Exception : chasses commerciales."],
+     ["Lapin de garenne", "2026-09-27", "2027-02-28", "Furet autorisé."],
+     ["Renard", "2026-07-01", "2026-09-26", "Seulement avec une autorisation chevreuil ou sanglier."],
+     ["Renard", "2026-09-27", "2027-02-28", ""],
+     ["Renard", "2027-06-01", "2027-06-30", "Seulement avec une autorisation chevreuil ou sanglier."],
+     ["Bécasse des bois", "2026-09-27", "2027-02-20", "3 par jour, 30 par saison."]
+    ],
+    "regles": ["Heures : à partir de 9 h pendant la chasse générale. Exceptions : plan de chasse et animaux classés nuisibles.", "Neige : chasse interdite, sauf plan de chasse, sanglier, renard, ragondin, pigeon ramier, et gibier d'eau au-dessus de l'eau."],
+    "sources": [
+     ["Arrêté préfectoral du 9 juin 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-72.pdf"]
+    ],
+    "verifie": "2026-12-30"
+   },
+   "64": {
+    "nom": "Pyrénées-Atlantiques",
+    "general": ["2026-09-13", "2027-02-28"],
+    "lignes": [
+     ["Sanglier", "2026-09-13", "2027-02-28", "Plan de gestion. En montagne, chasse en groupe : mercredi, samedi, dimanche et jours fériés seulement."],
+     ["Sanglier", "2027-03-01", "2027-03-31", "Seulement en cas de dégâts. En montagne : après avis d'un groupe de travail."],
+     ["Sanglier", "2027-04-01", "2027-05-31", "En plaine seulement. Seulement pour protéger les semis, avec autorisation du préfet."],
+     ["Chevreuil, Cerf", "2026-09-13", "2027-02-28", "Plan de chasse. En montagne, chasse en groupe : mercredi, samedi, dimanche et jours fériés seulement."],
+     ["Isard", "2026-09-13", "2026-11-15", "En montagne. Plan de chasse. Mercredi, samedi, dimanche et jours fériés. Chiens et chasse en groupe interdits. Autres dates dans les massifs du Jaoût et de l'Estibette : voir l'arrêté."],
+     ["Mouflon", "2026-09-13", "2027-02-28", "En montagne. Plan de chasse. Mercredi, samedi, dimanche et jours fériés. Chiens et chasse en groupe interdits."],
+     ["Lièvre", "2026-10-18", "2027-01-17", "En plaine. Plan de gestion. Mercredi, samedi, dimanche et jours fériés."],
+     ["Lièvre", "2026-10-04", "2026-12-27", "En montagne. Plan de gestion. Mercredi, samedi, dimanche et jours fériés."],
+     ["Faisan, Perdrix rouge, Lapin de garenne", "2026-09-13", "2026-12-25", "Mercredi, samedi, dimanche et jours fériés."],
+     ["Perdrix grise", "2026-09-13", "2026-12-25", "En plaine. Mercredi, samedi, dimanche et jours fériés."],
+     ["Perdrix grise", "2026-09-30", "2026-11-01", "En montagne. Mercredi, samedi et dimanche. Nombre limité et carnet obligatoire."],
+     ["Renard", "2026-09-13", "2027-02-28", ""],
+     ["Bécasse des bois", "2026-09-13", "2027-02-20", "Depuis le 1er décembre : interdit le mardi et le vendredi, sauf jours fériés. Nombre par jour : voir la fédération."]
+    ],
+    "regles": ["Deux arrêtés : un pour la montagne, un pour la plaine. La carte de la montagne est dans l'arrêté.", "Avant le 13 septembre : règles à part, voir la préfecture.", "Grand gibier : à déclarer sous 48 h à la fédération.", "Ours : si vous en voyez un, arrêtez la chasse et prévenez les autres. Trois zones sont fermées à Borce et à Laruns.", "Neige : chasse interdite, sauf gibier d'eau, cerf, chevreuil, sanglier, renard, isard, mouflon, et pigeon ramier à poste fixe."],
+    "sources": [
+     ["Arrêtés 64-2026-05-11-00005 (montagne) et 64-2026-05-11-00007 (plaine)", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-64.pdf"]
+    ],
+    "verifie": "2026-12-30"
+   },
+   "37": {
+    "nom": "Indre-et-Loire",
+    "general": ["2026-09-20", "2027-02-28", "à partir de 9 h"],
+    "lignes": [
+     ["Sanglier", "2026-06-01", "2026-08-14", "Affût ou approche ; battue à partir du 1er juillet. Avec un plan de chasse ou de gestion, ou l'autorisation du préfet. Marquage obligatoire."],
+     ["Sanglier", "2026-08-15", "2027-03-31", "Battue, affût ou approche. Marquage obligatoire et déclaration sous 72 h."],
+     ["Sanglier", "2027-04-01", "2027-05-31", "Affût ou approche. Seulement pour protéger les semis et les cultures, avec un plan de chasse ou de gestion, ou l'autorisation du préfet."],
+     ["Chevreuil, Daim", "2026-06-01", "2026-09-19", "Plan de chasse. Affût ou approche."],
+     ["Chevreuil, Daim", "2026-09-20", "2027-02-28", "Plan de chasse."],
+     ["Cerf", "2026-09-01", "2026-09-19", "Plan de chasse. Affût ou approche."],
+     ["Cerf", "2026-09-20", "2027-02-28", "Plan de chasse."],
+     ["Lièvre", "2026-10-04", "2026-12-14", "Plan de chasse."],
+     ["Perdrix rouge, Perdrix grise", "2026-09-20", "2026-12-14", ""],
+     ["Faisan", "2026-09-20", "2027-01-11", "Jusqu'au 3 octobre : seulement les oiseaux lâchés et marqués. Faisans sauvages : bracelet obligatoire. Tir de la poule interdit dans quelques communes autour de Bourgueil."],
+     ["Renard", "2026-09-20", "2027-02-28", "Avant le 20 septembre : seulement avec une autorisation chevreuil ou sanglier."],
+     ["Lapin de garenne", "2026-09-20", "2027-02-28", "Furet autorisé."]
+    ],
+    "regles": ["Heures : à partir de 9 h pour le petit gibier et les battues. Affût et approche du grand gibier et du renard : dès une heure avant le lever du soleil.", "Bécasse : 2 par jour, 3 par semaine, 30 par an. À noter tout de suite.", "Neige : chasse interdite, sauf plan de chasse, sanglier, renard, ragondin, pigeon ramier, et gibier d'eau au-dessus de l'eau.", "Timbre grand gibier obligatoire pour cerf, daim, mouflon, chevreuil et sanglier."],
+    "sources": [
+     ["Arrêté préfectoral du 29 mai 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-37.pdf"]
     ],
     "verifie": "2026-12-30"
    }
