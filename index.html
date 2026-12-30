@@ -669,11 +669,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 </style>
 <style>
-:root{--ink:#14211a;--soft:#4b5a51;--deep:#1f3a2a;--moss:#e9eee5;--sun:#f5b700;--mode:#b83c08;--ease:cubic-bezier(.22,1,.36,1);--safe:env(safe-area-inset-bottom,0px)}
-body.fish{--mode:#075a96}
+:root{--ink:#14211a;--soft:#4b5a51;--deep:#1f3a2a;--moss:#e9eee5;--bg:#fff;--line:#a9b5ac;--link:#075a96;--acc:#b83c08;--sun:#f5b700;--mode:#b83c08;--edge:0 solid;--z:1;--ease:cubic-bezier(.22,1,.36,1);--safe:env(safe-area-inset-bottom,0px)}
+body.fish{--mode:#075a96;--acc:#075a96}
+body.night{color-scheme:dark;--ink:#f0f4ec;--soft:#b9c6bc;--moss:#22342a;--bg:#121d17;--line:#5d7165;--link:#8ecbff;--acc:#ffa26b}body.night.fish{--acc:#8ecbff;--moss:#1d3140;--bg:#101a22}
+body.bright{--ink:#000;--soft:#000;--deep:#000;--moss:#fff;--line:#000;--link:#003a75;--acc:#8a2600;--edge:3px solid #000}body.bright.fish{--acc:#003a75}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{background:var(--moss);color:var(--ink);font:500 18px/1.4 Barlow,system-ui,sans-serif}
+body{background:var(--moss);color:var(--ink);font:500 19px/1.42 Barlow,system-ui,sans-serif}
 h1,h2,h3,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
 button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-action:manipulation}
 button:active{transform:scale(.97)}
@@ -681,93 +683,108 @@ button:active{transform:scale(.97)}
 #map{position:fixed;inset:0;z-index:0;background:var(--moss)}
 .leaflet-bottom{display:none}
 #top{position:fixed;z-index:20;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));max-width:560px;margin:auto}
-#q{width:100%;height:60px;border:0;border-radius:16px;padding:0 20px;background:#fff;box-shadow:0 3px 14px #0004;font-size:20px}
+#q{width:100%;height:60px;border:0;border-radius:16px;padding:0 20px;background:var(--bg);box-shadow:0 3px 14px #0004;font-size:20px}
 #q::placeholder{color:var(--soft)}
-#hits{background:#fff;border-radius:16px;margin-top:8px;box-shadow:0 8px 24px #0005;overflow:hidden}
+#hits{background:var(--bg);border-radius:16px;margin-top:8px;box-shadow:0 8px 24px #0005;overflow:hidden}
 #hits:empty{display:none}
-#hits button{display:block;width:100%;min-height:62px;text-align:left;background:none;padding:10px 20px;font-size:20px;border-bottom:1px solid #dde3da}
+#hits button{display:block;width:100%;min-height:62px;text-align:left;background:none;padding:10px 20px;font-size:20px;border-bottom:1px solid var(--moss)}
 #hits p{margin:0;padding:16px 20px}
-#tools{position:fixed;z-index:10;right:12px;top:calc(86px + env(safe-area-inset-top,0px));display:grid;gap:10px;justify-items:end}
-#tools button{width:60px;height:56px;border-radius:14px;background:#fff;box-shadow:0 2px 10px #0004;font-weight:600;font-size:16px;line-height:1.1;padding:0}
+#tools{position:fixed;z-index:10;right:12px;top:calc(86px + env(safe-area-inset-top,0px));display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;left:12px;pointer-events:none}#tools button{pointer-events:auto}
+#tools button{width:52px;height:58px;border-radius:16px;border:var(--edge);background:var(--bg);box-shadow:0 2px 10px #0004;font-weight:600;font-size:16px;line-height:1.1;padding:0}#tools #view{width:66px;font-size:18px}
 #tools .z{font-size:32px;line-height:1}
-#tools #loc{display:flex;align-items:center;gap:8px;width:auto;padding:0 18px 0 14px;background:var(--sun);font-size:19px}
-#sheet{position:fixed;z-index:30;left:0;right:0;bottom:0;height:calc(100dvh - 84px);max-width:640px;margin:auto;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -4px 24px #0004;display:grid;grid-template-rows:auto minmax(0,1fr);transform:translateY(var(--y,60%));transition:transform .42s var(--ease);will-change:transform}
+#tools #loc{display:flex;align-items:center;gap:8px;width:auto;padding:0 14px 0 10px;margin-right:auto;background:var(--sun);color:#14211a;font-size:18px}
+#sheet{position:fixed;z-index:30;left:0;right:0;bottom:0;height:calc(100dvh - 84px);max-width:640px;margin:auto;background:var(--bg);border-radius:24px 24px 0 0;box-shadow:0 -4px 24px #0004;display:grid;grid-template-rows:auto minmax(0,1fr);transform:translateY(var(--y,60%));transition:transform .42s var(--ease);will-change:transform}
 #sheet.drag{transition:none}
 #grip{touch-action:none;cursor:grab;padding:0 16px 12px;user-select:none;-webkit-user-select:none}
 #bar{display:block;width:100%;height:30px;background:none;position:relative}
-#bar::after{content:"";position:absolute;left:50%;top:11px;width:64px;height:7px;margin-left:-32px;border-radius:4px;background:#a9b5ac}
+#bar::after{content:"";position:absolute;left:50%;top:11px;width:64px;height:7px;margin-left:-32px;border-radius:4px;background:var(--line)}
 h2{font-size:32px}
-#sub{margin:3px 0 12px;color:var(--soft)}
+#sub{margin:4px 0 12px;color:var(--soft);line-height:1.25}#sub b{display:block;color:var(--ink);font-size:22px;font-weight:600}
 #modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #modes button{height:62px;border-radius:16px;background:var(--moss);color:var(--ink);font-size:27px}
 #modes [aria-pressed=true]{background:var(--mode);color:#fff}
-#list{overflow-y:auto;overscroll-behavior:contain;padding:4px 16px calc(24px + var(--pad,0px) + var(--safe))}
-.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;border-radius:16px;background:var(--sun);font-size:21px;font-weight:600;padding:10px 16px;margin-top:14px;text-align:center;text-decoration:none;color:var(--ink)}
-.go.alt{background:var(--moss)}
-h3{font-size:25px;margin:22px 0 10px;color:var(--mode)}
+#list{overflow-y:auto;overscroll-behavior:contain;padding:4px 16px calc(24px + var(--pad,0px) + var(--nav,84px))}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;border-radius:16px;background:var(--sun);font-size:21px;font-weight:600;padding:10px 16px;margin-top:14px;text-align:center;text-decoration:none;color:#14211a;border:var(--edge)}
+.go.alt{background:var(--moss);color:var(--ink)}
+h3{font-size:25px;margin:26px 0 10px;color:var(--acc)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .card{position:relative;aspect-ratio:1/1.02;border-radius:18px;overflow:hidden;padding:0;background:var(--deep);text-align:left}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
 .card img.ok{opacity:1}
 .card b{position:absolute;inset:auto 0 0;padding:34px 12px 10px;color:#fff;font:700 25px/1.02 "Barlow Condensed","Arial Narrow",sans-serif;background:linear-gradient(#0000,#000c)}
-.fish .card{aspect-ratio:3/2}.fish .card:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:2/1}.card.top img{object-position:50% 0}
+.card span.nx{display:block;font:600 17px/1.15 Barlow,system-ui,sans-serif;margin-top:4px}
+.fish .card{aspect-ratio:1/.9}.card.wide,.card:last-child:nth-child(even):not(.wide){grid-column:1/-1;aspect-ratio:4/3}.card:last-child:nth-child(even):not(.wide){aspect-ratio:2/1}.fish .card.wide{aspect-ratio:16/10}.card.wide b{font-size:38px;padding:70px 16px 14px}.card.wide .bdg{left:12px;top:12px;font-size:19px;padding:5px 13px}.card.wide .nx{font-size:20px}.card.top img{object-position:50% 0}
 .wait{aspect-ratio:1/1.02;border-radius:18px;background:var(--moss);animation:w 1s infinite alternate}@keyframes w{to{opacity:.45}}
-.note{background:var(--moss);border-radius:16px;padding:14px 16px;margin:18px 0 0}
-dialog{border:0;padding:0;margin:0 auto;width:100%;max-width:640px;height:100dvh;max-height:none;background:#fff;color:inherit;overflow-y:auto;overscroll-behavior:contain}
-dialog[open]{animation:up .36s var(--ease)}@keyframes up{from{transform:translateY(60%);opacity:.3}}
+.note{border:var(--edge);background:var(--moss);border-radius:16px;padding:14px 16px;margin:18px 0 0}
+dialog{border:0;padding:0;margin:0 auto;width:100%;max-width:640px;height:100dvh;max-height:none;background:var(--bg);color:inherit;overflow-y:auto;overscroll-behavior:contain}
+dialog{transform:translateY(30%);opacity:0;transition:transform .32s var(--ease),opacity .2s,overlay .32s allow-discrete,display .32s allow-discrete}dialog[open]{transform:none;opacity:1}@starting-style{dialog[open]{transform:translateY(40%);opacity:0}}dialog:not([open]){pointer-events:none}dialog.vt{transition:none}
 dialog::backdrop{background:#0008}
-#photo{position:relative;height:46vh;background:var(--deep)}
+#photo{position:relative;height:54vh;min-height:260px;background:var(--deep);overflow:hidden}#photo h2{position:absolute;inset:auto 0 0;padding:90px 18px 16px;color:#fff;font-size:50px;background:linear-gradient(#0000,#000d)}#photo:not(:has(img)){height:auto;min-height:0}
+.ans{display:flex;gap:14px;align-items:center;padding:16px 18px;color:#fff;background:#5a3a30;font:700 30px/1.08 "Barlow Condensed","Arial Narrow",sans-serif}.ans svg{flex:none}.ans.on{background:#1a6e35}.ans small{display:block;font:600 19px/1.25 Barlow,system-ui,sans-serif;margin-top:3px}
+::view-transition-group(ph){animation-duration:.38s;animation-timing-function:var(--ease)}::view-transition-old(ph),::view-transition-new(ph){height:100%;width:100%;object-fit:cover}::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
 #photo img{width:100%;height:100%;object-fit:cover;display:block}
-.in{padding:20px 18px calc(110px + var(--safe))}
+.in{zoom:var(--z);padding:20px 18px calc(110px + var(--safe))}
 .in h2{font-size:42px}.in p{margin:12px 0}
-.big{font-size:28px;color:var(--mode)}
-.small{font-size:16px;color:var(--soft)}
-.in a:not(.go),#list a:not(.go){color:#075a96;font-weight:600}
+.big{font-size:28px;color:var(--acc)}
+.small{font-size:17px;color:var(--soft)}
+.in a:not(.go),#list a:not(.go){color:var(--link);font-weight:600}
 .back{position:sticky;bottom:calc(14px + var(--safe));display:block;margin:-96px 16px 0;width:calc(100% - 32px);height:66px;border-radius:16px;background:var(--deep);color:#fff;font-size:23px;font-weight:600;box-shadow:0 4px 16px #0005}
-.pin{width:26px!important;height:26px!important;margin:-13px 0 0 -13px!important;border-radius:50%;background:var(--mode);border:5px solid #fff;box-shadow:0 2px 8px #0008}
+.night #modes [aria-pressed=false]{color:var(--soft)}.night .back{background:#2c6645}.pin{width:26px!important;height:26px!important;margin:-13px 0 0 -13px!important;border-radius:50%;background:var(--mode);border:5px solid #fff;box-shadow:0 2px 8px #0008}
 .coin{width:24px!important;height:24px!important;margin:-12px 0 0 -12px!important;border-radius:6px;transform-origin:center;background:var(--sun);border:4px solid var(--deep);box-shadow:0 2px 8px #0008}
 #brand{display:flex;align-items:center;gap:14px;margin:18px 0 0;font:700 27px "Barlow Condensed","Arial Narrow",sans-serif;color:var(--deep)}#brand img{border-radius:12px}
-.flag{width:fit-content;background:#fff;border:2px solid var(--soft);border-radius:10px;padding:3px 10px;margin:4px 0;font-weight:600}.flag.on{background:#1d6b35;border-color:#1d6b35;color:#fff}.row.note{border:0;padding:14px 16px}ul.rule{padding-left:34px}.row .small{color:var(--ink);font-size:18px}
-#tip{position:fixed;z-index:9;left:12px;right:84px;top:calc(152px + env(safe-area-inset-top,0px));max-width:480px;background:#fff;border-radius:14px;box-shadow:0 2px 10px #0004;padding:12px 14px}
-#tip[hidden],.go[hidden]{display:none}#tip p{margin:0 0 8px;font-size:16px;line-height:1.3}#tip button{width:100%;min-height:56px;border-radius:12px;background:var(--moss);font-weight:600}
-.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;border-radius:16px;background:var(--moss);font-size:21px;font-weight:600;text-align:left;padding:12px 16px;margin-top:10px}
-.opt i{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);background:#fff}.opt.sq i{border-radius:8px}.opt[aria-pressed=true]{background:var(--deep);color:#fff}.opt[aria-pressed=true] i{border-color:#fff;background:var(--sun)}
-.cad{mix-blend-mode:multiply}
-#wx{display:block;width:100%;min-height:64px;text-align:left;border-radius:16px;background:var(--moss);padding:12px 16px;margin-top:14px}#wx b{display:block;font-size:21px;font-weight:600}
+.flag{width:fit-content;background:var(--bg);border:2px solid var(--soft);border-radius:10px;padding:3px 10px;margin:4px 0;font-weight:600}.flag.on{background:#1d6b35;border-color:#1d6b35;color:#fff}.row.note{border:0;padding:14px 16px}ul.rule{padding-left:34px}.row .small{color:var(--ink);font-size:18px}
+#tip{position:fixed;z-index:9;left:12px;right:12px;top:calc(156px + env(safe-area-inset-top,0px));max-width:480px;background:var(--bg);border-radius:14px;box-shadow:0 2px 10px #0004;padding:12px 14px}
+#tip[hidden],.go[hidden]{display:none}#tip p{margin:0 0 8px;font-size:16px;line-height:1.3}#tip button{width:100%;min-height:56px;border-radius:12px;background:var(--moss);border:var(--edge);font-weight:600}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;border-radius:16px;background:var(--moss);font-size:21px;font-weight:600;text-align:left;padding:12px 16px;margin-top:10px;border:var(--edge)}
+.opt i{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);background:var(--bg)}.opt.sq i{border-radius:8px}.opt[aria-pressed=true]{background:#1f5a38;color:#fff}.opt[aria-pressed=true] i{border-color:#fff;background:var(--sun)}
+.cad{mix-blend-mode:multiply}.night .plan{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88)}.night .cad{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+#wx{text-align:left;border-radius:18px;border:var(--edge);background:var(--moss);padding:12px 14px;line-height:1.2}#wx b{display:block;font-size:21px;font-weight:600;margin-bottom:4px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:4px}.duo .day{margin:0;border-radius:18px;padding:12px 14px;text-align:left;line-height:1.2}.duo .day b{display:block;font:700 26px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}.duo .lf{color:var(--sun);font-weight:600}
 .row{border-bottom:2px solid var(--moss);padding:14px 0}.row b{display:block;font-size:21px;font-weight:600}.row span{display:block}
-.two{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:10px}.two .go{margin:0;justify-content:flex-start;text-align:left}.two .del{padding:10px 14px;font-size:18px;background:#fff;border:2px solid #a9b5ac}
-#nm{width:100%;height:60px;border:2px solid var(--soft);border-radius:16px;padding:0 16px;font-size:20px;background:#fff}
+.two{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:10px}.two .go{margin:0;justify-content:flex-start;text-align:left}.two .del{padding:10px 14px;font-size:18px;background:var(--bg);border:2px solid var(--line)}
+#nm{width:100%;height:60px;border:2px solid var(--soft);border-radius:16px;padding:0 16px;font-size:20px;background:var(--bg)}
 .sun{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sun p{background:var(--moss);border-radius:16px;padding:12px 14px;margin:0}.sun b{display:block;font-size:26px;font-weight:600}
 @media(min-width:900px){#tip{left:472px;right:auto;top:16px}}
 ul{padding-left:20px}li{margin:6px 0}
-@media(min-width:900px){#sheet{left:16px;right:auto;width:440px;margin:0}#top{left:16px;right:auto;width:440px;margin:0}.leaflet-bottom{display:block}}
+@media(min-width:900px){#sheet,#nav{left:16px;right:auto;width:440px;margin:0}#top{left:16px;right:auto;width:440px;margin:0}.leaflet-bottom{display:block}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* barre du bas : trois gros boutons, toujours là */
+#nav{position:fixed;z-index:35;left:0;right:0;bottom:0;max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-top:2px solid var(--moss);padding:6px 8px calc(6px + var(--safe))}
+.bright #nav{border-top:3px solid #000}
+#nav button{width:100%;display:grid;justify-items:center;gap:3px;min-height:64px;align-content:center;background:none;font-weight:600;font-size:18px;line-height:1.1;border-radius:14px}#nav svg{color:var(--acc)}#nav button:active{background:var(--moss)}
+/* premier écran */
+#hello{position:fixed;inset:0;z-index:40;background:#1f3a2a;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;overflow:auto}#hello[hidden]{display:none}
+#hello>img{position:fixed;inset:0;width:100%;height:68%;object-fit:cover;opacity:0;transition:opacity 1.2s}#hello>img.ok{opacity:1}#hello>img.ok+img.ok{animation:sw 12s ease-in-out infinite}@keyframes sw{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+#hello div{position:relative;padding:150px 20px calc(24px + var(--safe));background:linear-gradient(#0000,#0b1a11d9 30%,#0b1a11 48%);width:100%}#hello div>*{max-width:520px;margin-inline:auto}
+#hello h1{font-size:clamp(46px,14.5vw,72px);line-height:.95}#hello p{font-size:21px;line-height:1.35;margin:14px auto 20px}#hello .go{min-height:72px;font-size:24px}#hello .go.alt{background:#ffffff24;color:#fff;border:2px solid #fff}
+#list,#grip{zoom:var(--z)}
 /* la journée */
-.day{background:var(--deep);color:#fff;border-radius:22px;padding:16px 16px 14px;margin-top:4px}.fish .day{background:#0b3b5e}
+.day{background:#1f3a2a;color:#fff;border-radius:22px;padding:16px 16px 14px;margin-top:4px}.fish .day{background:#0b3b5e}.bright .day{background:#000}
 .day p{margin:0}.day .ttl{font-weight:600}.hrs{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}.hrs b{font:700 32px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}.hrs span{color:var(--sun);font-weight:600}
 .day svg{display:block;width:100%;margin:2px 0 4px;overflow:visible}.day path{fill:none;stroke-linecap:round}.day .nx{stroke:#ffffff40;stroke-width:3}.day .lx{stroke:var(--sun);stroke-width:7}.day .hz{stroke:#ffffff55;stroke-width:1.5;stroke-dasharray:2 7}.day .su{fill:#fff;stroke:var(--sun);stroke-width:4}.day .mo{fill:#c9d4e6;stroke:var(--deep);stroke-width:3}
-.day .sml{font-size:15px;line-height:1.35;color:#ffffffc4}
-.day #wx{background:#ffffff1c;color:#fff;margin-top:12px;border-radius:14px}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.tile{display:grid;justify-items:center;align-content:center;gap:6px;min-height:88px;border-radius:18px;background:var(--moss);font-weight:600;font-size:17px;line-height:1.1;padding:8px 4px}.tile svg{color:var(--mode)}.fish .tile{background:#e6eff6}
-.bdg{position:absolute;left:8px;top:8px;border-radius:8px;padding:3px 9px;font-size:15px;font-weight:600;line-height:1.3;background:#fff;color:#4b3a34}.bdg.on{background:#1d7a3a;color:#fff}
-.card:not(:has(.bdg.on)):has(.bdg) img{filter:grayscale(.75) brightness(.85)}
-#modes{position:relative;gap:0;background:var(--moss);border-radius:16px}#modes button{background:none!important;position:relative;transition:color .25s}#modes::before{content:"";position:absolute;inset:0 50% 0 0;border-radius:16px;background:var(--mode);transition:transform .34s var(--ease),background .3s}.fish #modes::before{transform:translateX(100%)}
+.day .sml{font-size:16px;line-height:1.35;color:#ffffffd9}
+
+.bdg{position:absolute;left:8px;top:8px;border-radius:10px;padding:4px 10px;font-size:17px;font-weight:600;line-height:1.3;background:#fff;color:#4b3a34}.bdg.on{background:#1d7a3a;color:#fff}
+.card:not(:has(.bdg.on)):has(.bdg) img{filter:grayscale(.8) brightness(.72)}
+#modes{position:relative;gap:0;border:var(--edge);background:var(--moss);border-radius:16px}#modes button{background:none!important;position:relative;transition:color .25s}#modes::before{content:"";position:absolute;inset:0 50% 0 0;border-radius:16px;background:var(--mode);transition:transform .34s var(--ease),background .3s}.fish #modes::before{transform:translateX(100%)}
 #out.in2>*{animation:i2 .34s var(--ease) both}@keyframes i2{from{transform:translateX(14px);opacity:0}}
-.fld{display:block;font-weight:600;margin-top:16px}.fld[hidden]{display:none}.txt{display:block;width:100%;height:60px;border:2px solid #a9b5ac;border-radius:16px;padding:0 14px;margin-top:6px;font-size:20px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+.fld{display:block;font-weight:600;margin-top:16px}.fld[hidden]{display:none}.txt{display:block;width:100%;height:60px;border:2px solid var(--line);border-radius:16px;padding:0 14px;margin-top:6px;font-size:20px;background:var(--bg);color:var(--ink);-webkit-appearance:none;appearance:none}
 .stp{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;margin-top:6px;background:var(--moss);border-radius:16px}.stp button{height:60px;font-size:32px;background:none}.stp b{text-align:center;font-size:28px}
-.lg,.wat{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.lg button{background:#fff;border:2px solid #a9b5ac;border-radius:12px;min-height:48px;padding:0 12px;font-size:16px}
-.wat svg{width:120px;height:44px}.wat polyline{fill:none;stroke:#075a96;stroke-width:3.500;stroke-linecap:round;stroke-linejoin:round}.trd{font-weight:600}.trd.up{color:#b83c08}.trd.dn{color:#075a96}
+.lg,.wat{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.lg button{background:var(--bg);border:2px solid var(--line);border-radius:12px;min-height:48px;padding:0 12px;font-size:16px}
+.wat svg{width:120px;height:44px}.wat polyline{fill:none;stroke:var(--link);stroke-width:3.500;stroke-linecap:round;stroke-linejoin:round}.trd{font-weight:600}.trd.up{color:var(--acc)}.trd.dn{color:var(--link)}
 </style></head><body>
 <div id="map" aria-label="Carte de France"></div>
 <form id="top" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Nom de la commune" aria-label="Nom de la commune"><div id="hits" aria-live="polite"></div></form>
 <div id="tools"><button id="view">Carte</button><button class="z" id="plus" aria-label="Zoomer">+</button><button class="z" id="less" aria-label="Dézoomer">−</button></div>
 <div id="tip" hidden><p></p><button>Enlever</button></div>
 <main id="sheet"><div id="grip"><button id="bar" aria-label="Agrandir ou réduire la liste"></button>
-<h2 id="place">Où allez-vous ?</h2><p id="sub">Touchez la carte, ou utilisez votre position.</p>
+<h2 id="place">Où allez-vous ?</h2><p id="sub">Touchez la carte, ou cherchez une commune en haut.</p>
 <div id="modes"><button class="big" data-m="hunt" aria-pressed="true">Chasse</button><button class="big" data-m="fish" aria-pressed="false">Pêche</button></div></div>
-<div id="list"><button class="go" id="me">Se localiser</button><button class="go alt" id="mine" hidden>Mes coins</button><div id="out" aria-live="polite"><p id="brand"><img src="icone-192.png" alt="" width="56" height="56">Chasse &amp; Pêche près de chez toi</p></div>
+<div id="list"><div id="out" aria-live="polite"></div>
 <p class="note">Ces animaux ont été vus dans le coin depuis 2015. Leur présence aujourd'hui n'est pas garantie. Vérifiez toujours les dates, le territoire et votre permis.</p>
 <button class="go alt" id="info">Sources et photos</button></div></main>
+<nav id="nav" aria-label="Mes pages"></nav>
+<section id="hello" hidden><div><h1>Chasse &amp; Pêche près de chez toi</h1><p>Le gibier et les poissons autour de vous, et ce qui est ouvert aujourd'hui.</p><button class="go" id="me">Se localiser</button><button class="go alt" id="find">Chercher une commune</button><button class="go alt" id="mine" hidden>Mes coins</button></div></section>
 <dialog id="dlg" aria-labelledby="dt"><div id="body"></div><button class="back" id="back">Retour</button></dialog>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -802,8 +819,8 @@ const get=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(25000)});i
 // --- carte
 const map=L.map('map',{zoomControl:false,minZoom:5,attributionControl:false}).setView([46.2,2.4],5);
 const ign=(l,f,o={})=>L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+l+'&STYLE='+encodeURIComponent(o.style||'normal')+'&FORMAT='+f+'&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{maxZoom:18,...o});
-const plan=ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','image/png').addTo(map),air=ign('ORTHOIMAGERY.ORTHOPHOTOS','image/jpeg'),
-  cad=ign('CADASTRALPARCELS.PARCELLAIRE_EXPRESS','image/png',{style:'PCI vecteur',minZoom:13,zIndex:3}),wood=ign('FORETS.PUBLIQUES','image/png',{style:'FORETS PUBLIQUES ONF',maxNativeZoom:16,minZoom:6,zIndex:2,opacity:.6});
+const plan=ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','image/png',{className:'plan'}).addTo(map),air=ign('ORTHOIMAGERY.ORTHOPHOTOS','image/jpeg'),
+  cad=ign('CADASTRALPARCELS.PARCELLAIRE_EXPRESS','image/png',{className:'cad',style:'PCI vecteur',minZoom:13,zIndex:3}),wood=ign('FORETS.PUBLIQUES','image/png',{style:'FORETS PUBLIQUES ONF',maxNativeZoom:16,minZoom:6,zIndex:2,opacity:.6});
 const TIP={cad:'Limites de terrain (cadastre). Elles ne disent pas qui a le droit de chasse : demandez à la mairie ou à la société de chasse.',wood:'En couleur : les forêts publiques. Il faut quand même un droit de chasse pour y chasser.'};
 function tip(){const c=map.hasLayer(cad),w=map.hasLayer(wood),t=$('tip');t.hidden=!c&&!w;
   t.firstChild.textContent=(c&&w?TIP.cad+' En couleur : les forêts publiques.':c?TIP.cad:TIP.wood)+(c&&map.getZoom()<13?' Zoomez pour les voir.':'')}
@@ -819,7 +836,7 @@ $('view').onclick=()=>{
 $('plus').onclick=()=>map.zoomIn();$('less').onclick=()=>map.zoomOut();
 
 // --- panneau qui glisse : 0 = grand, 1 = moitié, 2 = petit
-const sheet=$('sheet'),stops=()=>{const h=sheet.offsetHeight;return [0,h-Math.max(330,innerHeight*.52),h-$('grip').offsetHeight-10]};
+const sheet=$('sheet'),stops=()=>{const h=sheet.offsetHeight,n=$('nav').offsetHeight;sheet.style.setProperty('--nav',n+'px');return [0,h-Math.max(400,innerHeight*.64),h-$('grip').getBoundingClientRect().height-n]};
 let at=1,y=0;
 const snap=n=>{at=n;y=Math.max(0,stops()[n]);sheet.style.setProperty('--y',y+'px');$('list').style.setProperty('--pad',y+'px')};
 let d=null;const grip=$('grip');
@@ -840,15 +857,15 @@ const params=o=>{const p=new URLSearchParams({geoDistance:pt.lat.toFixed(4)+','+
 // « Sus scrofa » doit trouver « Sus scrofa Linnaeus » mais pas « Sus scrofaX »
 const count=(facets,names)=>facets.reduce((n,c)=>n+(names.some(s=>c.name===s||c.name.startsWith(s+' '))?c.count:0),0);
 function show(){ // cadre la zone dans la partie visible, au-dessus du panneau
-  const wide=innerWidth>=900;map.flyToBounds(ring.getBounds(),{duration:.7,paddingTopLeft:[wide?470:20,90],paddingBottomRight:[20,wide?20:sheet.offsetHeight-stops()[1]+16]})}
+  const wide=innerWidth>=900;map.flyToBounds(ring.getBounds(),{duration:.7,paddingTopLeft:[wide?470:20,152],paddingBottomRight:[20,wide?20:sheet.offsetHeight-stops()[1]+6]})}
 async function pick(ll,r=8){
   pt=L.latLng(ll);pt=L.latLng(+pt.lat.toFixed(5),+pt.lng.toFixed(5));km=r;const me=++run;found=null;commune=null;$('hits').replaceChildren();navigator.vibrate?.(12);
   ring?.remove();pin?.remove();
   ring=L.circle(pt,{radius:km*1000,color:'#fff',weight:5,fillColor:'#f5b700',fillOpacity:.2,interactive:false}).addTo(map);
   pin=L.marker(pt,{icon:L.divIcon({className:'pin'}),interactive:false}).addTo(map);
-  $('place').textContent='On regarde…';$('sub').textContent='Quelques secondes.';$('me').hidden=true;$('me').style.display='none';
+  $('place').textContent='On regarde…';$('sub').textContent='Quelques secondes.';$('hello').hidden=true;
   const w=el('div','grid');w.style.marginTop='14px';for(let i=0;i<4;i++)w.append(el('div','wait'));$('out').replaceChildren(w);
-  snap(1);$('list').scrollTop=0;show();weather(me);$('mine').hidden=true;
+  snap(1);$('list').scrollTop=0;show();weather(me);
   try{
     const [g,c]=await Promise.all([get(GB+'?'+params({phylumKey:44,limit:0,facet:'scientificName',facetLimit:1000})),
       get('https://geo.api.gouv.fr/communes?lat='+pt.lat+'&lon='+pt.lng+'&fields=nom,code,departement').catch(()=>undefined)]);
@@ -938,20 +955,21 @@ function draw(){
   $('place').textContent=commune?commune.nom:sea?'En mer':'Votre zone';
   const rows=(hunt?(sea?[]:HUNT):FISH).map(([g,n,s,r])=>({g,n,s,r,c:count(found,s)})).filter(x=>x.c).map(x=>({...x,o:dep()?badge(x):null}));
   const no=rows.filter(x=>x.o?.[1]).length;
-  $('sub').textContent=(rows.length?rows.length+(hunt?' gibiers':' poissons')+' à moins de ':'Rien de signalé à moins de ')+km+' km'+(rows.length>1&&no?', '+no+' en période ouverte':'');
-  if(rows.length===1)$('sub').textContent='1 '+(hunt?'gibier':'poisson')+' à moins de '+km+' km';
+  const nn=rows.length,what=(hunt?'gibier':'poisson')+(nn>1?'s':''),seenTxt=nn?nn+' '+what+' vu'+(nn>1?'s':'')+' à moins de '+km+' km':'Rien de signalé à moins de '+km+' km';
+  $('sub').replaceChildren(...(nn&&rows.some(x=>x.o)?[el('b','',no?no+(no>1?' ouverts':' ouvert')+' aujourd\'hui':'Tout est fermé aujourd\'hui')]:[]),seenTxt);
   if(!navigator.onLine)out.append(el('p','note','Pas de réseau. Voici ce que le téléphone a gardé de votre dernière visite ici.'));
-  out.append(dayPanel());const w=el('button');w.id='wx';w.onclick=weatherPage;out.lastChild.append(w);wxBox();
+  const duo=el('div','duo'),w=el('button'),H=el('button','day'),[hr,left]=legal();w.id='wx';w.onclick=weatherPage;
+  H.append(el('span','','Heures légales'),el('b','',hr),el('span','lf',left));H.onclick=()=>{const b=el('div','in'),h=el('h2','','Heures légales');h.id='dt';b.append(h,el('p','',$('place').textContent),dayPanel());open(b)};if(hr)duo.append(H);duo.append(w);out.append(duo);wxBox();
   if(sea&&hunt)out.append(el('p','note','Ce point est en mer ou hors de France. Appuyez sur Pêche, ou touchez la terre.'));
-  if(rows.length&&dep())out.append(rules());
-  const T=el('div','tiles');T.append(tile('book','Mon carnet',()=>bookPage()),tile('star','Mes coins',coinsPage),hunt?tile('land','Terrain',()=>$('view').click()):tile('wave','Niveau d\'eau',waterPage));out.append(T);
+  const keys=()=>{if(rows.length&&dep())out.append(rules());if(!hunt){const w=el('button','go alt','Niveau des rivières');w.onclick=waterPage;out.append(w)}};let first=1;if(!rows.length)keys();
   for(const g of new Set(rows.map(x=>x.g))){
-    out.append(el('h3','',g));const box=el('div','grid');
+    out.append(el('h3','',g));const box=el('div','grid');let k=0;
     for(const x of rows.filter(x=>x.g===g).sort((a,b)=>(b.o?.[1]||0)-(a.o?.[1]||0)||b.c-a.c)){
-      const b=el('button',['Perdrix grise','Sandre'].includes(x.n)?'card top':'card'),p=PHOTO[x.s[0]];
-      if(p){const i=el('img');i.alt='';i.loading='lazy';i.decoding='async';i.onload=()=>i.classList.add('ok');i.onerror=()=>i.remove();i.src=p.u;b.append(i)}
-      if(x.o)b.append(el('span','bdg'+(x.o[1]?' on':''),x.o[0]));b.append(el('b','',x.n));b.onclick=()=>detail(x);box.append(b)}
-    out.append(box)}
+      // la première photo de chaque groupe est en grand
+      const big=!k++,b=el('button','card'+(big?' wide':'')+(['Perdrix grise','Sandre'].includes(x.n)?' top':'')),p=PHOTO[x.s[0]];
+      if(p){const i=el('img');i.alt='';i.loading='lazy';i.decoding='async';i.onload=()=>i.classList.add('ok');i.onerror=()=>{i.onerror=()=>i.remove();i.src=p.u};i.src=big?p.u.replace('/330px-','/960px-'):p.u;b.append(i)}
+      if(x.o)b.append(el('span','bdg'+(x.o[1]?' on':''),x.o[0]));const nm=el('b','',x.n);if(x.o?.[2])nm.append(el('span','nx',x.o[2]));b.append(nm);b.onclick=()=>zoomTo(b.querySelector('img.ok'),x);box.append(b)}
+    out.append(box);if(first){keys();first=0}}
   if(rows.length<6&&km<20&&!(sea&&hunt)){const b=el('button','go','Chercher plus loin (20 km)');b.onclick=()=>pick(pt,20);out.append(b)}
 }
 $('modes').onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;$('list').scrollTop=0;draw();$('out').classList.remove('in2');void $('out').offsetWidth;$('out').classList.add('in2');if(at===2)snap(1)};
@@ -959,21 +977,30 @@ $('modes').onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;$('list').
 // étiquette courte sur la photo : ouvert ou fermé aujourd'hui
 function badge(x){
   if(far())return null;const t=today();
-  if(mode==='hunt'){if(oldHunt())return null;const {ps}=huntRows(x.n);if(!ps.length)return null;const D=R.chasse.dep[depCode()],[a,on]=state(ps,!D||D.regles.length);return [on?/conditions/.test(a)?'Ouvert, conditions':'Ouvert':'Fermé',on]}
+  if(mode==='hunt'){if(oldHunt())return null;const {ps}=huntRows(x.n);if(!ps.length)return null;const D=R.chasse.dep[depCode()],[a,on]=state(ps,!D||D.regles.length);return [on?/conditions/.test(a)?'Ouvert, conditions':'Ouvert':'Fermé',on,until(ps,t)]}
   if(x.g===SEA||x.n==='Saumon atlantique')return null;if(BAN.includes(x.n))return ['Interdit',0];
   const D=depFish(),L=D&&!D.old&&(D.lignes.find(l=>l.e.split(', ').includes(x.n))||D.lignes.find(l=>l.e==='*')),u=L||natFish(x.n);
   if(typeof u.c1==='string'||typeof u.c2==='string')return null;const on=p=>!!p?.some(q=>q[0]<=t&&t<=q[1]),a=on(u.c1),b=on(u.c2);
-  return a&&b?['Ouvert',1]:b?['Ouvert en 2e cat.',1]:a?['Ouvert en 1re cat.',1]:['Fermé',0]}
-const ICON={book:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6',star:'M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 7.500v4M10 9.500h4',land:'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',wave:'M12 3v9M9 6h3M9 9h3M2 15c2 0 2 1.500 4 1.500S8 15 10 15s2 1.500 4 1.500S16 15 18 15s2 1.500 4 1.500M2 19.500c2 0 2 1.500 4 1.500s2-1.500 4-1.500 2 1.500 4 1.500 2-1.500 4-1.500 2 1.500 4 1.500'};
-const tile=(i,t,f)=>{const b=el('button','tile');b.innerHTML='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ICON[i]+'"/></svg>';b.append(el('span','',t));b.onclick=f;return b};
+  if(a||b)return a&&b?['Ouvert',1]:b?['Ouvert en 2e cat.',1]:['Ouvert en 1re cat.',1];
+  const nx=p=>p?.map(q=>q[0]).filter(q=>q>t).sort()[0]||'9',p1=nx(u.c1),p2=nx(u.c2),m=p1<p2?p1:p2;return ['Fermé',0,m==='9'?'':'Ouvre le '+day(m)+(p1===p2?'':m===p1?' en 1re cat.':' en 2e cat.')]}
+// « Jusqu'au… » si c'est ouvert (périodes qui se suivent réunies), « Ouvre le… » sinon
+const next1=d=>new Date(Date.parse(d+'T12:00Z')+864e5).toISOString().slice(0,10);
+function until(ps,t){let e=ps.filter(p=>(!p[0]||p[0]<=t)&&t<=p[1]).map(p=>p[1]).sort().pop();
+  if(!e){const n=ps.map(p=>p[0]).filter(p=>p>t).sort()[0];return n?'Ouvre le '+day(n):''}
+  for(let m;(m=ps.filter(p=>p[0]<=next1(e)&&p[1]>e).map(p=>p[1]).sort().pop());)e=m;return 'Jusqu\'au '+day(e)}
+const ICON={eye:'M12 3v2M12 19v2M4.200 4.200l1.500 1.500M18.300 18.300l1.500 1.500M3 12h2M19 12h2M4.200 19.800l1.500-1.500M18.300 5.700l1.500-1.500M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8',yes:'M4 12.500l5 5L20 6.500',no:'M6 6l12 12M18 6L6 18',book:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6',star:'M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 7.500v4M10 9.500h4'};
+const icon=(i,z=30,w=2.200)=>'<svg viewBox="0 0 24 24" width="'+z+'" height="'+z+'" fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ICON[i]+'"/></svg>';
+$('nav').append(...[['star','Mes coins',()=>coinsPage()],['book','Mon carnet',()=>bookPage()],['eye','Affichage',()=>lookPage()]].map(([i,t,f])=>{const b=el('button');b.innerHTML=icon(i);b.append(el('span','',t));b.onclick=f;return b}));
 // la journée : course du soleil, et heures où la loi permet de chasser (1 h avant et après) ou de pêcher (30 min)
 const inn=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
+const mn=d=>{const [h,m]=d.toLocaleTimeString('en-GB',{timeZone:zone(),hour:'2-digit',minute:'2-digit'}).split(':');return h*60+ +m};
+function legal(){const n=new Date,[u,v]=sun(dayKey(n),pt.lat,pt.lng);if(!u)return [];
+  const off=(mode==='hunt'?60:30)*6e4,a=new Date(+u-off),z=new Date(+v+off),A=mn(a),Z=mn(z),N=mn(n);
+  return [hm(a)+' à '+hm(z),N<A?'Commence dans '+inn(A-N):N<=Z?'Encore '+inn(Z-N):'Fini pour aujourd\'hui',A,Z,N,u,v]}
 function dayPanel(){
-  const box=el('div','day'),n=new Date,k=dayKey(n),[u,v]=sun(k,pt.lat,pt.lng);if(!u)return box;
-  const off=(mode==='hunt'?60:30)*6e4,a=new Date(+u-off),z=new Date(+v+off),mn=d=>{const [h,m]=d.toLocaleTimeString('en-GB',{timeZone:zone(),hour:'2-digit',minute:'2-digit'}).split(':');return h*60+ +m};
-  const A=mn(a),Z=mn(z),N=mn(n),mid=(mn(u)+mn(v))/2,X=m=>(m/1440*340).toFixed(1),Y=m=>(52-34*Math.cos((m-mid)/720*Math.PI)).toFixed(1),path=(p,q)=>{let d='';for(let m=p;m<=q;m+=10)d+=(d?'L':'M')+X(m)+' '+Y(m);return d+'L'+X(q)+' '+Y(q)};
-  const t=N<A?'Commence dans '+inn(A-N):N<=Z?'Encore '+inn(Z-N):'Fini pour aujourd\'hui';
-  const s=el('p','hrs');s.append(el('b','',hm(a)+' à '+hm(z)),el('span','',t));
+  const box=el('div','day'),n=new Date,[hr,t,A,Z,N,u,v]=legal();if(!hr)return box;
+  const mid=(mn(u)+mn(v))/2,X=m=>(m/1440*340).toFixed(1),Y=m=>(52-34*Math.cos((m-mid)/720*Math.PI)).toFixed(1),path=(p,q)=>{let d='';for(let m=p;m<=q;m+=10)d+=(d?'L':'M')+X(m)+' '+Y(m);return d+'L'+X(q)+' '+Y(q)};
+  const s=el('p','hrs');s.append(el('b','',hr),el('span','',t));
   const g=el('div');g.innerHTML='<svg viewBox="0 0 340 92" aria-hidden="true"><path class="nx" d="'+path(0,1440)+'"/><path class="lx" d="'+path(A,Z)+'"/><path class="hz" d="M0 '+Y(mn(u))+'H340"/><circle cx="'+X(N)+'" cy="'+Y(N)+'" r="8" class="'+(N>=mn(u)&&N<=mn(v)?'su':'mo')+'"/></svg>';
   const mo=moon(n);
   box.append(el('p','ttl',mode==='hunt'?'Heures légales de chasse':'Heures légales de pêche'),s,g.firstChild,el('p','sml','Soleil de '+hm(u)+' à '+hm(v)+'. '+mo+'. '+(mode==='hunt'?'Règle nationale : votre arrêté peut être plus strict.':'Règle nationale en rivière : des exceptions existent.')));
@@ -1032,7 +1059,7 @@ function bookPage(first){
 // --- météo : MET Norway (CC BY 4.0, usage commercial permis). Le navigateur respecte la durée de cache du serveur.
 const TZ={971:'America/Guadeloupe',972:'America/Martinique',973:'America/Cayenne',974:'Indian/Reunion',976:'Indian/Mayotte'};
 const zone=()=>TZ[commune?.departement?.code]||'Europe/Paris';
-const hm=d=>d?d.toLocaleTimeString('fr-FR',{timeZone:zone(),hour:'2-digit',minute:'2-digit'}).replace(':',' h '):'—';
+const hm=d=>d?d.toLocaleTimeString('fr-FR',{timeZone:zone(),hour:'2-digit',minute:'2-digit'}).replace(':',' h ').replace(/^0/,''):'—';
 const dayKey=d=>d.toLocaleDateString('sv-SE',{timeZone:zone()});
 // lever et coucher : formule de l'almanach, soleil à 0,833° sous l'horizon
 function sun(day,la,lo){const r=Math.PI/180,n=Math.round(Date.parse(day+'T12:00Z')/864e5-10957.5),j=n-lo/360,M=(357.5291+.98560028*j)%360,C=1.9148*Math.sin(M*r)+.02*Math.sin(2*M*r)+.0003*Math.sin(3*M*r),l=(M+C+282.9372)%360,
@@ -1051,7 +1078,7 @@ const now=()=>wx.filter(x=>x.t<=Date.now()+18e5).pop()||wx[0];
 function wxBox(){const b=$('wx');if(!b)return;b.replaceChildren();
   if(wx===null)return b.append(el('b','','Météo'),'On cherche…');
   if(!wx||!wx.length)return b.append(el('b','','Météo indisponible'),'Touchez pour réessayer.');
-  const n=now(),o=n.instant.details;b.append(el('b','',Math.round(o.air_temperature)+' °C, '+sky((n.next_1_hours||n.next_6_hours)?.summary.symbol_code).toLowerCase()),wind(o)+'. Voir la météo')}
+  const n=now(),o=n.instant.details;b.append(el('b','',Math.round(o.air_temperature)+' °C, '+sky((n.next_1_hours||n.next_6_hours)?.summary.symbol_code).toLowerCase()),o.wind_speed<1.6?force(0):force(o.wind_speed)+', '+SIDE[Math.round(o.wind_from_direction/45)%8])}
 function rain(a){let s=0,end=0;for(const x of a){if(x.t<end)continue;const k=x.next_1_hours?1:6,p=x['next_'+k+'_hours'];if(p){s+=p.details.precipitation_amount;end=+x.t+k*36e5}}return s}
 const wet=v=>v<.2?'Pas de pluie':v<2?'Un peu de pluie':v<10?'Pluie ('+Math.round(v)+' mm)':'Beaucoup de pluie ('+Math.round(v)+' mm)';
 function weatherPage(){
@@ -1077,7 +1104,7 @@ const coins=()=>{try{const a=JSON.parse(localStorage.getItem('cp-coins'));return
 const keep=a=>{try{localStorage.setItem('cp-coins',JSON.stringify(a));return true}catch{return false}};
 const seen=()=>{try{const a=JSON.parse(localStorage.getItem('cp-vus'));return Array.isArray(a)?a:[]}catch{return []}};
 let marks=L.layerGroup().addTo(map);
-function showCoins(){marks.clearLayers();for(const c of coins())L.marker([c.a,c.o],{icon:L.divIcon({className:'coin'}),title:c.n,alt:c.n}).on('click',()=>pick([c.a,c.o])).addTo(marks);$('mine').hidden=!!pt||!(coins().length||seen().length)}
+function showCoins(){marks.clearLayers();for(const c of coins())L.marker([c.a,c.o],{icon:L.divIcon({className:'coin'}),title:c.n,alt:c.n}).on('click',()=>pick([c.a,c.o])).addTo(marks);$('mine').hidden=!(coins().length||seen().length)}
 function coinsPage(){
   const box=el('div','in'),h=el('h2','','Mes coins');h.id='dt';box.append(h);const said=el('p','note','');said.hidden=true;said.setAttribute('role','status');
   if(pt){const i=el('input');i.id='nm';i.maxLength=40;i.value=$('place').textContent==='Pas de réponse'?'':$('place').textContent;i.setAttribute('aria-label','Nom du coin');const b=el('button','go',"Garder l'endroit affiché");
@@ -1093,21 +1120,29 @@ $('mine').onclick=coinsPage;
 
 // --- fiche : le bouton retour du téléphone la ferme aussi
 const dlg=$('dlg');
-const open=(...n)=>{$('body').replaceChildren(...n);dlg.showModal();dlg.scrollTop=0;$('back').focus({preventScroll:true});history.pushState({f:1},'')};
+const stack=[];let from=null; // from : la photo touchée, pour y revenir
+const open=(...n)=>{if(dlg.open)stack.push([[...$('body').childNodes],dlg.scrollTop]);$('body').replaceChildren(...n);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('back').focus({preventScroll:true});history.pushState({f:1},'')};
 $('back').onclick=()=>history.back();dlg.oncancel=e=>{e.preventDefault();history.back()};
-addEventListener('popstate',()=>dlg.open&&dlg.close());
-async function detail(x){
+const morph=(a,f,b)=>{if(!a||!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return f();
+  dlg.classList.add('vt');a.style.viewTransitionName='ph';let z;const v=document.startViewTransition(()=>{a.style.viewTransitionName='';f();z=b();if(z)z.style.viewTransitionName='ph'});
+  v.ready.catch(()=>{});v.finished.catch(()=>{}).then(()=>{if(z)z.style.viewTransitionName='';dlg.classList.remove('vt')})};
+const zoomTo=(i,x)=>{morph(i,()=>detail(x,i?.src),()=>document.querySelector('#photo img'));from=i};
+addEventListener('popstate',()=>{if(!dlg.open)return;const s=stack.pop();if(s){$('body').replaceChildren(...s[0]);dlg.scrollTop=s[1];return}
+  const i=from,v=document.querySelector('#photo img');from=null;if(i?.isConnected&&v&&dlg.scrollTop<200)morph(v,()=>dlg.close(),()=>i);else dlg.close()});
+async function detail(x,src){
   const ph=el('div');ph.id='photo';const p=PHOTO[x.s[0]],box=el('div','in'),h=el('h2','',x.n);h.id='dt';
-  if(p){const i=el('img');i.alt=x.n;i.onerror=()=>{i.onerror=()=>i.remove();i.src=p.u};i.src=p.u.replace('/330px-','/960px-');ph.append(i)}
-  const when=el('p','big','On cherche la date…');
-  box.append(h,when,el('p','',x.c+(x.c>1?' signalements':' signalement')+' depuis 2015, à moins de '+km+' km.'));
+  // l'image déjà vue tout de suite, puis la grande
+  if(p){const i=el('img'),g=new Image;i.alt=x.n;i.src=src||p.u;i.onerror=()=>i.remove();g.onload=()=>{i.src=g.src};g.src=p.u.replace('/330px-','/960px-');ph.append(i)}ph.append(h);
+  const an=el('div','ans'+(x.o?.[1]?' on':''));if(x.o){an.innerHTML=icon(x.o[1]?'yes':'no',38,3);const w=el('div','',{'Ouvert':'Ouvert aujourd\'hui','Ouvert, conditions':'Ouvert aujourd\'hui, sous conditions','Fermé':'Fermé aujourd\'hui','Interdit':'Pêche interdite','Ouvert en 2e cat.':'Ouvert en 2e catégorie seulement','Ouvert en 1re cat.':'Ouvert en 1re catégorie seulement'}[x.o[0]]);if(x.o[2])w.append(el('small','',x.o[2].replace('cat.','catégorie')));an.append(w)}
+  const when=el('p','','On cherche la date…');
+  box.append(when,el('p','',x.c+(x.c>1?' signalements':' signalement')+' depuis 2015, à moins de '+km+' km.'));
   if(x.r)box.append(el('p','note',x.r));
   if(dep()){const r=(mode==='hunt'?huntRow:fishRow)(x.n,mode==='hunt'?'Période de chasse':'Règles de pêche');if(r){r.classList.add('note');const D=mode==='hunt'&&!oldHunt()&&R.chasse.dep[depCode()];const oth=x.g==='Grand gibier'?/^(Petit gibier|Bécasse|Faisan|Pigeons|Gibier sédentaire|Isard|Ragondin|En zone de montagne)/:x.n==='Bécasse des bois'?/^(Ragondin|Isard|Battue|Pigeons)/:/^(Bécasse|Ragondin|Isard|Battue|Pigeons) ?/;if(D)for(const t of D.regles)if(!oth.test(t))r.append(el('span','small',t));box.append(r)}box.append(rules())}
   const nb=el('button','go alt','Noter une prise');nb.onclick=()=>{history.back();setTimeout(()=>bookPage(x.n),80)};box.append(nb);
   const fi=FICHE[x.n];if(fi){for(const [t,p] of fi[0])box.append(el('h3','',t),el('p','',p));const c=el('p','small','D\'après : ');fi[1].forEach(([t,u],i)=>c.append(i?', ':'',link(t,u)));box.append(c)}
   box.append(el('p','note',"Voir un animal ici ne donne pas le droit de le "+(mode==='hunt'?'chasser.':'pêcher.')));
   if(p){const c=el('p','small','Photo : ');c.append(link(p.a,p.p),', '+p.l);box.append(c)}
-  open(ph,box);
+  open(...(x.o?[ph,an,box]:[ph,box]));
   try{const all=await Promise.all(x.s.map(n=>get(GB+'?'+params({scientificName:n,limit:0,facet:'year',facetLimit:20}))));
     const ys=all.flatMap(r=>r.facets?.[0]?.counts||[]).map(c=>+c.name);
     when.textContent=ys.length?'Vu ici en '+Math.max(...ys):'Date inconnue'}catch{when.textContent='Date indisponible'}
@@ -1122,6 +1157,20 @@ $('info').onclick=()=>{
   box.append(el('h3','','Auteurs des photos'),el('p','small','Photos de Wikimedia Commons, recadrées à l\'affichage.'));
   const u=el('ul','small');for(const [g,n,s] of [...HUNT,...FISH]){const p=PHOTO[s[0]];if(p){const li=el('li','',n+' : ');li.append(link(p.a,p.p),', '+p.l);u.append(li)}}
   box.append(u);open(box)};
+
+// --- affichage : jour, nuit, plein soleil, taille du texte
+let look={c:'auto',z:'1'};try{look={...look,...JSON.parse(localStorage.getItem('cp-look'))}}catch{}
+const dark=matchMedia('(prefers-color-scheme:dark)');
+function applyLook(){const n=look.c==='night'||look.c==='auto'&&dark.matches,b=document.body;b.classList.toggle('night',n);b.classList.toggle('bright',look.c==='bright');b.style.setProperty('--z',look.z);
+  document.querySelector('[name=theme-color]').content=n?'#121d17':look.c==='bright'?'#000000':'#1f3a2a';snap(at)}
+dark.addEventListener('change',applyLook);
+function lookPage(){
+  const box=el('div','in'),h=el('h2','','Affichage');h.id='dt';box.append(h);
+  for(const [t,k,L] of [['Taille du texte','z',[['Normale','1'],['Grande','1.15'],['Très grande','1.3']]],['Couleurs','c',[['Automatique, comme le téléphone','auto'],['Jour','day'],['Nuit','night'],['Plein soleil, noir sur blanc','bright']]]]){
+    const g=el('div');for(const [n,v] of L){const b=el('button','opt');b.append(el('i'),el('span','',n));b.setAttribute('aria-pressed',look[k]===v);b.onclick=()=>{look[k]=v;try{localStorage.setItem('cp-look',JSON.stringify(look))}catch{}applyLook();for(const o of g.children)o.setAttribute('aria-pressed',o===b)};g.append(b)}
+    box.append(el('h3','',t),g)}
+  const c=el('button','go alt','Sources et photos');c.onclick=()=>$('info').click();box.append(c);open(box)}
+applyLook();
 
 // --- position et recherche
 map.on('click',e=>pick(e.latlng));
@@ -1144,9 +1193,11 @@ async function search(){const q=$('q').value.trim(),me=++sn;if(q.length<2)return
   }catch{if(me===sn)$('hits').replaceChildren(el('p','','Pas de réponse. Touchez la carte.'))}}
 $('q').oninput=()=>{clearTimeout(t);t=setTimeout(search,250)};
 $('top').onsubmit=e=>{e.preventDefault();clearTimeout(t);search()};
+$('find').onclick=()=>{$('hello').hidden=true;$('q').focus()};
+function hello(){const H=$('hello');H.hidden=false;for(const [n,at] of [['Perca fluviatilis','8% 50%'],['Cervus elaphus','36% 50%']]){const i=el('img');i.style.objectPosition=at;i.alt='';i.onload=()=>i.classList.add('ok');i.src=PHOTO[n].u.replace('/330px-','/960px-');H.prepend(i)}}
 snap(1);draw();showCoins();
 if(location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').catch(()=>{});
-try{const l=JSON.parse(localStorage.getItem('cp-last'));if(l)pick(l)}catch{}
+try{const l=JSON.parse(localStorage.getItem('cp-last'));if(l)pick(l);else hello()}catch{hello()}
 }
 </script>
 </body></html>

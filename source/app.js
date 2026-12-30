@@ -25,8 +25,8 @@ const get=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(25000)});i
 // --- carte
 const map=L.map('map',{zoomControl:false,minZoom:5,attributionControl:false}).setView([46.2,2.4],5);
 const ign=(l,f,o={})=>L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+l+'&STYLE='+encodeURIComponent(o.style||'normal')+'&FORMAT='+f+'&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{maxZoom:18,...o});
-const plan=ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','image/png').addTo(map),air=ign('ORTHOIMAGERY.ORTHOPHOTOS','image/jpeg'),
-  cad=ign('CADASTRALPARCELS.PARCELLAIRE_EXPRESS','image/png',{style:'PCI vecteur',minZoom:13,zIndex:3}),wood=ign('FORETS.PUBLIQUES','image/png',{style:'FORETS PUBLIQUES ONF',maxNativeZoom:16,minZoom:6,zIndex:2,opacity:.6});
+const plan=ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','image/png',{className:'plan'}).addTo(map),air=ign('ORTHOIMAGERY.ORTHOPHOTOS','image/jpeg'),
+  cad=ign('CADASTRALPARCELS.PARCELLAIRE_EXPRESS','image/png',{className:'cad',style:'PCI vecteur',minZoom:13,zIndex:3}),wood=ign('FORETS.PUBLIQUES','image/png',{style:'FORETS PUBLIQUES ONF',maxNativeZoom:16,minZoom:6,zIndex:2,opacity:.6});
 const TIP={cad:'Limites de terrain (cadastre). Elles ne disent pas qui a le droit de chasse : demandez à la mairie ou à la société de chasse.',wood:'En couleur : les forêts publiques. Il faut quand même un droit de chasse pour y chasser.'};
 function tip(){const c=map.hasLayer(cad),w=map.hasLayer(wood),t=$('tip');t.hidden=!c&&!w;
   t.firstChild.textContent=(c&&w?TIP.cad+' En couleur : les forêts publiques.':c?TIP.cad:TIP.wood)+(c&&map.getZoom()<13?' Zoomez pour les voir.':'')}
@@ -42,7 +42,7 @@ $('view').onclick=()=>{
 $('plus').onclick=()=>map.zoomIn();$('less').onclick=()=>map.zoomOut();
 
 // --- panneau qui glisse : 0 = grand, 1 = moitié, 2 = petit
-const sheet=$('sheet'),stops=()=>{const h=sheet.offsetHeight;return [0,h-Math.max(330,innerHeight*.52),h-$('grip').offsetHeight-10]};
+const sheet=$('sheet'),stops=()=>{const h=sheet.offsetHeight,n=$('nav').offsetHeight;sheet.style.setProperty('--nav',n+'px');return [0,h-Math.max(400,innerHeight*.64),h-$('grip').getBoundingClientRect().height-n]};
 let at=1,y=0;
 const snap=n=>{at=n;y=Math.max(0,stops()[n]);sheet.style.setProperty('--y',y+'px');$('list').style.setProperty('--pad',y+'px')};
 let d=null;const grip=$('grip');
@@ -63,15 +63,15 @@ const params=o=>{const p=new URLSearchParams({geoDistance:pt.lat.toFixed(4)+','+
 // « Sus scrofa » doit trouver « Sus scrofa Linnaeus » mais pas « Sus scrofaX »
 const count=(facets,names)=>facets.reduce((n,c)=>n+(names.some(s=>c.name===s||c.name.startsWith(s+' '))?c.count:0),0);
 function show(){ // cadre la zone dans la partie visible, au-dessus du panneau
-  const wide=innerWidth>=900;map.flyToBounds(ring.getBounds(),{duration:.7,paddingTopLeft:[wide?470:20,90],paddingBottomRight:[20,wide?20:sheet.offsetHeight-stops()[1]+16]})}
+  const wide=innerWidth>=900;map.flyToBounds(ring.getBounds(),{duration:.7,paddingTopLeft:[wide?470:20,152],paddingBottomRight:[20,wide?20:sheet.offsetHeight-stops()[1]+6]})}
 async function pick(ll,r=8){
   pt=L.latLng(ll);pt=L.latLng(+pt.lat.toFixed(5),+pt.lng.toFixed(5));km=r;const me=++run;found=null;commune=null;$('hits').replaceChildren();navigator.vibrate?.(12);
   ring?.remove();pin?.remove();
   ring=L.circle(pt,{radius:km*1000,color:'#fff',weight:5,fillColor:'#f5b700',fillOpacity:.2,interactive:false}).addTo(map);
   pin=L.marker(pt,{icon:L.divIcon({className:'pin'}),interactive:false}).addTo(map);
-  $('place').textContent='On regarde…';$('sub').textContent='Quelques secondes.';$('me').hidden=true;$('me').style.display='none';
+  $('place').textContent='On regarde…';$('sub').textContent='Quelques secondes.';$('hello').hidden=true;
   const w=el('div','grid');w.style.marginTop='14px';for(let i=0;i<4;i++)w.append(el('div','wait'));$('out').replaceChildren(w);
-  snap(1);$('list').scrollTop=0;show();weather(me);$('mine').hidden=true;
+  snap(1);$('list').scrollTop=0;show();weather(me);
   try{
     const [g,c]=await Promise.all([get(GB+'?'+params({phylumKey:44,limit:0,facet:'scientificName',facetLimit:1000})),
       get('https://geo.api.gouv.fr/communes?lat='+pt.lat+'&lon='+pt.lng+'&fields=nom,code,departement').catch(()=>undefined)]);
@@ -161,20 +161,21 @@ function draw(){
   $('place').textContent=commune?commune.nom:sea?'En mer':'Votre zone';
   const rows=(hunt?(sea?[]:HUNT):FISH).map(([g,n,s,r])=>({g,n,s,r,c:count(found,s)})).filter(x=>x.c).map(x=>({...x,o:dep()?badge(x):null}));
   const no=rows.filter(x=>x.o?.[1]).length;
-  $('sub').textContent=(rows.length?rows.length+(hunt?' gibiers':' poissons')+' à moins de ':'Rien de signalé à moins de ')+km+' km'+(rows.length>1&&no?', '+no+' en période ouverte':'');
-  if(rows.length===1)$('sub').textContent='1 '+(hunt?'gibier':'poisson')+' à moins de '+km+' km';
+  const nn=rows.length,what=(hunt?'gibier':'poisson')+(nn>1?'s':''),seenTxt=nn?nn+' '+what+' vu'+(nn>1?'s':'')+' à moins de '+km+' km':'Rien de signalé à moins de '+km+' km';
+  $('sub').replaceChildren(...(nn&&rows.some(x=>x.o)?[el('b','',no?no+(no>1?' ouverts':' ouvert')+' aujourd\'hui':'Tout est fermé aujourd\'hui')]:[]),seenTxt);
   if(!navigator.onLine)out.append(el('p','note','Pas de réseau. Voici ce que le téléphone a gardé de votre dernière visite ici.'));
-  out.append(dayPanel());const w=el('button');w.id='wx';w.onclick=weatherPage;out.lastChild.append(w);wxBox();
+  const duo=el('div','duo'),w=el('button'),H=el('button','day'),[hr,left]=legal();w.id='wx';w.onclick=weatherPage;
+  H.append(el('span','','Heures légales'),el('b','',hr),el('span','lf',left));H.onclick=()=>{const b=el('div','in'),h=el('h2','','Heures légales');h.id='dt';b.append(h,el('p','',$('place').textContent),dayPanel());open(b)};if(hr)duo.append(H);duo.append(w);out.append(duo);wxBox();
   if(sea&&hunt)out.append(el('p','note','Ce point est en mer ou hors de France. Appuyez sur Pêche, ou touchez la terre.'));
-  if(rows.length&&dep())out.append(rules());
-  const T=el('div','tiles');T.append(tile('book','Mon carnet',()=>bookPage()),tile('star','Mes coins',coinsPage),hunt?tile('land','Terrain',()=>$('view').click()):tile('wave','Niveau d\'eau',waterPage));out.append(T);
+  const keys=()=>{if(rows.length&&dep())out.append(rules());if(!hunt){const w=el('button','go alt','Niveau des rivières');w.onclick=waterPage;out.append(w)}};let first=1;if(!rows.length)keys();
   for(const g of new Set(rows.map(x=>x.g))){
-    out.append(el('h3','',g));const box=el('div','grid');
+    out.append(el('h3','',g));const box=el('div','grid');let k=0;
     for(const x of rows.filter(x=>x.g===g).sort((a,b)=>(b.o?.[1]||0)-(a.o?.[1]||0)||b.c-a.c)){
-      const b=el('button',['Perdrix grise','Sandre'].includes(x.n)?'card top':'card'),p=PHOTO[x.s[0]];
-      if(p){const i=el('img');i.alt='';i.loading='lazy';i.decoding='async';i.onload=()=>i.classList.add('ok');i.onerror=()=>i.remove();i.src=p.u;b.append(i)}
-      if(x.o)b.append(el('span','bdg'+(x.o[1]?' on':''),x.o[0]));b.append(el('b','',x.n));b.onclick=()=>detail(x);box.append(b)}
-    out.append(box)}
+      // la première photo de chaque groupe est en grand
+      const big=!k++,b=el('button','card'+(big?' wide':'')+(['Perdrix grise','Sandre'].includes(x.n)?' top':'')),p=PHOTO[x.s[0]];
+      if(p){const i=el('img');i.alt='';i.loading='lazy';i.decoding='async';i.onload=()=>i.classList.add('ok');i.onerror=()=>{i.onerror=()=>i.remove();i.src=p.u};i.src=big?p.u.replace('/330px-','/960px-'):p.u;b.append(i)}
+      if(x.o)b.append(el('span','bdg'+(x.o[1]?' on':''),x.o[0]));const nm=el('b','',x.n);if(x.o?.[2])nm.append(el('span','nx',x.o[2]));b.append(nm);b.onclick=()=>zoomTo(b.querySelector('img.ok'),x);box.append(b)}
+    out.append(box);if(first){keys();first=0}}
   if(rows.length<6&&km<20&&!(sea&&hunt)){const b=el('button','go','Chercher plus loin (20 km)');b.onclick=()=>pick(pt,20);out.append(b)}
 }
 $('modes').onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;$('list').scrollTop=0;draw();$('out').classList.remove('in2');void $('out').offsetWidth;$('out').classList.add('in2');if(at===2)snap(1)};
@@ -182,21 +183,30 @@ $('modes').onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;$('list').
 // étiquette courte sur la photo : ouvert ou fermé aujourd'hui
 function badge(x){
   if(far())return null;const t=today();
-  if(mode==='hunt'){if(oldHunt())return null;const {ps}=huntRows(x.n);if(!ps.length)return null;const D=R.chasse.dep[depCode()],[a,on]=state(ps,!D||D.regles.length);return [on?/conditions/.test(a)?'Ouvert, conditions':'Ouvert':'Fermé',on]}
+  if(mode==='hunt'){if(oldHunt())return null;const {ps}=huntRows(x.n);if(!ps.length)return null;const D=R.chasse.dep[depCode()],[a,on]=state(ps,!D||D.regles.length);return [on?/conditions/.test(a)?'Ouvert, conditions':'Ouvert':'Fermé',on,until(ps,t)]}
   if(x.g===SEA||x.n==='Saumon atlantique')return null;if(BAN.includes(x.n))return ['Interdit',0];
   const D=depFish(),L=D&&!D.old&&(D.lignes.find(l=>l.e.split(', ').includes(x.n))||D.lignes.find(l=>l.e==='*')),u=L||natFish(x.n);
   if(typeof u.c1==='string'||typeof u.c2==='string')return null;const on=p=>!!p?.some(q=>q[0]<=t&&t<=q[1]),a=on(u.c1),b=on(u.c2);
-  return a&&b?['Ouvert',1]:b?['Ouvert en 2e cat.',1]:a?['Ouvert en 1re cat.',1]:['Fermé',0]}
-const ICON={book:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6',star:'M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 7.500v4M10 9.500h4',land:'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',wave:'M12 3v9M9 6h3M9 9h3M2 15c2 0 2 1.500 4 1.500S8 15 10 15s2 1.500 4 1.500S16 15 18 15s2 1.500 4 1.500M2 19.500c2 0 2 1.500 4 1.500s2-1.500 4-1.500 2 1.500 4 1.500 2-1.500 4-1.500 2 1.500 4 1.500'};
-const tile=(i,t,f)=>{const b=el('button','tile');b.innerHTML='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ICON[i]+'"/></svg>';b.append(el('span','',t));b.onclick=f;return b};
+  if(a||b)return a&&b?['Ouvert',1]:b?['Ouvert en 2e cat.',1]:['Ouvert en 1re cat.',1];
+  const nx=p=>p?.map(q=>q[0]).filter(q=>q>t).sort()[0]||'9',p1=nx(u.c1),p2=nx(u.c2),m=p1<p2?p1:p2;return ['Fermé',0,m==='9'?'':'Ouvre le '+day(m)+(p1===p2?'':m===p1?' en 1re cat.':' en 2e cat.')]}
+// « Jusqu'au… » si c'est ouvert (périodes qui se suivent réunies), « Ouvre le… » sinon
+const next1=d=>new Date(Date.parse(d+'T12:00Z')+864e5).toISOString().slice(0,10);
+function until(ps,t){let e=ps.filter(p=>(!p[0]||p[0]<=t)&&t<=p[1]).map(p=>p[1]).sort().pop();
+  if(!e){const n=ps.map(p=>p[0]).filter(p=>p>t).sort()[0];return n?'Ouvre le '+day(n):''}
+  for(let m;(m=ps.filter(p=>p[0]<=next1(e)&&p[1]>e).map(p=>p[1]).sort().pop());)e=m;return 'Jusqu\'au '+day(e)}
+const ICON={eye:'M12 3v2M12 19v2M4.200 4.200l1.500 1.500M18.300 18.300l1.500 1.500M3 12h2M19 12h2M4.200 19.800l1.500-1.500M18.300 5.700l1.500-1.500M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8',yes:'M4 12.500l5 5L20 6.500',no:'M6 6l12 12M18 6L6 18',book:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6',star:'M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 7.500v4M10 9.500h4'};
+const icon=(i,z=30,w=2.200)=>'<svg viewBox="0 0 24 24" width="'+z+'" height="'+z+'" fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ICON[i]+'"/></svg>';
+$('nav').append(...[['star','Mes coins',()=>coinsPage()],['book','Mon carnet',()=>bookPage()],['eye','Affichage',()=>lookPage()]].map(([i,t,f])=>{const b=el('button');b.innerHTML=icon(i);b.append(el('span','',t));b.onclick=f;return b}));
 // la journée : course du soleil, et heures où la loi permet de chasser (1 h avant et après) ou de pêcher (30 min)
 const inn=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
+const mn=d=>{const [h,m]=d.toLocaleTimeString('en-GB',{timeZone:zone(),hour:'2-digit',minute:'2-digit'}).split(':');return h*60+ +m};
+function legal(){const n=new Date,[u,v]=sun(dayKey(n),pt.lat,pt.lng);if(!u)return [];
+  const off=(mode==='hunt'?60:30)*6e4,a=new Date(+u-off),z=new Date(+v+off),A=mn(a),Z=mn(z),N=mn(n);
+  return [hm(a)+' à '+hm(z),N<A?'Commence dans '+inn(A-N):N<=Z?'Encore '+inn(Z-N):'Fini pour aujourd\'hui',A,Z,N,u,v]}
 function dayPanel(){
-  const box=el('div','day'),n=new Date,k=dayKey(n),[u,v]=sun(k,pt.lat,pt.lng);if(!u)return box;
-  const off=(mode==='hunt'?60:30)*6e4,a=new Date(+u-off),z=new Date(+v+off),mn=d=>{const [h,m]=d.toLocaleTimeString('en-GB',{timeZone:zone(),hour:'2-digit',minute:'2-digit'}).split(':');return h*60+ +m};
-  const A=mn(a),Z=mn(z),N=mn(n),mid=(mn(u)+mn(v))/2,X=m=>(m/1440*340).toFixed(1),Y=m=>(52-34*Math.cos((m-mid)/720*Math.PI)).toFixed(1),path=(p,q)=>{let d='';for(let m=p;m<=q;m+=10)d+=(d?'L':'M')+X(m)+' '+Y(m);return d+'L'+X(q)+' '+Y(q)};
-  const t=N<A?'Commence dans '+inn(A-N):N<=Z?'Encore '+inn(Z-N):'Fini pour aujourd\'hui';
-  const s=el('p','hrs');s.append(el('b','',hm(a)+' à '+hm(z)),el('span','',t));
+  const box=el('div','day'),n=new Date,[hr,t,A,Z,N,u,v]=legal();if(!hr)return box;
+  const mid=(mn(u)+mn(v))/2,X=m=>(m/1440*340).toFixed(1),Y=m=>(52-34*Math.cos((m-mid)/720*Math.PI)).toFixed(1),path=(p,q)=>{let d='';for(let m=p;m<=q;m+=10)d+=(d?'L':'M')+X(m)+' '+Y(m);return d+'L'+X(q)+' '+Y(q)};
+  const s=el('p','hrs');s.append(el('b','',hr),el('span','',t));
   const g=el('div');g.innerHTML='<svg viewBox="0 0 340 92" aria-hidden="true"><path class="nx" d="'+path(0,1440)+'"/><path class="lx" d="'+path(A,Z)+'"/><path class="hz" d="M0 '+Y(mn(u))+'H340"/><circle cx="'+X(N)+'" cy="'+Y(N)+'" r="8" class="'+(N>=mn(u)&&N<=mn(v)?'su':'mo')+'"/></svg>';
   const mo=moon(n);
   box.append(el('p','ttl',mode==='hunt'?'Heures légales de chasse':'Heures légales de pêche'),s,g.firstChild,el('p','sml','Soleil de '+hm(u)+' à '+hm(v)+'. '+mo+'. '+(mode==='hunt'?'Règle nationale : votre arrêté peut être plus strict.':'Règle nationale en rivière : des exceptions existent.')));
@@ -255,7 +265,7 @@ function bookPage(first){
 // --- météo : MET Norway (CC BY 4.0, usage commercial permis). Le navigateur respecte la durée de cache du serveur.
 const TZ={971:'America/Guadeloupe',972:'America/Martinique',973:'America/Cayenne',974:'Indian/Reunion',976:'Indian/Mayotte'};
 const zone=()=>TZ[commune?.departement?.code]||'Europe/Paris';
-const hm=d=>d?d.toLocaleTimeString('fr-FR',{timeZone:zone(),hour:'2-digit',minute:'2-digit'}).replace(':',' h '):'—';
+const hm=d=>d?d.toLocaleTimeString('fr-FR',{timeZone:zone(),hour:'2-digit',minute:'2-digit'}).replace(':',' h ').replace(/^0/,''):'—';
 const dayKey=d=>d.toLocaleDateString('sv-SE',{timeZone:zone()});
 // lever et coucher : formule de l'almanach, soleil à 0,833° sous l'horizon
 function sun(day,la,lo){const r=Math.PI/180,n=Math.round(Date.parse(day+'T12:00Z')/864e5-10957.5),j=n-lo/360,M=(357.5291+.98560028*j)%360,C=1.9148*Math.sin(M*r)+.02*Math.sin(2*M*r)+.0003*Math.sin(3*M*r),l=(M+C+282.9372)%360,
@@ -274,7 +284,7 @@ const now=()=>wx.filter(x=>x.t<=Date.now()+18e5).pop()||wx[0];
 function wxBox(){const b=$('wx');if(!b)return;b.replaceChildren();
   if(wx===null)return b.append(el('b','','Météo'),'On cherche…');
   if(!wx||!wx.length)return b.append(el('b','','Météo indisponible'),'Touchez pour réessayer.');
-  const n=now(),o=n.instant.details;b.append(el('b','',Math.round(o.air_temperature)+' °C, '+sky((n.next_1_hours||n.next_6_hours)?.summary.symbol_code).toLowerCase()),wind(o)+'. Voir la météo')}
+  const n=now(),o=n.instant.details;b.append(el('b','',Math.round(o.air_temperature)+' °C, '+sky((n.next_1_hours||n.next_6_hours)?.summary.symbol_code).toLowerCase()),o.wind_speed<1.6?force(0):force(o.wind_speed)+', '+SIDE[Math.round(o.wind_from_direction/45)%8])}
 function rain(a){let s=0,end=0;for(const x of a){if(x.t<end)continue;const k=x.next_1_hours?1:6,p=x['next_'+k+'_hours'];if(p){s+=p.details.precipitation_amount;end=+x.t+k*36e5}}return s}
 const wet=v=>v<.2?'Pas de pluie':v<2?'Un peu de pluie':v<10?'Pluie ('+Math.round(v)+' mm)':'Beaucoup de pluie ('+Math.round(v)+' mm)';
 function weatherPage(){
@@ -300,7 +310,7 @@ const coins=()=>{try{const a=JSON.parse(localStorage.getItem('cp-coins'));return
 const keep=a=>{try{localStorage.setItem('cp-coins',JSON.stringify(a));return true}catch{return false}};
 const seen=()=>{try{const a=JSON.parse(localStorage.getItem('cp-vus'));return Array.isArray(a)?a:[]}catch{return []}};
 let marks=L.layerGroup().addTo(map);
-function showCoins(){marks.clearLayers();for(const c of coins())L.marker([c.a,c.o],{icon:L.divIcon({className:'coin'}),title:c.n,alt:c.n}).on('click',()=>pick([c.a,c.o])).addTo(marks);$('mine').hidden=!!pt||!(coins().length||seen().length)}
+function showCoins(){marks.clearLayers();for(const c of coins())L.marker([c.a,c.o],{icon:L.divIcon({className:'coin'}),title:c.n,alt:c.n}).on('click',()=>pick([c.a,c.o])).addTo(marks);$('mine').hidden=!(coins().length||seen().length)}
 function coinsPage(){
   const box=el('div','in'),h=el('h2','','Mes coins');h.id='dt';box.append(h);const said=el('p','note','');said.hidden=true;said.setAttribute('role','status');
   if(pt){const i=el('input');i.id='nm';i.maxLength=40;i.value=$('place').textContent==='Pas de réponse'?'':$('place').textContent;i.setAttribute('aria-label','Nom du coin');const b=el('button','go',"Garder l'endroit affiché");
@@ -316,21 +326,29 @@ $('mine').onclick=coinsPage;
 
 // --- fiche : le bouton retour du téléphone la ferme aussi
 const dlg=$('dlg');
-const open=(...n)=>{$('body').replaceChildren(...n);dlg.showModal();dlg.scrollTop=0;$('back').focus({preventScroll:true});history.pushState({f:1},'')};
+const stack=[];let from=null; // from : la photo touchée, pour y revenir
+const open=(...n)=>{if(dlg.open)stack.push([[...$('body').childNodes],dlg.scrollTop]);$('body').replaceChildren(...n);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('back').focus({preventScroll:true});history.pushState({f:1},'')};
 $('back').onclick=()=>history.back();dlg.oncancel=e=>{e.preventDefault();history.back()};
-addEventListener('popstate',()=>dlg.open&&dlg.close());
-async function detail(x){
+const morph=(a,f,b)=>{if(!a||!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return f();
+  dlg.classList.add('vt');a.style.viewTransitionName='ph';let z;const v=document.startViewTransition(()=>{a.style.viewTransitionName='';f();z=b();if(z)z.style.viewTransitionName='ph'});
+  v.ready.catch(()=>{});v.finished.catch(()=>{}).then(()=>{if(z)z.style.viewTransitionName='';dlg.classList.remove('vt')})};
+const zoomTo=(i,x)=>{morph(i,()=>detail(x,i?.src),()=>document.querySelector('#photo img'));from=i};
+addEventListener('popstate',()=>{if(!dlg.open)return;const s=stack.pop();if(s){$('body').replaceChildren(...s[0]);dlg.scrollTop=s[1];return}
+  const i=from,v=document.querySelector('#photo img');from=null;if(i?.isConnected&&v&&dlg.scrollTop<200)morph(v,()=>dlg.close(),()=>i);else dlg.close()});
+async function detail(x,src){
   const ph=el('div');ph.id='photo';const p=PHOTO[x.s[0]],box=el('div','in'),h=el('h2','',x.n);h.id='dt';
-  if(p){const i=el('img');i.alt=x.n;i.onerror=()=>{i.onerror=()=>i.remove();i.src=p.u};i.src=p.u.replace('/330px-','/960px-');ph.append(i)}
-  const when=el('p','big','On cherche la date…');
-  box.append(h,when,el('p','',x.c+(x.c>1?' signalements':' signalement')+' depuis 2015, à moins de '+km+' km.'));
+  // l'image déjà vue tout de suite, puis la grande
+  if(p){const i=el('img'),g=new Image;i.alt=x.n;i.src=src||p.u;i.onerror=()=>i.remove();g.onload=()=>{i.src=g.src};g.src=p.u.replace('/330px-','/960px-');ph.append(i)}ph.append(h);
+  const an=el('div','ans'+(x.o?.[1]?' on':''));if(x.o){an.innerHTML=icon(x.o[1]?'yes':'no',38,3);const w=el('div','',{'Ouvert':'Ouvert aujourd\'hui','Ouvert, conditions':'Ouvert aujourd\'hui, sous conditions','Fermé':'Fermé aujourd\'hui','Interdit':'Pêche interdite','Ouvert en 2e cat.':'Ouvert en 2e catégorie seulement','Ouvert en 1re cat.':'Ouvert en 1re catégorie seulement'}[x.o[0]]);if(x.o[2])w.append(el('small','',x.o[2].replace('cat.','catégorie')));an.append(w)}
+  const when=el('p','','On cherche la date…');
+  box.append(when,el('p','',x.c+(x.c>1?' signalements':' signalement')+' depuis 2015, à moins de '+km+' km.'));
   if(x.r)box.append(el('p','note',x.r));
   if(dep()){const r=(mode==='hunt'?huntRow:fishRow)(x.n,mode==='hunt'?'Période de chasse':'Règles de pêche');if(r){r.classList.add('note');const D=mode==='hunt'&&!oldHunt()&&R.chasse.dep[depCode()];const oth=x.g==='Grand gibier'?/^(Petit gibier|Bécasse|Faisan|Pigeons|Gibier sédentaire|Isard|Ragondin|En zone de montagne)/:x.n==='Bécasse des bois'?/^(Ragondin|Isard|Battue|Pigeons)/:/^(Bécasse|Ragondin|Isard|Battue|Pigeons) ?/;if(D)for(const t of D.regles)if(!oth.test(t))r.append(el('span','small',t));box.append(r)}box.append(rules())}
   const nb=el('button','go alt','Noter une prise');nb.onclick=()=>{history.back();setTimeout(()=>bookPage(x.n),80)};box.append(nb);
   const fi=FICHE[x.n];if(fi){for(const [t,p] of fi[0])box.append(el('h3','',t),el('p','',p));const c=el('p','small','D\'après : ');fi[1].forEach(([t,u],i)=>c.append(i?', ':'',link(t,u)));box.append(c)}
   box.append(el('p','note',"Voir un animal ici ne donne pas le droit de le "+(mode==='hunt'?'chasser.':'pêcher.')));
   if(p){const c=el('p','small','Photo : ');c.append(link(p.a,p.p),', '+p.l);box.append(c)}
-  open(ph,box);
+  open(...(x.o?[ph,an,box]:[ph,box]));
   try{const all=await Promise.all(x.s.map(n=>get(GB+'?'+params({scientificName:n,limit:0,facet:'year',facetLimit:20}))));
     const ys=all.flatMap(r=>r.facets?.[0]?.counts||[]).map(c=>+c.name);
     when.textContent=ys.length?'Vu ici en '+Math.max(...ys):'Date inconnue'}catch{when.textContent='Date indisponible'}
@@ -345,6 +363,20 @@ $('info').onclick=()=>{
   box.append(el('h3','','Auteurs des photos'),el('p','small','Photos de Wikimedia Commons, recadrées à l\'affichage.'));
   const u=el('ul','small');for(const [g,n,s] of [...HUNT,...FISH]){const p=PHOTO[s[0]];if(p){const li=el('li','',n+' : ');li.append(link(p.a,p.p),', '+p.l);u.append(li)}}
   box.append(u);open(box)};
+
+// --- affichage : jour, nuit, plein soleil, taille du texte
+let look={c:'auto',z:'1'};try{look={...look,...JSON.parse(localStorage.getItem('cp-look'))}}catch{}
+const dark=matchMedia('(prefers-color-scheme:dark)');
+function applyLook(){const n=look.c==='night'||look.c==='auto'&&dark.matches,b=document.body;b.classList.toggle('night',n);b.classList.toggle('bright',look.c==='bright');b.style.setProperty('--z',look.z);
+  document.querySelector('[name=theme-color]').content=n?'#121d17':look.c==='bright'?'#000000':'#1f3a2a';snap(at)}
+dark.addEventListener('change',applyLook);
+function lookPage(){
+  const box=el('div','in'),h=el('h2','','Affichage');h.id='dt';box.append(h);
+  for(const [t,k,L] of [['Taille du texte','z',[['Normale','1'],['Grande','1.15'],['Très grande','1.3']]],['Couleurs','c',[['Automatique, comme le téléphone','auto'],['Jour','day'],['Nuit','night'],['Plein soleil, noir sur blanc','bright']]]]){
+    const g=el('div');for(const [n,v] of L){const b=el('button','opt');b.append(el('i'),el('span','',n));b.setAttribute('aria-pressed',look[k]===v);b.onclick=()=>{look[k]=v;try{localStorage.setItem('cp-look',JSON.stringify(look))}catch{}applyLook();for(const o of g.children)o.setAttribute('aria-pressed',o===b)};g.append(b)}
+    box.append(el('h3','',t),g)}
+  const c=el('button','go alt','Sources et photos');c.onclick=()=>$('info').click();box.append(c);open(box)}
+applyLook();
 
 // --- position et recherche
 map.on('click',e=>pick(e.latlng));
@@ -367,7 +399,9 @@ async function search(){const q=$('q').value.trim(),me=++sn;if(q.length<2)return
   }catch{if(me===sn)$('hits').replaceChildren(el('p','','Pas de réponse. Touchez la carte.'))}}
 $('q').oninput=()=>{clearTimeout(t);t=setTimeout(search,250)};
 $('top').onsubmit=e=>{e.preventDefault();clearTimeout(t);search()};
+$('find').onclick=()=>{$('hello').hidden=true;$('q').focus()};
+function hello(){const H=$('hello');H.hidden=false;for(const [n,at] of [['Perca fluviatilis','8% 50%'],['Cervus elaphus','36% 50%']]){const i=el('img');i.style.objectPosition=at;i.alt='';i.onload=()=>i.classList.add('ok');i.src=PHOTO[n].u.replace('/330px-','/960px-');H.prepend(i)}}
 snap(1);draw();showCoins();
 if(location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').catch(()=>{});
-try{const l=JSON.parse(localStorage.getItem('cp-last'));if(l)pick(l)}catch{}
+try{const l=JSON.parse(localStorage.getItem('cp-last'));if(l)pick(l);else hello()}catch{hello()}
 }
