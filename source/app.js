@@ -22,7 +22,7 @@ const get=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(25000)});i
 const map=L.map('map',{zoomControl:false,minZoom:5,attributionControl:false}).setView([46.2,2.4],5);
 const ign=(l,f)=>L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+l+'&STYLE=normal&FORMAT='+f+'&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{maxZoom:18});
 const plan=ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','image/png').addTo(map),air=ign('ORTHOIMAGERY.ORTHOPHOTOS','image/jpeg');
-$('view').onclick=()=>{const p=map.hasLayer(plan);map.removeLayer(p?plan:air).addLayer(p?air:plan);$('view').textContent=p?'Plan':'Photo'};
+$('view').onclick=()=>{const p=map.hasLayer(plan);map.removeLayer(p?plan:air).addLayer(p?air:plan);$('view').textContent=p?'Vue plan':'Vue avion'};
 $('plus').onclick=()=>map.zoomIn();$('less').onclick=()=>map.zoomOut();
 
 // --- panneau qui glisse : 0 = grand, 1 = moitié, 2 = petit
@@ -83,7 +83,7 @@ function draw(){
   for(const g of new Set(rows.map(x=>x.g))){
     out.append(el('h3','',g));const box=el('div','grid');
     for(const x of rows.filter(x=>x.g===g).sort((a,b)=>b.c-a.c)){
-      const b=el('button','card'),p=PHOTO[x.s[0]];
+      const b=el('button',x.n==='Perdrix grise'?'card top':'card'),p=PHOTO[x.s[0]];
       if(p){const i=el('img');i.alt='';i.loading='lazy';i.decoding='async';i.onload=()=>i.classList.add('ok');i.onerror=()=>i.remove();i.src=p.u;b.append(i)}
       b.append(el('b','',x.n));b.onclick=()=>detail(x);box.append(b)}
     out.append(box)}

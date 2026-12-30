@@ -687,7 +687,7 @@ button:active{transform:scale(.97)}
 #hits button{display:block;width:100%;min-height:62px;text-align:left;background:none;padding:10px 20px;font-size:20px;border-bottom:1px solid #dde3da}
 #hits p{margin:0;padding:16px 20px}
 #tools{position:fixed;z-index:10;right:12px;top:calc(86px + env(safe-area-inset-top,0px));display:grid;gap:10px}
-#tools button{width:60px;height:56px;border-radius:14px;background:#fff;box-shadow:0 2px 10px #0004;font-weight:600;font-size:17px}
+#tools button{width:60px;height:56px;border-radius:14px;background:#fff;box-shadow:0 2px 10px #0004;font-weight:600;font-size:16px;line-height:1.1;padding:0}
 #tools .z{font-size:32px;line-height:1}
 #sheet{position:fixed;z-index:30;left:0;right:0;bottom:0;height:calc(100dvh - 84px);max-width:640px;margin:auto;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -4px 24px #0004;display:grid;grid-template-rows:auto minmax(0,1fr);transform:translateY(var(--y,60%));transition:transform .42s var(--ease);will-change:transform}
 #sheet.drag{transition:none}
@@ -697,7 +697,7 @@ button:active{transform:scale(.97)}
 h2{font-size:32px}
 #sub{margin:3px 0 12px;color:var(--soft)}
 #modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#modes button{height:62px;border-radius:16px;background:var(--moss);font-size:27px}
+#modes button{height:62px;border-radius:16px;background:var(--moss);color:var(--ink);font-size:27px}
 #modes [aria-pressed=true]{background:var(--mode);color:#fff}
 #list{overflow-y:auto;overscroll-behavior:contain;padding:4px 16px calc(24px + var(--pad,0px) + var(--safe))}
 .go{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;border-radius:16px;background:var(--sun);font-size:21px;font-weight:600;padding:10px 16px;margin-top:14px;text-align:center;text-decoration:none;color:var(--ink)}
@@ -708,6 +708,7 @@ h3{font-size:25px;margin:22px 0 10px;color:var(--mode)}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
 .card img.ok{opacity:1}
 .card b{position:absolute;inset:auto 0 0;padding:34px 12px 10px;color:#fff;font:700 25px/1.02 "Barlow Condensed","Arial Narrow",sans-serif;background:linear-gradient(#0000,#000c)}
+.fish .card{aspect-ratio:3/2}.card.top img{object-position:50% 0}
 .wait{aspect-ratio:1/1.02;border-radius:18px;background:var(--moss);animation:w 1s infinite alternate}@keyframes w{to{opacity:.45}}
 .note{background:var(--moss);border-radius:16px;padding:14px 16px;margin:18px 0 0}
 dialog{border:0;padding:0;margin:0 auto;width:100%;max-width:640px;height:100dvh;max-height:none;background:#fff;color:inherit;overflow-y:auto;overscroll-behavior:contain}
@@ -728,7 +729,7 @@ ul{padding-left:20px}li{margin:6px 0}
 </style></head><body>
 <div id="map" aria-label="Carte de France"></div>
 <form id="top" role="search"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Nom de la commune" aria-label="Nom de la commune"><div id="hits" aria-live="polite"></div></form>
-<div id="tools"><button id="view">Photo</button><button class="z" id="plus" aria-label="Zoomer">+</button><button class="z" id="less" aria-label="Dézoomer">−</button></div>
+<div id="tools"><button id="view">Vue avion</button><button class="z" id="plus" aria-label="Zoomer">+</button><button class="z" id="less" aria-label="Dézoomer">−</button></div>
 <main id="sheet"><div id="grip"><button id="bar" aria-label="Agrandir ou réduire la liste"></button>
 <h2 id="place">Où allez-vous ?</h2><p id="sub">Touchez la carte, ou utilisez votre position.</p>
 <div id="modes"><button class="big" data-m="hunt" aria-pressed="true">Chasse</button><button class="big" data-m="fish" aria-pressed="false">Pêche</button></div></div>
@@ -766,7 +767,7 @@ const get=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(25000)});i
 const map=L.map('map',{zoomControl:false,minZoom:5,attributionControl:false}).setView([46.2,2.4],5);
 const ign=(l,f)=>L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+l+'&STYLE=normal&FORMAT='+f+'&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{maxZoom:18});
 const plan=ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','image/png').addTo(map),air=ign('ORTHOIMAGERY.ORTHOPHOTOS','image/jpeg');
-$('view').onclick=()=>{const p=map.hasLayer(plan);map.removeLayer(p?plan:air).addLayer(p?air:plan);$('view').textContent=p?'Plan':'Photo'};
+$('view').onclick=()=>{const p=map.hasLayer(plan);map.removeLayer(p?plan:air).addLayer(p?air:plan);$('view').textContent=p?'Vue plan':'Vue avion'};
 $('plus').onclick=()=>map.zoomIn();$('less').onclick=()=>map.zoomOut();
 
 // --- panneau qui glisse : 0 = grand, 1 = moitié, 2 = petit
@@ -827,7 +828,7 @@ function draw(){
   for(const g of new Set(rows.map(x=>x.g))){
     out.append(el('h3','',g));const box=el('div','grid');
     for(const x of rows.filter(x=>x.g===g).sort((a,b)=>b.c-a.c)){
-      const b=el('button','card'),p=PHOTO[x.s[0]];
+      const b=el('button',x.n==='Perdrix grise'?'card top':'card'),p=PHOTO[x.s[0]];
       if(p){const i=el('img');i.alt='';i.loading='lazy';i.decoding='async';i.onload=()=>i.classList.add('ok');i.onerror=()=>i.remove();i.src=p.u;b.append(i)}
       b.append(el('b','',x.n));b.onclick=()=>detail(x);box.append(b)}
     out.append(box)}
