@@ -285,21 +285,22 @@
     "general": ["2026-09-20", "2027-02-28", "à partir de 9 h"],
     "lignes": [
      ["Sanglier", "2026-06-01", "2027-03-31", "Affût, approche ou battue. Plan de gestion : voir l'arrêté sanglier."],
-     ["Sanglier", "2027-04-01", "2027-05-31", "Affût ou approche, battue exceptionnelle. Seulement pour protéger les semis."],
+     ["Sanglier", "2027-04-01", "2027-05-31", "Seulement pour protéger les semis."],
      ["Chevreuil", "2026-06-01", "2026-09-19", "Plan de chasse. Affût ou approche."],
      ["Chevreuil", "2026-09-20", "2027-02-28", "Plan de chasse."],
      ["Cerf", "2026-09-01", "2026-09-19", "Plan de chasse. Affût ou approche."],
-     ["Cerf", "2026-09-20", "2027-02-28", "Plan de chasse. Affût, approche ou battue."],
-     ["Lièvre", "2026-10-18", "2026-11-22", "Là où il y a un plan de chasse. Ailleurs : seulement le 18 octobre, ou le 18 et le 25 octobre, selon la commune."],
+     ["Cerf", "2026-09-20", "2027-02-28", "Plan de chasse."],
      ["Lapin de garenne, Perdrix rouge, Perdrix grise", "2026-09-20", "2027-01-10", ""],
-     ["Faisan", "2026-09-20", "2027-01-10", "Règles en plus dans un autre arrêté : voir la fédération."],
+     ["Faisan", "2026-09-20", "2027-01-10", "Interdit, ou seulement en novembre avec plan de chasse, dans beaucoup de communes : voir l'arrêté complémentaire."],
+     ["Lièvre", "2026-10-18", "2026-11-22", "Avec plan de chasse. Ailleurs : un ou deux jours seulement, ou rien. Voir l'arrêté complémentaire."],
      ["Renard", "2026-06-01", "2026-09-19", "Seulement avec une autorisation chevreuil ou sanglier."],
      ["Renard", "2026-09-20", "2027-02-28", ""],
-     ["Bécasse des bois", "2026-09-20", "2027-02-20", "3 par semaine, 30 par saison. À partir du 11 janvier : seulement avec un chien d'arrêt ou de rapport muni d'un repérage sonore."]
+     ["Bécasse des bois", "2026-09-20", "2027-02-20", "3 par semaine, 30 par saison. À partir du 11 janvier : seulement avec un chien muni d'un repère sonore."]
     ],
-    "regles": ["Heures : de 9 h à 17 h 30 jusqu'au 10 janvier, de 9 h à 18 h 30 ensuite. Exceptions : grand gibier, renard, ragondin, gibier d'eau.", "Pigeons : seulement à l'affût du 11 janvier au 10 février. Pigeon ramier : seulement à un poste fixe construit du 11 au 20 février.", "Neige : chasse interdite, sauf plan de chasse (pas le lièvre), sanglier, renard, ragondin et gibier d'eau."],
+    "regles": ["Petit gibier et oiseaux de passage : de 9 h à 17 h 30 jusqu'au 10 janvier, de 9 h à 18 h 30 ensuite.", "Pigeons à partir du 11 janvier : à l'affût seulement.", "Neige : chasse interdite, sauf gibier d'eau, sanglier, renard, ragondin et plan de chasse (pas le lièvre)."],
     "sources": [
-     ["Arrêté préfectoral du 27 mai 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-35.pdf"]
+     ["Arrêté préfectoral du 27 mai 2026", "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-35.pdf"],
+     ["Arrêté complémentaire (faisan et lièvre)", "https://www.domagne.fr/assets/uploads/Publications/Actualit%C3%A9s/2026_06_12_DDTM_AP_ouv-et-clot_2026-2027_compl%C3%A9mentaire_signe.pdf"]
     ],
     "verifie": "2026-12-30"
    },
