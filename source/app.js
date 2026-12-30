@@ -20,9 +20,21 @@ const get=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(25000)});i
 
 // --- carte
 const map=L.map('map',{zoomControl:false,minZoom:5,attributionControl:false}).setView([46.2,2.4],5);
-const ign=(l,f)=>L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+l+'&STYLE=normal&FORMAT='+f+'&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{maxZoom:18});
-const plan=ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','image/png').addTo(map),air=ign('ORTHOIMAGERY.ORTHOPHOTOS','image/jpeg');
-$('view').onclick=()=>{const p=map.hasLayer(plan);map.removeLayer(p?plan:air).addLayer(p?air:plan);$('view').textContent=p?'Vue plan':'Vue avion'};
+const ign=(l,f,o={})=>L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+l+'&STYLE='+encodeURIComponent(o.style||'normal')+'&FORMAT='+f+'&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{maxZoom:18,...o});
+const plan=ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','image/png').addTo(map),air=ign('ORTHOIMAGERY.ORTHOPHOTOS','image/jpeg'),
+  cad=ign('CADASTRALPARCELS.PARCELLAIRE_EXPRESS','image/png',{style:'PCI vecteur',minZoom:13,zIndex:3}),wood=ign('FORETS.PUBLIQUES','image/png',{style:'FORETS PUBLIQUES ONF',maxNativeZoom:16,minZoom:6,zIndex:2,opacity:.6});
+const TIP={cad:'Limites de terrain (cadastre). Elles ne disent pas qui a le droit de chasse : demandez à la mairie ou à la société de chasse.',wood:'En couleur : les forêts publiques. Il faut quand même un droit de chasse pour y chasser.'};
+function tip(){const c=map.hasLayer(cad),w=map.hasLayer(wood),t=$('tip');t.hidden=!c&&!w;
+  t.firstChild.textContent=(c&&w?TIP.cad+' En couleur : les forêts publiques.':c?TIP.cad:TIP.wood)+(c&&map.getZoom()<13?' Zoomez pour les voir.':'')}
+map.on('zoomend',tip);$('tip').lastChild.onclick=()=>{cad.remove();wood.remove();tip()};
+$('view').onclick=()=>{
+  const box=el('div','in'),h=el('h2','','Choisir la carte');h.id='dt';
+  const row=(t,on,act,c='opt')=>{const b=el('button',c);b.append(el('i'),el('span','',t));b.setAttribute('aria-pressed',on());b.onclick=()=>{act();history.back()};return b};
+  const sw=l=>{map.hasLayer(l)?l.remove():l.addTo(map);tip()};
+  box.append(h,el('h3','','Le fond'),row('Plan',()=>map.hasLayer(plan),()=>{air.remove();plan.addTo(map)}),row('Photo vue du ciel',()=>map.hasLayer(air),()=>{plan.remove();air.addTo(map)}),
+    el('h3','','À ajouter dessus'),row('Limites de terrain',()=>map.hasLayer(cad),()=>{sw(cad);if(map.hasLayer(cad)&&map.getZoom()<15){snap(2);map.setView(pt||map.getCenter(),16)}},'opt sq'),row('Forêts publiques',()=>map.hasLayer(wood),()=>{sw(wood);if(map.hasLayer(wood))snap(2)},'opt sq'),
+    el('p','note','Les limites viennent du cadastre. Elles ne disent pas qui a le droit de chasse.'));
+  open(box)};
 $('plus').onclick=()=>map.zoomIn();$('less').onclick=()=>map.zoomOut();
 
 // --- panneau qui glisse : 0 = grand, 1 = moitié, 2 = petit
@@ -55,7 +67,7 @@ async function pick(ll,r=8){
   pin=L.marker(pt,{icon:L.divIcon({className:'pin'}),interactive:false}).addTo(map);
   $('place').textContent='On regarde…';$('sub').textContent='Quelques secondes.';$('me').hidden=true;$('me').style.display='none';
   const w=el('div','grid');w.style.marginTop='14px';for(let i=0;i<4;i++)w.append(el('div','wait'));$('out').replaceChildren(w);
-  snap(1);$('list').scrollTop=0;show();
+  snap(1);$('list').scrollTop=0;show();weather(me);$('mine').hidden=true;
   try{
     const [g,c]=await Promise.all([get(GB+'?'+params({phylumKey:44,limit:0,facet:'scientificName',facetLimit:1000})),
       get('https://geo.api.gouv.fr/communes?lat='+pt.lat+'&lon='+pt.lng+'&fields=nom,code,departement').catch(()=>undefined)]);
@@ -78,8 +90,10 @@ function draw(){
   const rows=(hunt?(sea?[]:HUNT):FISH).map(([g,n,s,r])=>({g,n,s,r,c:count(found,s)})).filter(x=>x.c);
   $('sub').textContent=(rows.length?rows.length+(hunt?' gibiers':' poissons')+' à moins de ':'Rien de signalé à moins de ')+km+' km';
   if(rows.length===1)$('sub').textContent='1 '+(hunt?'gibier':'poisson')+' à moins de '+km+' km';
+  const w=el('button');w.id='wx';w.onclick=weatherPage;out.append(w);wxBox();
   if(sea&&hunt)out.append(el('p','note','Ce point est en mer ou hors de France. Appuyez sur Pêche, ou touchez la terre.'));
   if(rows.length&&dep())out.append(rules());
+  const m=el('button','go alt','Mes coins');m.onclick=coinsPage;out.append(m);
   for(const g of new Set(rows.map(x=>x.g))){
     out.append(el('h3','',g));const box=el('div','grid');
     for(const x of rows.filter(x=>x.g===g).sort((a,b)=>b.c-a.c)){
@@ -90,6 +104,65 @@ function draw(){
   if(rows.length<6&&km<20&&!(sea&&hunt)){const b=el('button','go','Chercher plus loin (20 km)');b.onclick=()=>pick(pt,20);out.append(b)}
 }
 $('modes').onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;$('list').scrollTop=0;draw();if(at===2)snap(1)};
+
+// --- météo : MET Norway (CC BY 4.0, usage commercial permis). Le navigateur respecte la durée de cache du serveur.
+const TZ={971:'America/Guadeloupe',972:'America/Martinique',973:'America/Cayenne',974:'Indian/Reunion',976:'Indian/Mayotte'};
+const zone=()=>TZ[commune?.departement?.code]||'Europe/Paris';
+const hm=d=>d?d.toLocaleTimeString('fr-FR',{timeZone:zone(),hour:'2-digit',minute:'2-digit'}).replace(':',' h '):'—';
+const dayKey=d=>d.toLocaleDateString('sv-SE',{timeZone:zone()});
+// lever et coucher : formule de l'almanach, soleil à 0,833° sous l'horizon
+function sun(day,la,lo){const r=Math.PI/180,n=Math.round(Date.parse(day+'T12:00Z')/864e5-10957.5),j=n-lo/360,M=(357.5291+.98560028*j)%360,C=1.9148*Math.sin(M*r)+.02*Math.sin(2*M*r)+.0003*Math.sin(3*M*r),l=(M+C+282.9372)%360,
+  t=j+.0053*Math.sin(M*r)-.0069*Math.sin(2*l*r),sd=Math.sin(l*r)*Math.sin(23.44*r),w=(Math.sin(-.833*r)-Math.sin(la*r)*sd)/(Math.cos(la*r)*Math.cos(Math.asin(sd)));
+  if(Math.abs(w)>1)return [];const H=Math.acos(w)/r/360,ms=x=>new Date((x+10957.5)*864e5);return [ms(t-H),ms(t+H)]}
+const kmh=v=>Math.round(v*3.6/5)*5,force=v=>v<1.6?'Presque pas de vent':v<5.5?'Vent léger':v<10.8?'Vent moyen':v<17.2?'Vent fort':'Vent très fort';
+const SIDE=['du nord','du nord-est',"de l'est",'du sud-est','du sud','du sud-ouest',"de l'ouest",'du nord-ouest'];
+const wind=o=>o.wind_speed<1.6?force(o.wind_speed):force(o.wind_speed)+', '+kmh(o.wind_speed)+' km/h, vient '+SIDE[Math.round(o.wind_from_direction/45)%8];
+const sky=c=>!c?'':/thunder/.test(c)?'Orages':/snow/.test(c)?'Neige':/sleet/.test(c)?'Pluie et neige':/heavyrain/.test(c)?'Forte pluie':/lightrain/.test(c)?'Petite pluie':/rain/.test(c)?'Pluie':/fog/.test(c)?'Brouillard':/^cloudy/.test(c)?'Ciel couvert':/partly/.test(c)?'Soleil et nuages':'Beau temps';
+let wx=null;
+async function weather(me){wx=null;
+  try{const r=await get('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+pt.lat.toFixed(3)+'&lon='+pt.lng.toFixed(3));if(me!==run)return;wx=r.properties.timeseries.map(x=>({t:new Date(x.time),...x.data}))}
+  catch{if(me!==run)return;wx=false}
+  wxBox()}
+const now=()=>wx.filter(x=>x.t<=Date.now()+18e5).at(-1)||wx[0];
+function wxBox(){const b=$('wx');if(!b)return;b.replaceChildren();
+  if(wx===null)return b.append(el('b','','Météo'),'On cherche…');
+  if(!wx||!wx.length)return b.append(el('b','','Météo indisponible'),'Touchez pour réessayer.');
+  const n=now(),o=n.instant.details;b.append(el('b','',Math.round(o.air_temperature)+' °C, '+sky((n.next_1_hours||n.next_6_hours)?.summary.symbol_code).toLowerCase()),wind(o)+'. Voir la météo')}
+function rain(a){let s=0,end=0;for(const x of a){if(x.t<end)continue;const k=x.next_1_hours?1:6,p=x['next_'+k+'_hours'];if(p){s+=p.details.precipitation_amount;end=+x.t+k*36e5}}return s}
+const wet=v=>v<.2?'Pas de pluie':v<2?'Un peu de pluie':v<10?'Pluie ('+Math.round(v)+' mm)':'Beaucoup de pluie ('+Math.round(v)+' mm)';
+function weatherPage(){
+  if(!wx){if(wx===false){wx=null;wxBox();weather(run)}return}
+  const box=el('div','in'),h=el('h2','','Météo');h.id='dt';const n=now(),o=n.instant.details,today=dayKey(new Date()),[up,dn]=sun(today,pt.lat,pt.lng);
+  const line=(t,...x)=>{const r=el('div','row');r.append(el('b','',t),...x.filter(Boolean).map(s=>el('span','',s)));return r};
+  const part=a=>{const w=a.reduce((m,x)=>x.instant.details.wind_speed>m.wind_speed?x.instant.details:m,a[0].instant.details),T=a.map(x=>x.instant.details.air_temperature),lo=Math.round(Math.min(...T)),hi=Math.round(Math.max(...T));return [lo===hi?lo+' °C':'De '+lo+' à '+hi+' °C',wet(rain(a)),wind(w)]};
+  const sb=el('div','sun');for(const [a,d] of [['Lever du soleil',up],['Coucher du soleil',dn]]){const p=el('p','',a);p.append(el('b','',hm(d)));sb.append(p)}
+  box.append(h,el('p','',$('place').textContent),el('p','big',Math.round(o.air_temperature)+' °C, '+sky((n.next_1_hours||n.next_6_hours)?.summary.symbol_code).toLowerCase()),el('p','',wind(o)+'.'),sb);
+  if(o.wind_speed>=10.8)box.append(el('p','note',"Vent fort : attention aux arbres et aux branches, et au bord de l'eau."));
+  const hour=x=>+x.t.toLocaleTimeString('en-GB',{timeZone:zone(),hour:'2-digit'}).slice(0,2),days=new Map;for(const x of wx){const k=dayKey(x.t);days.has(k)||days.set(k,[]);days.get(k).push(x)}
+  let i=0;for(const [k,a] of days){if(k<today||i>6)continue;const nm=new Date(k+'T12:00Z').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}),t=(k===today?"Aujourd'hui, ":i===1?'Demain, ':'')+nm;
+    if(i<2){box.append(el('h3','',t[0].toUpperCase()+t.slice(1)));for(const [p,f,g] of [['Nuit',0,6],['Matin',6,12],['Après-midi',12,18],['Soir',18,24]]){const q=a.filter(x=>hour(x)>=f&&hour(x)<g);if(q.length>1||q.length&&k!==today)box.append(line(p,...part(q)))}
+      if(k!==today){const [u,v]=sun(k,pt.lat,pt.lng);box.append(line('Soleil','De '+hm(u)+' à '+hm(v)))}}
+    else if(a.length>2){if(i===2)box.append(el('h3','','Les jours suivants'));const [u,v]=sun(k,pt.lat,pt.lng);box.append(line(t[0].toUpperCase()+t.slice(1),...part(a),'Soleil de '+hm(u)+' à '+hm(v)))}
+    i++}
+  const c=el('p','small','Prévisions : ');c.append(link('MET Norway','https://api.met.no/'),', ',link('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/deed.fr'),', résumées par cette appli. Heures du soleil calculées sur le téléphone. En mer ou en cas de danger, regardez ',link('Météo-France','https://meteofrance.com/'),'.');
+  box.append(c);open(box)}
+
+// --- mes coins : gardés sur ce téléphone seulement
+const coins=()=>{try{const a=JSON.parse(localStorage.getItem('cp-coins'));return Array.isArray(a)?a:[]}catch{return []}};
+const keep=a=>{try{localStorage.setItem('cp-coins',JSON.stringify(a));return true}catch{return false}};
+let marks=L.layerGroup().addTo(map);
+function showCoins(){marks.clearLayers();for(const c of coins())L.marker([c.a,c.o],{icon:L.divIcon({className:'coin'}),title:c.n,alt:c.n}).on('click',()=>pick([c.a,c.o])).addTo(marks);$('mine').hidden=!!pt||!coins().length}
+function coinsPage(){
+  const box=el('div','in'),h=el('h2','','Mes coins');h.id='dt';box.append(h);const said=el('p','note','');said.hidden=true;said.setAttribute('role','status');
+  if(pt){const i=el('input');i.id='nm';i.maxLength=40;i.value=$('place').textContent==='Pas de réponse'?'':$('place').textContent;i.setAttribute('aria-label','Nom du coin');const b=el('button','go',"Garder l'endroit affiché");
+    b.onclick=()=>{const ok=keep([...coins(),{n:i.value.trim()||'Mon coin',a:+pt.lat.toFixed(5),o:+pt.lng.toFixed(5)}]);said.hidden=false;said.textContent=ok?'C\'est enregistré.':'Impossible : ce téléphone refuse de garder les données.';if(ok){b.remove();i.remove();lab.remove();list()}};
+    const lab=el('p','','Donnez-lui un nom :');box.append(lab,i,b)}
+  const l=el('div');box.append(said,l,el('p','note','Vos coins restent sur ce téléphone. Personne d\'autre ne les voit. Si vous changez de téléphone ou effacez les données du navigateur, ils sont perdus.'));
+  function list(){const a=coins();l.replaceChildren(el('h3','',a.length?'Mes endroits':'Aucun endroit gardé pour le moment'));
+    a.forEach((c,k)=>{const r=el('div','two'),g=el('button','go',c.n),x=el('button','go del','Effacer');g.onclick=()=>{history.back();pick([c.a,c.o])};
+      x.onclick=()=>{if(x.dataset.sure){keep(coins().filter((_,j)=>j!==k));list()}else{x.dataset.sure=1;x.textContent='Vraiment ?'}};r.append(g,x);l.append(r)});showCoins()}
+  list();open(box)}
+$('mine').onclick=coinsPage;
 
 // --- fiche : le bouton retour du téléphone la ferme aussi
 const dlg=$('dlg');
@@ -111,7 +184,7 @@ async function detail(x){
     when.textContent=ys.length?'Vu ici en '+Math.max(...ys):'Date inconnue'}catch{when.textContent='Date indisponible'}
 }
 $('info').onclick=()=>{
-  const box=el('div','in'),h=el('h2','','Sources et photos');h.id='dt';box.append(h,el('p','','Carte : IGN. Communes : geo.api.gouv.fr. Signalements : GBIF, seulement ceux sous licence CC BY 4.0. Fond de carte affiché avec Leaflet.'));
+  const box=el('div','in'),h=el('h2','','Sources et photos');h.id='dt';box.append(h,el('p','','Carte, photos du ciel et limites de terrain (cadastre) : IGN et DGFiP, Géoplateforme. Forêts publiques : ONF. Licence Ouverte 2.0. Météo : MET Norway, CC BY 4.0. Communes : geo.api.gouv.fr. Signalements : GBIF, seulement ceux sous licence CC BY 4.0. Fond de carte affiché avec Leaflet.'));
   if(pt){const b=el('button','go','Qui a fourni les données ici ?');b.onclick=async()=>{b.disabled=true;b.textContent='Quelques secondes…';
     try{const k=(await get(GB+'?'+params({phylumKey:44,limit:0,facet:'datasetKey',facetLimit:60}))).facets?.[0]?.counts||[];
       const n=await Promise.all(k.map(c=>get('https://api.gbif.org/v1/dataset/'+c.name).then(r=>[r.title,'https://doi.org/'+r.doi]).catch(()=>[c.name,'https://www.gbif.org/dataset/'+c.name])));
@@ -134,6 +207,6 @@ async function search(){const q=$('q').value.trim(),me=++sn;if(q.length<2)return
   }catch{if(me===sn)$('hits').replaceChildren(el('p','','Pas de réponse. Touchez la carte.'))}}
 $('q').oninput=()=>{clearTimeout(t);t=setTimeout(search,250)};
 $('top').onsubmit=e=>{e.preventDefault();clearTimeout(t);search()};
-snap(1);draw();
+snap(1);draw();showCoins();
 try{const l=JSON.parse(localStorage.getItem('cp-last'));if(l)pick(l)}catch{}
 }
