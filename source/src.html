@@ -69,7 +69,7 @@ dialog::backdrop{background:#0008}
 .big{font-size:28px;color:var(--acc)}
 .small{font-size:17px;color:var(--soft)}
 .in a:not(.go),#list a:not(.go){color:var(--link);font-weight:600}
-.back{position:sticky;bottom:calc(14px + var(--safe));display:block;margin:-96px 16px 0;width:calc(100% - 32px);height:66px;border-radius:16px;background:var(--deep);color:#fff;font-size:23px;font-weight:600;box-shadow:0 4px 16px #0005}
+.foot{position:sticky;bottom:0;margin-top:-94px;padding:12px 16px calc(12px + var(--safe));background:var(--bg)}#body:focus{outline:0}.back{display:block;width:100%;height:66px;border-radius:16px;background:var(--deep);color:#fff;font-size:23px;font-weight:600;box-shadow:0 4px 16px #0005}
 .night #modes [aria-pressed=false]{color:var(--soft)}.night .back{background:#2c6645}.pin{width:26px!important;height:26px!important;margin:-13px 0 0 -13px!important;border-radius:50%;background:var(--mode);border:5px solid #fff;box-shadow:0 2px 8px #0008}
 .coin{width:24px!important;height:24px!important;margin:-12px 0 0 -12px!important;border-radius:6px;transform-origin:center;background:var(--sun);border:4px solid var(--deep);box-shadow:0 2px 8px #0008}
 #brand{display:flex;align-items:center;gap:14px;margin:18px 0 0;font:700 27px "Barlow Condensed","Arial Narrow",sans-serif;color:var(--deep)}#brand img{border-radius:12px}
@@ -163,7 +163,7 @@ details summary{min-height:52px;display:flex;align-items:center;font-weight:600;
 .phs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.phs figure{margin:0}.phs img{width:100%;border-radius:12px}
 .chk{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;min-height:56px;padding:8px 0;border-bottom:2px solid var(--line);font-size:20px;line-height:1.25}.chk input{width:30px;height:30px;margin:0;accent-color:var(--acc)}.chk input:checked+span{text-decoration:line-through;color:var(--soft)}
 .rec{border-bottom:2px solid var(--line)}.rec summary{text-decoration:none;justify-content:space-between;gap:12px;min-height:64px;font-size:21px}
-@media print{body>*:not(#dlg){display:none!important}html,body{height:auto!important;overflow:visible!important;background:#fff!important}#dlg{position:static!important;display:block!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;border:0;background:#fff!important;color:#000!important}#dlg::backdrop{display:none}.nop,.back{display:none!important}tr,figure{break-inside:avoid}}
+@media print{body>*:not(#dlg){display:none!important}html,body{height:auto!important;overflow:visible!important;background:#fff!important}#dlg{position:static!important;display:block!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;border:0;background:#fff!important;color:#000!important}#dlg::backdrop{display:none}.nop,.foot{display:none!important}tr,figure{break-inside:avoid}}
 @media(min-width:900px){#poste{left:16px;right:auto;width:440px;margin:0;max-height:calc(90dvh / var(--z))}}
 </style></head><body>
 <div id="map" aria-label="Carte de France"></div>
@@ -179,7 +179,7 @@ details summary{min-height:52px;display:flex;align-items:center;font-weight:600;
 <section id="poste" aria-label="Mon poste et le vent" hidden></section>
 <nav id="nav" aria-label="Mes pages"></nav>
 <section id="hello" hidden><div><h1>{{COURT}}<small>{{SUITE}}</small></h1><p>Chasse et pêche près de chez vous&nbsp;: ce qui est ouvert aujourd'hui, les dates, les règles, les tailles et la météo.</p><button class="go" id="me">Se localiser</button><button class="go alt" id="find">Chercher une commune</button><button class="go alt" id="mine" hidden>Mes coins</button><div id="hoff" hidden><b>Pas de réseau. Ceci marche quand même :</b><button class="go alt" id="h-tips">Conseils et 112</button><button class="go alt" id="h-book">Mon carnet</button></div></div></section>
-<dialog id="dlg" aria-labelledby="dt"><div id="body"></div><button class="back" id="back">Retour</button></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div id="body" tabindex="-1"></div><div class="foot"><button class="back" id="back">Retour</button></div></dialog>
 <script>/*LEAFLET_JS*/</script>
 <script>/*APP_JS*/</script>
 <noscript><p>Cette appli de chasse et de pêche a besoin de JavaScript pour afficher la carte, les dates et les règles.</p></noscript>

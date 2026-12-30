@@ -106,7 +106,7 @@ function monthPage(){
   show();open(box)}
 
 // --- mes coins : la rivière la plus proche monte ou baisse, et le poste
-const coinTools=c=>{if(mode!=='hunt')return [];const b=el('button','go alt slim');b.innerHTML=icon('wind',24);b.append(' Le vent à ce poste');b.onclick=()=>{history.back();setTimeout(()=>openPoste(c),90)};return [b]};
+const coinTools=c=>{if(mode!=='hunt')return [];const b=el('button','go alt slim');b.innerHTML=icon('wind',24);b.append(' Le vent à ce poste');b.onclick=()=>{home();setTimeout(()=>openPoste(c),90)};return [b]};
 async function rivers(l,a,from=0){await null;if(mode!=='fish'||!l.isConnected)return;
   // l'un après l'autre, pour ne pas surcharger le service public ; la suite sur demande
   const P=[...l.querySelectorAll('.riv')];for(let k=from;k<Math.min(a.length,from+10);k++){const p=P[k];p.hidden=false;p.textContent='On regarde la rivière…';
@@ -139,7 +139,7 @@ const FILE=norm('{{COURT}}').replace(/[^a-z]+/g,'-');
 async function yearPage(y){
   const box=el('div','in'),pg=el('div','bil'),A=book().filter(x=>x.d.startsWith(y)).sort((p,q)=>p.d<q.d?-1:1),h=el('h2','','Mon année '+y);h.id='dt';pg.append(h,el('p','','{{NOM}}'));
   const S={},big={},days=new Set(A.map(x=>x.d)).size;for(const x of A)if(x.e){const s=S[x.m+x.e]||={e:x.e,m:x.m,n:0,t:0};s.n+=x.n;s.t=Math.max(s.t,x.t||0)}
-  const s=el('div','sun');for(const [t,c] of [['Jours dehors',days],['Prises',A.reduce((q,x)=>q+x.n,0)]]){const p=el('p','',t);p.append(el('b','',c+''));s.append(p)}pg.append(s);
+  const s=el('div','sun');for(const [t,c] of [[days>1?'Jours dehors':'Jour dehors',days],['Prises',A.reduce((q,x)=>q+x.n,0)]]){const p=el('p','',t);p.append(el('b','',c+''));s.append(p)}pg.append(s);
   const tab=(H,L)=>{const t=el('table'),r=el('tr');for(const c of H)r.append(el('th','',c));t.append(r);for(const l of L){const q=el('tr');for(const c of l)q.append(el('td','',c+''));t.append(q)}return t};
   for(const [m,n,u] of [['hunt','Chasse','kg'],['fish','Pêche','cm']]){const L=Object.values(S).filter(x=>x.m===m).sort((p,q)=>q.n-p.n);if(L.length)pg.append(el('h3','',n),tab([m==='hunt'?'Gibier':'Poisson','Nombre',m==='hunt'?'Plus lourd':'Plus grand'],L.map(x=>[x.e,x.n,x.t?num(x.t)+' '+u:'non noté'])))}
   if(A.some(x=>x.m==='hunt'))pg.append(counter(y===dayKey(new Date).slice(0,4)?dayKey(new Date):y+'-12-31'));
@@ -174,7 +174,7 @@ function copyPage(){
   const b=el('button','go','Garder une copie'),fi=el('input','hid'),lb=el('label','go alt pho');fi.type='file';fi.accept='.json,application/json';fi.id='cp-f';lb.append(fi,el('span','','Reprendre une copie'));
   b.onclick=async()=>{b.disabled=true;try{const [f,n,lost]=await backup();save(f,FILE+'-copie-'+dayKey(new Date)+'.json');say('Copie faite : '+coins().length+' coin'+(coins().length>1?'s':'')+' et '+n+' sortie'+(n>1?'s':'')+(lost?'. '+lost+' photo'+(lost>1?'s':'')+' manquante'+(lost>1?'s':''):'')+'. Le fichier est dans vos téléchargements. Envoyez-le sur l\'autre téléphone.',!lost)}catch{say('La copie n\'a pas marché. Il manque peut-être de place.')}b.disabled=false};
   fi.onchange=async()=>{const f=fi.files[0];if(!f)return;say('Un instant…');try{const r=await restore(await f.text());showCoins();redo?.();say('C\'est repris : '+r.c+' coin'+(r.c>1?'s':'')+' et '+r.s+' sortie'+(r.s>1?'s':'')+' ajoutés.'+(r.same?' '+r.same+' y étaient déjà.':'')+(r.lost?' '+r.lost+' photo'+(r.lost>1?'s':'')+' n\'ont pas pu être reprises.':''),1)}catch(e){say(e.message==='place'?'Il manque de place sur ce téléphone. Rien n\'a été changé.':'Ce fichier n\'est pas une copie de l\'appli. Rien n\'a été changé.')}fi.value=''};
-  box.append(h,el('p','','Vos coins, votre carnet et vos photos dans un seul fichier.'),st,b,lb,el('p','note','Pour changer de téléphone : 1. Gardez une copie ici. 2. Envoyez-vous le fichier. 3. Ouvrez l\'appli sur l\'autre téléphone, puis « Reprendre une copie ». Rien n\'est effacé : les nouvelles sorties s\'ajoutent.'),el('p','note','Le fichier montre vos coins et vos photos. Ne le donnez pas à n\'importe qui.'),full());open(box)}
+  box.append(h,el('p','','Vos coins, votre carnet et vos photos dans un seul fichier.'),st,b,lb,el('p','note','Pour changer de téléphone : 1. Gardez une copie ici. 2. Envoyez-vous le fichier. 3. Ouvrez l\'appli sur l\'autre téléphone, puis « Reprendre une copie ». Rien n\'est effacé : les nouvelles sorties s\'ajoutent.'),el('p','note','Le fichier montre vos coins et vos photos. Ne le donnez pas à n\'importe qui.'));open(box)}
 
 // --- le sac, à cocher
 function bagPage(){

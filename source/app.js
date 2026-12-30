@@ -21,7 +21,8 @@ const {ART,KNOT,TIPS,box:fig,MOIS,MONT,EAUX,VIF,SAC,HYG,REC,BEC}=/*CONSEILS*/{};
 const $=i=>document.getElementById(i), GB='https://api.gbif.org/v1/occurrence/search', YEAR=new Date().getFullYear();
 let mode='hunt';try{if(localStorage.getItem('cp-mode')==='fish')mode='fish'}catch{}
 let pt=null,km=8,found=null,commune=null,run=0,ring,pin;
-const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=fr(x);return e};
+const fr=x=>String(x).replace(/ (?=[:;?!»])/g,'\u00a0').replace(/« /g,'«\u00a0'); // jamais un « : » ou un « » » seul au début d'une ligne
 const link=(t,h,c)=>{const a=el('a',c,t);a.href=h;a.target='_blank';a.rel='noopener';return a};
 // une réponse gardée par sw.js porte l'heure où elle a été reçue
 const AGE=new WeakMap,get=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error(r.status);const j=await r.json(),t=+r.headers.get('x-garde');if(t&&j&&typeof j==='object')AGE.set(j,t);return j};
@@ -138,7 +139,7 @@ const nth=(y,m,w,n)=>{const d=new Date(Date.UTC(y,m-1,1,12)),k=(w-d.getUTCDay()+
 const last=(y,m,w)=>{const a=nth(y,m,w,5);return +a.slice(8)<=new Date(Date.UTC(y,m,0)).getUTCDate()?a:nth(y,m,w,4)};
 const SEA='En mer et estuaire',BAN=['Anguille'];
 function natFish(n){const y=+today().slice(0,4),c1=[],c2=[];for(const k of [y,y+1]){const a=nth(k,3,6,2),z=nth(k,9,0,3),o=nth(k,5,6,3),b=last(k,4,6),e=k+'-12-31';
-    c1.push([n==='Ombre commun'?o:n==='Brochet'?b:a,z]);
+    c1.push([n==='Ombre commun'?o:n==='Brochet'?next1(last(k,4,5)):a,z]); // R436-6 : à relâcher jusqu'au dernier vendredi d'avril
     if(n==='Brochet')c2.push([k+'-01-01',last(k,1,0)],[b,e]);else if(n==='Ombre commun')c2.push([o,e]);else if(['Truite fario','Omble de fontaine'].includes(n))c2.push([a,z]);else c2.push([k+'-01-01',e])}
   return {c1,c2}}
 const depFish=()=>{let D=R.peche.dep[depCode()];if(!D)return;const t=today(),end=()=>t>D.annee+'-12-31';if(end()&&D.suite)D=D.suite;return {...D,old:end(),early:t<D.annee+'-01-01'}};
@@ -345,7 +346,7 @@ function bookPage(first){
   function sumUp(a){const Y=[...new Set([year,...a.map(x=>x.d.slice(0,4))])].sort().reverse(),A=a.filter(x=>x.d.startsWith(year)),b=el('div','bilan');b.append(el('h3','','Mon année '+year));
     if(Y.length>1){const T=el('div','yrs');for(const y of Y){const k=el('button','',y);k.setAttribute('aria-pressed',y===year);k.onclick=()=>{year=y;list()};T.append(k)}b.append(T)}
     const S={},P={},big={};for(const x of A){if(x.e){S[x.e]=(S[x.e]||0)+x.n;if(x.t&&!(x.t<=big[x.m]?.t))big[x.m]=x}if(x.l)P[x.l]=(P[x.l]||0)+1}
-    const s=el('div','sun'),days=new Set(A.map(x=>x.d)).size,tot=A.reduce((q,x)=>q+x.n,0);for(const [t,c] of [['Jours dehors',days],['Prises',tot]]){const p=el('p','',t);p.append(el('b','',c+''));s.append(p)}b.append(s);
+    const s=el('div','sun'),days=new Set(A.map(x=>x.d)).size,tot=A.reduce((q,x)=>q+x.n,0);for(const [t,c] of [[days>1?'Jours dehors':'Jour dehors',days],['Prises',tot]]){const p=el('p','',t);p.append(el('b','',c+''));s.append(p)}b.append(s);
     const top=Object.entries(S).sort((p,q)=>q[1]-p[1]).slice(0,5);for(const [e,c] of top){const r=el('div','bar');r.append(el('span','',e),el('b','',c+''));r.style.setProperty('--w',c/top[0][1]*100+'%');b.append(r)}
     for(const m of ['fish','hunt']){const g=big[m];if(g)b.append(el('p','',(m==='hunt'?'Le plus lourd : ':'Le plus grand : ')+g.e+', '+num(g.t)+unit(g)+(g.l?' ('+g.l+')':'')+'.'))}
     const best=Object.entries(P).sort((p,q)=>q[1]-p[1])[0];if(best&&best[1]>1)b.append(el('p','','Votre coin de l\'année : '+best[0]+', '+best[1]+' sorties.'));
@@ -420,23 +421,26 @@ function coinsPage(){
     const lab=el('p','','Donnez-lui un nom :');box.append(lab,i,b)}
   const l=el('div');box.append(said,l,el('p','note','Vos coins restent sur ce téléphone. Personne d\'autre ne les voit. Si vous changez de téléphone ou effacez les données du navigateur, ils sont perdus : gardez une copie.'),copyBtn(),el('p','note','2 coins restent gratuits pour toujours. Coins sans limite, vent au poste et rivière de vos coins :'),full());
   function list(){const a=coins();l.replaceChildren(el('h3','',a.length?'Mes endroits':'Aucun endroit gardé pour le moment'));
-    a.forEach((c,k)=>{const r=el('div','two'),g=el('button','go',c.n),x=el('button','go del','Effacer');g.onclick=()=>{history.back();pick([c.a,c.o])};
+    a.forEach((c,k)=>{const r=el('div','two'),g=el('button','go',c.n),x=el('button','go del','Effacer');g.onclick=()=>{home();pick([c.a,c.o])};
       x.onclick=()=>{if(x.dataset.sure){keep(coins().filter((_,j)=>j!==k));list()}else{x.dataset.sure=1;x.textContent='Vraiment ?'}};r.append(g,x);l.append(r);const v=el('p','riv');v.dataset.k=k;v.hidden=true;l.append(v,...coinTools(c))});showCoins();rivers(l,a)}
-  redo=list;list();const v=seen();if(v.length){box.append(el('h3','','Derniers endroits vus'),el('p','',"Vous pouvez les revoir même sans réseau."));for(const c of v){const b=el('button','go alt',c.n);b.onclick=()=>{history.back();pick([c.a,c.o])};box.append(b)}}
+  redo=list;list();const v=seen();if(v.length){box.append(el('h3','','Derniers endroits vus'),el('p','',"Vous pouvez les revoir même sans réseau."));for(const c of v){const b=el('button','go alt',c.n);b.onclick=()=>{home();pick([c.a,c.o])};box.append(b)}}
   open(box)}
 $('mine').onclick=coinsPage;
 
 // --- fiche : le bouton retour du téléphone la ferme aussi
 const dlg=$('dlg');
 const stack=[];let from=null; // from : la photo touchée, pour y revenir
-const open=(...n)=>{if(dlg.open)stack.push([[...$('body').childNodes],dlg.scrollTop]);$('body').replaceChildren(...n);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('back').focus({preventScroll:true});history.pushState({f:1},'')};
-$('back').onclick=()=>history.back();dlg.oncancel=e=>{e.preventDefault();history.back()};
+const open=(...n)=>{if(dlg.open)stack.push([[...$('body').childNodes],dlg.scrollTop]);$('body').replaceChildren(...n);if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('body').focus({preventScroll:true});history.pushState({f:1},'')};
+$('back').onclick=()=>history.back();
+// d'un coup jusqu'à la carte, même si deux pages sont ouvertes l'une sur l'autre
+function home(){const n=stack.length+1;stack.length=0;history.go(-n)}
+dlg.oncancel=e=>{e.preventDefault();history.back()};
 const morph=(a,f,b)=>{if(!a||!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return f();
   dlg.classList.add('vt');a.style.viewTransitionName='ph';let z;const v=document.startViewTransition(()=>{a.style.viewTransitionName='';f();z=b();if(z)z.style.viewTransitionName='ph'});
   v.ready.catch(()=>{});v.finished.catch(()=>{}).then(()=>{if(z)z.style.viewTransitionName='';dlg.classList.remove('vt')})};
 const zoomTo=(i,x)=>{morph(i,()=>detail(x,i?.src),()=>document.querySelector('#photo img'));from=i};
 // fermé exprès : la saisie reste, mais l'appli ne se rouvre pas dessus
-addEventListener('popstate',()=>{if(poste&&!dlg.open)return closePoste();if(!dlg.open)return;{const k=draft();if(k)try{localStorage.setItem('cp-brouillon',JSON.stringify({...k,at:0}))}catch{}}const s=stack.pop();if(s){$('body').replaceChildren(...s[0]);dlg.scrollTop=s[1];return}
+addEventListener('popstate',()=>{if(poste&&!dlg.open)return closePoste();if(!dlg.open)return;{const k=draft();if(k)try{localStorage.setItem('cp-brouillon',JSON.stringify({...k,at:0}))}catch{}}const s=stack.pop();if(s){$('body').replaceChildren(...s[0]);dlg.scrollTop=s[1];s[0][0]?.again?.();return}
   const i=from,v=document.querySelector('#photo img');from=null;if(i?.isConnected&&v&&dlg.scrollTop<200)morph(v,()=>dlg.close(),()=>i);else dlg.close()});
 async function detail(x,src){
   const ph=el('div');ph.id='photo';const p=PHOTO[x.s[0]],box=el('div','in'),h=el('h2','',x.n);h.id='dt';
@@ -528,12 +532,12 @@ async function studyCoin(c,date){
   if(h){if(h.d>=3)say(-2,'eau qui monte');else say(1,h.d<=-3?'eau qui baisse':'niveau d\'eau stable')}
   if(r.open)r.pts+=Math.min(1,r.open/20);
   return r}
-function satPage(){
+function satPage(back){
   const box=el('div','in'),h=el('h2','','Où aller ?');h.id='dt';let date=nextDay(6),turn=0;const hunt=mode==='hunt',C=coins(),out=el('div');out.setAttribute('aria-live','polite');
   box.append(h,el('p','',(hunt?'Pour la chasse.':'Pour la pêche.')+' L\'appli compare vos coins et en conseille un.'),full());
-  if(!C.length){const b=el('button','go','Ouvrir Mes coins');b.onclick=()=>coinsPage();box.append(el('p','note','Il me faut au moins un coin gardé, et deux pour comparer. Cherchez une commune ou touchez la carte, puis « Mes coins » et « Garder l\'endroit affiché ».'),b);return open(box)}
+  if(!C.length){const b=el('button','go','Ouvrir Mes coins');b.onclick=()=>coinsPage();box.append(el('p','note','Il me faut au moins un coin gardé, et deux pour comparer. Cherchez une commune ou touchez la carte, puis « Mes coins » et « Garder l\'endroit affiché ».'),b);box.again=()=>coins().length&&satPage(1);return open(box)}
   const T=el('div','pickd');for(const [n,w] of [['Samedi',6],['Dimanche',0]]){const b=el('button','',n),k=nextDay(w);b.append(el('span','',day(k)));b.setAttribute('aria-pressed',w===6);b.onclick=()=>{date=k;for(const o of T.children)o.setAttribute('aria-pressed',o===b);go()};T.append(b)}
-  box.append(T,out);open(box);
+  box.append(T,out);back===1?$('body').replaceChildren(box):open(box);
   async function go(){const me=++turn;out.replaceChildren(el('p','note','Je regarde '+(C.length>1?'vos '+C.length+' coins':'votre coin')+'…'));
     const A=[];for(let k=0;k<C.length;k+=4){A.push(...await Promise.all(C.slice(k,k+4).map(c=>studyCoin(c,date).catch(()=>({...c,why:[],bad:[],pts:-9,fail:1})))));if(me!==turn)return;if(A.length<C.length)out.firstChild.textContent='Je regarde vos coins… '+A.length+' sur '+C.length}
     const known=r=>r.wx||r.open!=null,ok=A.filter(r=>!r.stop&&known(r)&&r.wx).sort((a,b)=>b.pts-a.pts),best=ok[0],cap=s=>s?s[0].toUpperCase()+s.slice(1):s;out.replaceChildren();
