@@ -35,7 +35,7 @@ for(const D of Object.values(R.peche.dep)){src(D);for(const l of D.lignes)for(co
 const page=async(m,n)=>{await p.click('[data-m='+m+']');await p.click('#out .go:has-text("'+n+'")');await p.waitForTimeout(400);const t=await p.innerText('#body');await p.screenshot({path:O+m+DEP[0]+'.png'});await p.click('#back');await p.waitForTimeout(200);return t};
 await p.click('#bar');await p.waitForTimeout(500);
 t=await page('hunt','Dates de chasse');A(/Aude, saison 2026-2027/.test(t)&&/Source officielle/.test(t)&&/Vérifié le/.test(t)&&/Sanglier/.test(t)&&!/undefined|Invalid|NaN/.test(t));
-t=await page('fish','Règles de pêche');A(/Brochet/.test(t)&&/1re catégorie/.test(t)&&!/undefined|Invalid|NaN/.test(t));
+t=await page('fish','Règles de pêche');A(/Géopêche/.test(t)&&/Brochet/.test(t)&&/1re catégorie/.test(t)&&!/undefined|Invalid|NaN/.test(t));
 DEP=['99','Nulle-Part'];await p.reload();await p.waitForSelector('.card');await p.click('#bar');await p.waitForTimeout(500);
 t=await page('hunt','Dates de chasse');A(/pas encore vérifié/.test(t)&&/Bécasse/.test(t)&&!/Sanglier/.test(t));t=await page('fish','Règles de pêche');A(/règles nationales/.test(t));
 DEP=['971','Guadeloupe'];await p.reload();await p.waitForSelector('.card');await p.click('#bar');await p.waitForTimeout(500);for(const [m,n] of [['hunt','Dates de chasse'],['fish','Règles de pêche']]){t=await page(m,n);A(/outre-mer/.test(t)&&!/20 février|1re catégorie/.test(t))}

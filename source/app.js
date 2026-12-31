@@ -172,7 +172,7 @@ function fishPage(){
   else if(D.early)box.append(el('p','note',"Ces règles commencent le 1er janvier "+D.annee+"."));
   else if(D.old)box.append(el('p','note',"Attention : l'arrêté "+D.annee+" de ce département est fini. Les dates ci-dessous sont les dates nationales. Vérifiez le nouvel arrêté."));
   else if(D.annee+''===today().slice(0,4)&&today()>D.annee+'-12-01')box.append(el('p','note',"Ces règles s'arrêtent le 31 décembre "+D.annee+". L'arrêté "+(D.annee+1)+(D.suite?" n'est pas encore signé. L'appli montrera le projet de la préfecture, avec un avertissement.":" n'est pas encore trouvé.")));
-  box.append(el('p','',"1re catégorie : surtout les rivières à truites. 2e catégorie : les autres rivières, les canaux et beaucoup d'étangs. Demandez à votre association de pêche si vous ne savez pas."));
+  box.append(el('p','',"1re catégorie : surtout les rivières à truites. 2e catégorie : les autres rivières, les canaux et beaucoup d'étangs. Demandez à votre association de pêche si vous ne savez pas."),link('Voir la catégorie de ma rivière sur Géopêche','https://www.geopeche.com/','go'),el('p','note',"Carte gratuite des fédérations de pêche. Elle ne couvre pas tous les départements."));
   const u=el('ul','note rule');u.append(...[...(D?.regles||[]),...c.regles].map(x=>el('li','',x)));box.append(u);
   for(const g of new Set(FISH.map(x=>x[0])))if(g!==SEA)box.append(el('h3','',g),...FISH.filter(x=>x[0]===g).map(x=>fishRow(x[1])));
   box.append(el('h3','',SEA),fishRow('Bar (loup)','Pêche en mer'));

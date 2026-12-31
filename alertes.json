@@ -1,7 +1,7 @@
 {
  "application": "Pas Bredouille : chasse, pêche",
  "etat": "Préparé, pas branché",
- "prepare": "2026-12-30",
+ "prepare": "2026-12-31",
  "choix": "La personne choisit ses départements, ses poissons et ses gibiers. Une seule alerte par jour : s'il y en a plusieurs, on les réunit.",
  "chaque_annee": [
   {
@@ -40,6 +40,51 @@
   }
  ],
  "dates": [
+  {
+   "jour": "2027-01-03",
+   "heure": "18:00",
+   "dep": "14",
+   "mode": "chasse",
+   "titre": "Faisan : plus qu'une semaine",
+   "texte": "Dans ce département (Calvados), le dernier jour est le 10 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-14.pdf"
+  },
+  {
+   "jour": "2027-01-03",
+   "heure": "18:00",
+   "dep": "22",
+   "mode": "chasse",
+   "titre": "Lapin de garenne : plus qu'une semaine",
+   "texte": "Dans ce département (Côtes-d'Armor), le dernier jour est le 10 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-22.pdf"
+  },
+  {
+   "jour": "2027-01-03",
+   "heure": "18:00",
+   "dep": "22",
+   "mode": "chasse",
+   "titre": "Perdrix rouge : plus qu'une semaine",
+   "texte": "Dans ce département (Côtes-d'Armor), le dernier jour est le 10 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-22.pdf"
+  },
+  {
+   "jour": "2027-01-03",
+   "heure": "18:00",
+   "dep": "22",
+   "mode": "chasse",
+   "titre": "Perdrix grise : plus qu'une semaine",
+   "texte": "Dans ce département (Côtes-d'Armor), le dernier jour est le 10 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-22.pdf"
+  },
+  {
+   "jour": "2027-01-03",
+   "heure": "18:00",
+   "dep": "22",
+   "mode": "chasse",
+   "titre": "Faisan : plus qu'une semaine",
+   "texte": "Dans ce département (Côtes-d'Armor), le dernier jour est le 10 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-22.pdf"
+  },
   {
    "jour": "2027-01-03",
    "heure": "18:00",
@@ -115,6 +160,78 @@
   {
    "jour": "2027-01-03",
    "heure": "18:00",
+   "dep": "38",
+   "mode": "chasse",
+   "titre": "Lapin de garenne : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 10 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-38.pdf"
+  },
+  {
+   "jour": "2027-01-03",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "chasse",
+   "titre": "Faisan : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 10 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-38.pdf"
+  },
+  {
+   "jour": "2027-01-03",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "chasse",
+   "titre": "Perdrix rouge : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 10 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-38.pdf"
+  },
+  {
+   "jour": "2027-01-03",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "chasse",
+   "titre": "Perdrix grise : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 10 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-38.pdf"
+  },
+  {
+   "jour": "2027-01-03",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "chasse",
+   "titre": "Perdrix rouge : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 10 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-56.pdf"
+  },
+  {
+   "jour": "2027-01-03",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "chasse",
+   "titre": "Perdrix grise : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 10 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-56.pdf"
+  },
+  {
+   "jour": "2027-01-03",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "chasse",
+   "titre": "Faisan : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 10 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-56.pdf"
+  },
+  {
+   "jour": "2027-01-03",
+   "heure": "18:00",
+   "dep": "76",
+   "mode": "chasse",
+   "titre": "Faisan : plus qu'une semaine",
+   "texte": "Dans ce département (Seine-Maritime), le dernier jour est le 10 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-76.pdf"
+  },
+  {
+   "jour": "2027-01-03",
+   "heure": "18:00",
    "dep": "80",
    "mode": "chasse",
    "titre": "Faisan : plus qu'une semaine",
@@ -129,6 +246,42 @@
    "titre": "Faisan : plus qu'une semaine",
    "texte": "Dans ce département (Tarn), le dernier jour est le 10 janvier.",
    "source": "https://www.chasse-nature-occitanie.fr/tarn/documents/AR-O-F-2026.pdf"
+  },
+  {
+   "jour": "2027-01-03",
+   "heure": "18:00",
+   "dep": "83",
+   "mode": "chasse",
+   "titre": "Lièvre : plus qu'une semaine",
+   "texte": "Dans ce département (Var), le dernier jour est le 10 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-83.pdf"
+  },
+  {
+   "jour": "2027-01-03",
+   "heure": "18:00",
+   "dep": "83",
+   "mode": "chasse",
+   "titre": "Lapin de garenne : plus qu'une semaine",
+   "texte": "Dans ce département (Var), le dernier jour est le 10 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-83.pdf"
+  },
+  {
+   "jour": "2027-01-03",
+   "heure": "18:00",
+   "dep": "85",
+   "mode": "chasse",
+   "titre": "Faisan : plus qu'une semaine",
+   "texte": "Dans ce département (Vendée), le dernier jour est le 10 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-85.pdf"
+  },
+  {
+   "jour": "2027-01-03",
+   "heure": "18:00",
+   "dep": "85",
+   "mode": "chasse",
+   "titre": "Lapin de garenne : plus qu'une semaine",
+   "texte": "Dans ce département (Vendée), le dernier jour est le 10 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-85.pdf"
   },
   {
    "jour": "2027-01-04",
@@ -165,6 +318,51 @@
    "titre": "Faisan : plus qu'une semaine",
    "texte": "Dans ce département (Haute-Garonne), le dernier jour est le 17 janvier.",
    "source": "https://www.chasse-nature-occitanie.fr/haute-garonne/documents/2026-Affiche-OUVERTURES-FERMET.pdf"
+  },
+  {
+   "jour": "2027-01-10",
+   "heure": "18:00",
+   "dep": "44",
+   "mode": "chasse",
+   "titre": "Lapin de garenne : plus qu'une semaine",
+   "texte": "Dans ce département (Loire-Atlantique), le dernier jour est le 17 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-44.pdf"
+  },
+  {
+   "jour": "2027-01-10",
+   "heure": "18:00",
+   "dep": "44",
+   "mode": "chasse",
+   "titre": "Perdrix rouge : plus qu'une semaine",
+   "texte": "Dans ce département (Loire-Atlantique), le dernier jour est le 17 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-44.pdf"
+  },
+  {
+   "jour": "2027-01-10",
+   "heure": "18:00",
+   "dep": "44",
+   "mode": "chasse",
+   "titre": "Perdrix grise : plus qu'une semaine",
+   "texte": "Dans ce département (Loire-Atlantique), le dernier jour est le 17 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-44.pdf"
+  },
+  {
+   "jour": "2027-01-10",
+   "heure": "18:00",
+   "dep": "44",
+   "mode": "chasse",
+   "titre": "Faisan : plus qu'une semaine",
+   "texte": "Dans ce département (Loire-Atlantique), le dernier jour est le 17 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-44.pdf"
+  },
+  {
+   "jour": "2027-01-10",
+   "heure": "18:00",
+   "dep": "44",
+   "mode": "chasse",
+   "titre": "Lièvre : plus qu'une semaine",
+   "texte": "Dans ce département (Loire-Atlantique), le dernier jour est le 17 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-44.pdf"
   },
   {
    "jour": "2027-01-10",
@@ -1114,6 +1312,24 @@
   {
    "jour": "2027-01-24",
    "heure": "18:00",
+   "dep": "83",
+   "mode": "chasse",
+   "titre": "Chamois : plus qu'une semaine",
+   "texte": "Dans ce département (Var), le dernier jour est le 31 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-83.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
+   "dep": "83",
+   "mode": "chasse",
+   "titre": "Faisan : plus qu'une semaine",
+   "texte": "Dans ce département (Var), le dernier jour est le 31 janvier.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-83.pdf"
+  },
+  {
+   "jour": "2027-01-24",
+   "heure": "18:00",
    "dep": "86",
    "mode": "pêche",
    "titre": "Brochet, 2e catégorie : plus qu'une semaine",
@@ -1382,6 +1598,51 @@
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-47.pdf"
   },
   {
+   "jour": "2027-02-03",
+   "heure": "18:00",
+   "dep": "85",
+   "mode": "chasse",
+   "titre": "Grive musicienne : plus qu'une semaine",
+   "texte": "Dans ce département (Vendée), le dernier jour est le 10 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-85.pdf"
+  },
+  {
+   "jour": "2027-02-03",
+   "heure": "18:00",
+   "dep": "85",
+   "mode": "chasse",
+   "titre": "Grive draine : plus qu'une semaine",
+   "texte": "Dans ce département (Vendée), le dernier jour est le 10 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-85.pdf"
+  },
+  {
+   "jour": "2027-02-03",
+   "heure": "18:00",
+   "dep": "85",
+   "mode": "chasse",
+   "titre": "Grive litorne : plus qu'une semaine",
+   "texte": "Dans ce département (Vendée), le dernier jour est le 10 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-85.pdf"
+  },
+  {
+   "jour": "2027-02-03",
+   "heure": "18:00",
+   "dep": "85",
+   "mode": "chasse",
+   "titre": "Grive mauvis : plus qu'une semaine",
+   "texte": "Dans ce département (Vendée), le dernier jour est le 10 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-85.pdf"
+  },
+  {
+   "jour": "2027-02-03",
+   "heure": "18:00",
+   "dep": "85",
+   "mode": "chasse",
+   "titre": "Merle noir : plus qu'une semaine",
+   "texte": "Dans ce département (Vendée), le dernier jour est le 10 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-85.pdf"
+  },
+  {
    "jour": "2027-02-13",
    "heure": "18:00",
    "dep": "11",
@@ -1465,6 +1726,15 @@
   {
    "jour": "2027-02-13",
    "heure": "18:00",
+   "dep": "14",
+   "mode": "chasse",
+   "titre": "Bécasse des bois : plus qu'une semaine",
+   "texte": "Dans ce département (Calvados), le dernier jour est le 20 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-14.pdf"
+  },
+  {
+   "jour": "2027-02-13",
+   "heure": "18:00",
    "dep": "17",
    "mode": "chasse",
    "titre": "Bécasse des bois : plus qu'une semaine",
@@ -1501,6 +1771,24 @@
   {
    "jour": "2027-02-13",
    "heure": "18:00",
+   "dep": "22",
+   "mode": "chasse",
+   "titre": "Bécasse des bois : plus qu'une semaine",
+   "texte": "Dans ce département (Côtes-d'Armor), le dernier jour est le 20 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-22.pdf"
+  },
+  {
+   "jour": "2027-02-13",
+   "heure": "18:00",
+   "dep": "29",
+   "mode": "chasse",
+   "titre": "Bécasse des bois : plus qu'une semaine",
+   "texte": "Dans ce département (Finistère), le dernier jour est le 20 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-29.pdf"
+  },
+  {
+   "jour": "2027-02-13",
+   "heure": "18:00",
    "dep": "31",
    "mode": "chasse",
    "titre": "Bécasse des bois : plus qu'une semaine",
@@ -1528,6 +1816,15 @@
   {
    "jour": "2027-02-13",
    "heure": "18:00",
+   "dep": "38",
+   "mode": "chasse",
+   "titre": "Bécasse des bois : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 20 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-38.pdf"
+  },
+  {
+   "jour": "2027-02-13",
+   "heure": "18:00",
    "dep": "42",
    "mode": "chasse",
    "titre": "Bécasse des bois : plus qu'une semaine",
@@ -1542,6 +1839,15 @@
    "titre": "Tourterelle turque : plus qu'une semaine",
    "texte": "Dans ce département (Loire), le dernier jour est le 20 février.",
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-42.pdf"
+  },
+  {
+   "jour": "2027-02-13",
+   "heure": "18:00",
+   "dep": "44",
+   "mode": "chasse",
+   "titre": "Bécasse des bois : plus qu'une semaine",
+   "texte": "Dans ce département (Loire-Atlantique), le dernier jour est le 20 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-44.pdf"
   },
   {
    "jour": "2027-02-13",
@@ -1573,11 +1879,29 @@
   {
    "jour": "2027-02-13",
    "heure": "18:00",
+   "dep": "50",
+   "mode": "chasse",
+   "titre": "Bécasse des bois : plus qu'une semaine",
+   "texte": "Dans ce département (Manche), le dernier jour est le 20 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-50.pdf"
+  },
+  {
+   "jour": "2027-02-13",
+   "heure": "18:00",
    "dep": "53",
    "mode": "chasse",
    "titre": "Bécasse des bois : plus qu'une semaine",
    "texte": "Dans ce département (Mayenne), le dernier jour est le 20 février.",
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-53.pdf"
+  },
+  {
+   "jour": "2027-02-13",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "chasse",
+   "titre": "Bécasse des bois : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 20 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-56.pdf"
   },
   {
    "jour": "2027-02-13",
@@ -1598,6 +1922,78 @@
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-72.pdf"
   },
   {
+   "jour": "2027-02-13",
+   "heure": "18:00",
+   "dep": "76",
+   "mode": "chasse",
+   "titre": "Bécasse des bois : plus qu'une semaine",
+   "texte": "Dans ce département (Seine-Maritime), le dernier jour est le 20 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-76.pdf"
+  },
+  {
+   "jour": "2027-02-13",
+   "heure": "18:00",
+   "dep": "83",
+   "mode": "chasse",
+   "titre": "Bécasse des bois : plus qu'une semaine",
+   "texte": "Dans ce département (Var), le dernier jour est le 20 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-83.pdf"
+  },
+  {
+   "jour": "2027-02-13",
+   "heure": "18:00",
+   "dep": "83",
+   "mode": "chasse",
+   "titre": "Grive musicienne : plus qu'une semaine",
+   "texte": "Dans ce département (Var), le dernier jour est le 20 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-83.pdf"
+  },
+  {
+   "jour": "2027-02-13",
+   "heure": "18:00",
+   "dep": "83",
+   "mode": "chasse",
+   "titre": "Grive draine : plus qu'une semaine",
+   "texte": "Dans ce département (Var), le dernier jour est le 20 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-83.pdf"
+  },
+  {
+   "jour": "2027-02-13",
+   "heure": "18:00",
+   "dep": "83",
+   "mode": "chasse",
+   "titre": "Grive litorne : plus qu'une semaine",
+   "texte": "Dans ce département (Var), le dernier jour est le 20 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-83.pdf"
+  },
+  {
+   "jour": "2027-02-13",
+   "heure": "18:00",
+   "dep": "83",
+   "mode": "chasse",
+   "titre": "Grive mauvis : plus qu'une semaine",
+   "texte": "Dans ce département (Var), le dernier jour est le 20 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-83.pdf"
+  },
+  {
+   "jour": "2027-02-13",
+   "heure": "18:00",
+   "dep": "83",
+   "mode": "chasse",
+   "titre": "Merle noir : plus qu'une semaine",
+   "texte": "Dans ce département (Var), le dernier jour est le 20 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-83.pdf"
+  },
+  {
+   "jour": "2027-02-13",
+   "heure": "18:00",
+   "dep": "85",
+   "mode": "chasse",
+   "titre": "Bécasse des bois : plus qu'une semaine",
+   "texte": "Dans ce département (Vendée), le dernier jour est le 20 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-85.pdf"
+  },
+  {
    "jour": "2027-02-21",
    "heure": "18:00",
    "dep": "02",
@@ -1843,6 +2239,69 @@
   {
    "jour": "2027-02-21",
    "heure": "18:00",
+   "dep": "14",
+   "mode": "chasse",
+   "titre": "Chevreuil : plus qu'une semaine",
+   "texte": "Dans ce département (Calvados), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-14.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "14",
+   "mode": "chasse",
+   "titre": "Daim : plus qu'une semaine",
+   "texte": "Dans ce département (Calvados), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-14.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "14",
+   "mode": "chasse",
+   "titre": "Cerf : plus qu'une semaine",
+   "texte": "Dans ce département (Calvados), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-14.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "14",
+   "mode": "chasse",
+   "titre": "Perdrix rouge : plus qu'une semaine",
+   "texte": "Dans ce département (Calvados), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-14.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "14",
+   "mode": "chasse",
+   "titre": "Lapin de garenne : plus qu'une semaine",
+   "texte": "Dans ce département (Calvados), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-14.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "14",
+   "mode": "chasse",
+   "titre": "Ragondin : plus qu'une semaine",
+   "texte": "Dans ce département (Calvados), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-14.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "14",
+   "mode": "chasse",
+   "titre": "Renard : plus qu'une semaine",
+   "texte": "Dans ce département (Calvados), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-14.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
    "dep": "17",
    "mode": "chasse",
    "titre": "Chevreuil : plus qu'une semaine",
@@ -2014,6 +2473,42 @@
   {
    "jour": "2027-02-21",
    "heure": "18:00",
+   "dep": "22",
+   "mode": "chasse",
+   "titre": "Chevreuil : plus qu'une semaine",
+   "texte": "Dans ce département (Côtes-d'Armor), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-22.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "22",
+   "mode": "chasse",
+   "titre": "Cerf : plus qu'une semaine",
+   "texte": "Dans ce département (Côtes-d'Armor), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-22.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "22",
+   "mode": "chasse",
+   "titre": "Daim : plus qu'une semaine",
+   "texte": "Dans ce département (Côtes-d'Armor), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-22.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "22",
+   "mode": "chasse",
+   "titre": "Renard : plus qu'une semaine",
+   "texte": "Dans ce département (Côtes-d'Armor), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-22.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
    "dep": "24",
    "mode": "chasse",
    "titre": "Chevreuil : plus qu'une semaine",
@@ -2064,6 +2559,51 @@
    "titre": "Renard : plus qu'une semaine",
    "texte": "Dans ce département (Dordogne), le dernier jour est le 28 février.",
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-24.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "29",
+   "mode": "chasse",
+   "titre": "Chevreuil : plus qu'une semaine",
+   "texte": "Dans ce département (Finistère), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-29.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "29",
+   "mode": "chasse",
+   "titre": "Cerf : plus qu'une semaine",
+   "texte": "Dans ce département (Finistère), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-29.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "29",
+   "mode": "chasse",
+   "titre": "Lapin de garenne : plus qu'une semaine",
+   "texte": "Dans ce département (Finistère), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-29.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "29",
+   "mode": "chasse",
+   "titre": "Renard : plus qu'une semaine",
+   "texte": "Dans ce département (Finistère), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-29.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "29",
+   "mode": "chasse",
+   "titre": "Ragondin : plus qu'une semaine",
+   "texte": "Dans ce département (Finistère), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-29.pdf"
   },
   {
    "jour": "2027-02-21",
@@ -2446,6 +2986,69 @@
   {
    "jour": "2027-02-21",
    "heure": "18:00",
+   "dep": "38",
+   "mode": "chasse",
+   "titre": "Chevreuil : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-38.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "chasse",
+   "titre": "Daim : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-38.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "chasse",
+   "titre": "Cerf : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-38.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "chasse",
+   "titre": "Chamois : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-38.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "chasse",
+   "titre": "Mouflon : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-38.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "chasse",
+   "titre": "Renard : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-38.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "chasse",
+   "titre": "Ragondin : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-38.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
    "dep": "40",
    "mode": "chasse",
    "titre": "Chevreuil : plus qu'une semaine",
@@ -2577,6 +3180,42 @@
    "titre": "Ragondin : plus qu'une semaine",
    "texte": "Dans ce département (Loire), le dernier jour est le 28 février.",
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-42.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "44",
+   "mode": "chasse",
+   "titre": "Chevreuil : plus qu'une semaine",
+   "texte": "Dans ce département (Loire-Atlantique), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-44.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "44",
+   "mode": "chasse",
+   "titre": "Daim : plus qu'une semaine",
+   "texte": "Dans ce département (Loire-Atlantique), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-44.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "44",
+   "mode": "chasse",
+   "titre": "Cerf : plus qu'une semaine",
+   "texte": "Dans ce département (Loire-Atlantique), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-44.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "44",
+   "mode": "chasse",
+   "titre": "Renard : plus qu'une semaine",
+   "texte": "Dans ce département (Loire-Atlantique), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-44.pdf"
   },
   {
    "jour": "2027-02-21",
@@ -2716,6 +3355,51 @@
   {
    "jour": "2027-02-21",
    "heure": "18:00",
+   "dep": "50",
+   "mode": "chasse",
+   "titre": "Chevreuil : plus qu'une semaine",
+   "texte": "Dans ce département (Manche), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-50.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "chasse",
+   "titre": "Daim : plus qu'une semaine",
+   "texte": "Dans ce département (Manche), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-50.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "chasse",
+   "titre": "Cerf : plus qu'une semaine",
+   "texte": "Dans ce département (Manche), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-50.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "chasse",
+   "titre": "Renard : plus qu'une semaine",
+   "texte": "Dans ce département (Manche), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-50.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "50",
+   "mode": "chasse",
+   "titre": "Ragondin : plus qu'une semaine",
+   "texte": "Dans ce département (Manche), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-50.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
    "dep": "51",
    "mode": "chasse",
    "titre": "Chevreuil : plus qu'une semaine",
@@ -2793,6 +3477,42 @@
    "titre": "Cerf : plus qu'une semaine",
    "texte": "Dans ce département (Mayenne), le dernier jour est le 28 février.",
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-53.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "chasse",
+   "titre": "Chevreuil : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-56.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "chasse",
+   "titre": "Daim : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-56.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "chasse",
+   "titre": "Cerf : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-56.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "chasse",
+   "titre": "Renard : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-56.pdf"
   },
   {
    "jour": "2027-02-21",
@@ -3139,6 +3859,69 @@
   {
    "jour": "2027-02-21",
    "heure": "18:00",
+   "dep": "76",
+   "mode": "chasse",
+   "titre": "Chevreuil : plus qu'une semaine",
+   "texte": "Dans ce département (Seine-Maritime), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-76.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "76",
+   "mode": "chasse",
+   "titre": "Daim : plus qu'une semaine",
+   "texte": "Dans ce département (Seine-Maritime), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-76.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "76",
+   "mode": "chasse",
+   "titre": "Cerf : plus qu'une semaine",
+   "texte": "Dans ce département (Seine-Maritime), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-76.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "76",
+   "mode": "chasse",
+   "titre": "Lapin de garenne : plus qu'une semaine",
+   "texte": "Dans ce département (Seine-Maritime), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-76.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "76",
+   "mode": "chasse",
+   "titre": "Perdrix rouge : plus qu'une semaine",
+   "texte": "Dans ce département (Seine-Maritime), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-76.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "76",
+   "mode": "chasse",
+   "titre": "Renard : plus qu'une semaine",
+   "texte": "Dans ce département (Seine-Maritime), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-76.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "76",
+   "mode": "chasse",
+   "titre": "Ragondin : plus qu'une semaine",
+   "texte": "Dans ce département (Seine-Maritime), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-76.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
    "dep": "80",
    "mode": "chasse",
    "titre": "Chevreuil : plus qu'une semaine",
@@ -3234,6 +4017,96 @@
    "titre": "Ragondin : plus qu'une semaine",
    "texte": "Dans ce département (Tarn), le dernier jour est le 28 février.",
    "source": "https://www.chasse-nature-occitanie.fr/tarn/documents/AR-O-F-2026.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "83",
+   "mode": "chasse",
+   "titre": "Chevreuil : plus qu'une semaine",
+   "texte": "Dans ce département (Var), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-83.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "83",
+   "mode": "chasse",
+   "titre": "Cerf : plus qu'une semaine",
+   "texte": "Dans ce département (Var), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-83.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "83",
+   "mode": "chasse",
+   "titre": "Daim : plus qu'une semaine",
+   "texte": "Dans ce département (Var), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-83.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "83",
+   "mode": "chasse",
+   "titre": "Mouflon : plus qu'une semaine",
+   "texte": "Dans ce département (Var), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-83.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "83",
+   "mode": "chasse",
+   "titre": "Renard : plus qu'une semaine",
+   "texte": "Dans ce département (Var), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-83.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "85",
+   "mode": "chasse",
+   "titre": "Chevreuil : plus qu'une semaine",
+   "texte": "Dans ce département (Vendée), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-85.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "85",
+   "mode": "chasse",
+   "titre": "Daim : plus qu'une semaine",
+   "texte": "Dans ce département (Vendée), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-85.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "85",
+   "mode": "chasse",
+   "titre": "Cerf : plus qu'une semaine",
+   "texte": "Dans ce département (Vendée), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-85.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "85",
+   "mode": "chasse",
+   "titre": "Renard : plus qu'une semaine",
+   "texte": "Dans ce département (Vendée), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-85.pdf"
+  },
+  {
+   "jour": "2027-02-21",
+   "heure": "18:00",
+   "dep": "85",
+   "mode": "chasse",
+   "titre": "Ragondin : plus qu'une semaine",
+   "texte": "Dans ce département (Vendée), le dernier jour est le 28 février.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-85.pdf"
   },
   {
    "jour": "2027-02-21",
@@ -5686,6 +6559,15 @@
   {
    "jour": "2027-03-24",
    "heure": "18:00",
+   "dep": "44",
+   "mode": "chasse",
+   "titre": "Sanglier : plus qu'une semaine",
+   "texte": "Dans ce département (Loire-Atlantique), le dernier jour est le 31 mars.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-44.pdf"
+  },
+  {
+   "jour": "2027-03-24",
+   "heure": "18:00",
    "dep": "46",
    "mode": "chasse",
    "titre": "Sanglier : plus qu'une semaine",
@@ -5709,6 +6591,15 @@
    "titre": "Renard : plus qu'une semaine",
    "texte": "Dans ce département (Somme), le dernier jour est le 31 mars.",
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-80.pdf"
+  },
+  {
+   "jour": "2027-03-24",
+   "heure": "18:00",
+   "dep": "83",
+   "mode": "chasse",
+   "titre": "Sanglier : plus qu'une semaine",
+   "texte": "Dans ce département (Var), le dernier jour est le 31 mars.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-83.pdf"
   },
   {
    "jour": "2027-03-31",
@@ -7099,6 +7990,15 @@
   {
    "jour": "2027-05-24",
    "heure": "18:00",
+   "dep": "14",
+   "mode": "chasse",
+   "titre": "Sanglier : plus qu'une semaine",
+   "texte": "Dans ce département (Calvados), le dernier jour est le 31 mai.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-14.pdf"
+  },
+  {
+   "jour": "2027-05-24",
+   "heure": "18:00",
    "dep": "17",
    "mode": "chasse",
    "titre": "Sanglier : plus qu'une semaine",
@@ -7126,11 +8026,29 @@
   {
    "jour": "2027-05-24",
    "heure": "18:00",
+   "dep": "22",
+   "mode": "chasse",
+   "titre": "Sanglier : plus qu'une semaine",
+   "texte": "Dans ce département (Côtes-d'Armor), le dernier jour est le 31 mai.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-22.pdf"
+  },
+  {
+   "jour": "2027-05-24",
+   "heure": "18:00",
    "dep": "24",
    "mode": "chasse",
    "titre": "Sanglier : plus qu'une semaine",
    "texte": "Dans ce département (Dordogne), le dernier jour est le 31 mai.",
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-24.pdf"
+  },
+  {
+   "jour": "2027-05-24",
+   "heure": "18:00",
+   "dep": "29",
+   "mode": "chasse",
+   "titre": "Sanglier : plus qu'une semaine",
+   "texte": "Dans ce département (Finistère), le dernier jour est le 31 mai.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-29.pdf"
   },
   {
    "jour": "2027-05-24",
@@ -7225,6 +8143,15 @@
   {
    "jour": "2027-05-24",
    "heure": "18:00",
+   "dep": "50",
+   "mode": "chasse",
+   "titre": "Sanglier : plus qu'une semaine",
+   "texte": "Dans ce département (Manche), le dernier jour est le 31 mai.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-50.pdf"
+  },
+  {
+   "jour": "2027-05-24",
+   "heure": "18:00",
    "dep": "51",
    "mode": "chasse",
    "titre": "Sanglier : plus qu'une semaine",
@@ -7239,6 +8166,15 @@
    "titre": "Sanglier : plus qu'une semaine",
    "texte": "Dans ce département (Mayenne), le dernier jour est le 31 mai.",
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-53.pdf"
+  },
+  {
+   "jour": "2027-05-24",
+   "heure": "18:00",
+   "dep": "56",
+   "mode": "chasse",
+   "titre": "Sanglier : plus qu'une semaine",
+   "texte": "Dans ce département (Morbihan), le dernier jour est le 31 mai.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-56.pdf"
   },
   {
    "jour": "2027-05-24",
@@ -7284,6 +8220,15 @@
    "titre": "Sanglier : plus qu'une semaine",
    "texte": "Dans ce département (Somme), le dernier jour est le 31 mai.",
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-80.pdf"
+  },
+  {
+   "jour": "2027-05-24",
+   "heure": "18:00",
+   "dep": "85",
+   "mode": "chasse",
+   "titre": "Sanglier : plus qu'une semaine",
+   "texte": "Dans ce département (Vendée), le dernier jour est le 31 mai.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-85.pdf"
   },
   {
    "jour": "2027-05-28",
@@ -7423,6 +8368,33 @@
   {
    "jour": "2027-05-31",
    "heure": "18:00",
+   "dep": "38",
+   "mode": "chasse",
+   "titre": "Chevreuil : ça ouvre demain",
+   "texte": "Dans ce département (Isère), la période commence le 1er juin. Regardez les conditions avant de partir.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-38.pdf"
+  },
+  {
+   "jour": "2027-05-31",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "chasse",
+   "titre": "Daim : ça ouvre demain",
+   "texte": "Dans ce département (Isère), la période commence le 1er juin. Regardez les conditions avant de partir.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-38.pdf"
+  },
+  {
+   "jour": "2027-05-31",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "chasse",
+   "titre": "Renard : ça ouvre demain",
+   "texte": "Dans ce département (Isère), la période commence le 1er juin. Regardez les conditions avant de partir.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-38.pdf"
+  },
+  {
+   "jour": "2027-05-31",
+   "heure": "18:00",
    "dep": "43",
    "mode": "pêche",
    "titre": "Black-bass, 2e catégorie : ça ouvre demain",
@@ -7482,6 +8454,24 @@
    "titre": "Renard : ça ouvre demain",
    "texte": "Dans ce département (Sarthe), la période commence le 1er juin. Regardez les conditions avant de partir.",
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-72.pdf"
+  },
+  {
+   "jour": "2027-05-31",
+   "heure": "18:00",
+   "dep": "76",
+   "mode": "chasse",
+   "titre": "Chevreuil : ça ouvre demain",
+   "texte": "Dans ce département (Seine-Maritime), la période commence le 1er juin. Regardez les conditions avant de partir.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-76.pdf"
+  },
+  {
+   "jour": "2027-05-31",
+   "heure": "18:00",
+   "dep": "76",
+   "mode": "chasse",
+   "titre": "Daim : ça ouvre demain",
+   "texte": "Dans ce département (Seine-Maritime), la période commence le 1er juin. Regardez les conditions avant de partir.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-76.pdf"
   },
   {
    "jour": "2027-06-04",
@@ -7675,6 +8665,42 @@
   {
    "jour": "2027-06-23",
    "heure": "18:00",
+   "dep": "38",
+   "mode": "chasse",
+   "titre": "Sanglier : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 30 juin.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-38.pdf"
+  },
+  {
+   "jour": "2027-06-23",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "chasse",
+   "titre": "Chevreuil : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 30 juin.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-38.pdf"
+  },
+  {
+   "jour": "2027-06-23",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "chasse",
+   "titre": "Daim : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 30 juin.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-38.pdf"
+  },
+  {
+   "jour": "2027-06-23",
+   "heure": "18:00",
+   "dep": "38",
+   "mode": "chasse",
+   "titre": "Renard : plus qu'une semaine",
+   "texte": "Dans ce département (Isère), le dernier jour est le 30 juin.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/08/FDC-38.pdf"
+  },
+  {
+   "jour": "2027-06-23",
+   "heure": "18:00",
    "dep": "59",
    "mode": "chasse",
    "titre": "Sanglier : plus qu'une semaine",
@@ -7734,6 +8760,33 @@
    "titre": "Renard : plus qu'une semaine",
    "texte": "Dans ce département (Sarthe), le dernier jour est le 30 juin.",
    "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/06/FDC-72.pdf"
+  },
+  {
+   "jour": "2027-06-23",
+   "heure": "18:00",
+   "dep": "76",
+   "mode": "chasse",
+   "titre": "Sanglier : plus qu'une semaine",
+   "texte": "Dans ce département (Seine-Maritime), le dernier jour est le 30 juin.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-76.pdf"
+  },
+  {
+   "jour": "2027-06-23",
+   "heure": "18:00",
+   "dep": "76",
+   "mode": "chasse",
+   "titre": "Chevreuil : plus qu'une semaine",
+   "texte": "Dans ce département (Seine-Maritime), le dernier jour est le 30 juin.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-76.pdf"
+  },
+  {
+   "jour": "2027-06-23",
+   "heure": "18:00",
+   "dep": "76",
+   "mode": "chasse",
+   "titre": "Daim : plus qu'une semaine",
+   "texte": "Dans ce département (Seine-Maritime), le dernier jour est le 30 juin.",
+   "source": "https://www.chasseurdefrance.com/wp-content/uploads/2026/07/FDC-76.pdf"
   },
   {
    "jour": "2027-06-23",
