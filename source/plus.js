@@ -52,7 +52,7 @@ function drawPoste(jump){
     const row=el('div','wrow'),mv=(t,n,a)=>{const b=el('button','',t);b.setAttribute('aria-label',a);b.onclick=()=>{poste.i=Math.max(0,Math.min(A.length-1,poste.i+n));rg.value=poste.i;say()};return b},mid=el('div');mid.append(bar,rg);row.append(mv('‹',-1,'Une heure avant'),mid,mv('›',1,'Une heure après'));
     const bh=el('button','whb');if(best){bh.append(el('span','',side==null?'L\'heure où le vent tourne le moins':'La meilleure heure pour ce poste'),el('b','',hm(best.t)+', odeur vers '+vers(best.to)));bh.onclick=()=>{poste.i=A.indexOf(best);rg.value=poste.i;say()}}
     else bh.append(el('span','',A.some(r=>r.stop)?'Orage ou vent très fort : ne sortez pas.':side==null?'Vent trop faible pour être sûr.':'Aucune bonne heure ce jour-là pour ce poste.'));
-    P.append(now,row,bh);say()}
+    P.append(now,row,bh,el('p','note','Avant de partir, regardez aussi les heures de votre département : pour le petit gibier et les battues, elles sont souvent plus courtes que la règle nationale.'));say()}
   const sl=el('select','txt');sl.id='wside';sl.append(new Option('Je ne sais pas',''));VERS.forEach((v,k)=>sl.append(new Option(v[0].toUpperCase()+v.slice(1),k*45)));sl.value=side==null?'':Math.round(side/45)%8*45;sl.onchange=()=>setSide(sl.value===''?null:+sl.value);
   const lb=el('label','fld','De quel côté passent les animaux ? Choisissez, ou touchez la carte.');lb.append(sl);
   const n=el('p','note','Le dessin montre la direction, pas la distance. Le vent change vite près des arbres et du relief : vérifiez sur place avec de l\'herbe ou une poudre.');

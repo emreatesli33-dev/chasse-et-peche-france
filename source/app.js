@@ -188,8 +188,8 @@ function draw(){
   const nn=rows.length,what=(hunt?'gibier':'poisson')+(nn>1?'s':''),seenTxt=nn?nn+' '+what+' vu'+(nn>1?'s':'')+' à moins de '+km+' km':'Rien de signalé à moins de '+km+' km';
   $('sub').replaceChildren(...(nn&&rows.some(x=>x.o)?[el('b','',no?no+(no>1?' ouverts':' ouvert')+' aujourd\'hui'+(!hunt&&!fishSet('Brochet').sure?', à vérifier':''):'Tout est fermé aujourd\'hui')]:[]),seenTxt);
   if(stale||!navigator.onLine){const p=el('p','note off');p.append(el('b','',!navigator.onLine?'Pas de réseau':nolist?'La liste des animaux ne répond pas':'Les sites ne répondent pas'),nolist?'Les dates et les règles marchent quand même. Réessayez plus tard.':'Animaux vus : informations du '+when(stamp)+'. Dates, règles, conseils, 112 et carnet marchent sans réseau.');out.append(p)}
-  const duo=el('div','duo'),w=el('button'),H=el('button','day'),[hr,left]=legal();w.id='wx';w.onclick=weatherPage;
-  H.append(el('span','','Heures légales'),el('b','',hr),el('span','lf',left));H.onclick=()=>{const b=el('div','in'),h=el('h2','','Heures légales');h.id='dt';b.append(h,el('p','',$('place').textContent),dayPanel());open(b)};if(hr)duo.append(H);duo.append(w);out.append(duo);wxBox();
+  const duo=el('div','duo'),w=el('button'),H=el('button','day'),[hr,left,,,,,,who]=legal();w.id='wx';w.onclick=weatherPage;
+  H.append(el('span','','Heures légales'),el('b','',hr),el('span','lf',left),...(who?[el('span','who',who)]:[]));H.onclick=()=>{const b=el('div','in'),h=el('h2','','Heures légales');h.id='dt';b.append(h,el('p','',$('place').textContent),dayPanel());open(b)};if(hr)duo.append(H);duo.append(w);out.append(duo);wxBox();
   if(dep()&&!far())out.append(nextCard());
   // dire dès le premier écran quand le département n'est pas vérifié
   if(mode==='hunt'&&dep()&&!far()&&!oldHunt()&&!R.chasse.dep[depCode()])out.append(el('p','note','Attention : '+dep()+' n\'est pas encore vérifié. Seules les dates nationales des oiseaux sont dans l\'appli. Pour le sanglier, le chevreuil, le lièvre et les autres, demandez à votre fédération des chasseurs.'));
@@ -264,17 +264,23 @@ $('nav').append(...[['tip','Conseils',()=>tipsPage()],['star','Mes coins',()=>co
 // la journée : course du soleil, et heures où la loi permet de chasser (1 h avant et après) ou de pêcher (30 min)
 const inn=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
 const mn=d=>{const [h,m]=d.toLocaleTimeString('en-GB',{timeZone:zone(),hour:'2-digit',minute:'2-digit'}).split(':');return h*60+ +m};
+const HR=r=>/\d h\b/.test(r)&&!/sous 48 h/.test(r);
 function legal(){const n=new Date,[u,v]=sun(dayKey(n),pt.lat,pt.lng);if(!u)return [];
-  const off=(mode==='hunt'?60:30)*6e4,a=new Date(+u-off),z=new Date(+v+off),A=mn(a),Z=mn(z),N=mn(n);
-  return [hm(a)+' à '+hm(z),N<A?'Commence dans '+inn(A-N):N<=Z?'Encore '+inn(Z-N):'Fini pour aujourd\'hui',A,Z,N,u,v]}
+  const off=(mode==='hunt'?60:30)*6e4,a=new Date(+u-off),z=new Date(+v+off),N=mn(n),t=dayKey(n),D=mode==='hunt'&&dep()&&!far()?R.chasse.dep[depCode()]:null;
+  let A=mn(a),Z=mn(z);const nat=hm(a)+' à '+hm(z),x=D?.heures?.find(h=>t>=h[1]&&t<=h[2]),q=s=>s.split(':')[0]*60+ +s.split(':')[1],f=m=>Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
+  // l'arrêté du département est souvent plus strict que la règle nationale : c'est lui qu'on montre en grand
+  if(x){if(x[3])A=Math.max(A,q(x[3]));if(x[4])Z=Math.min(Z,x[4]==='S'?mn(v):q(x[4]))}
+  const who=mode!=='hunt'?'':x?x[0]:D?((D.regles||[]).some(HR)?'Règle nationale, avec des exceptions':'Règle nationale'):'Règle nationale, à vérifier';
+  return [x?f(A)+' à '+f(Z):nat,N<A?'Commence dans '+inn(A-N):N<=Z?'Encore '+inn(Z-N):'Fini pour aujourd\'hui',A,Z,N,u,v,who,nat,x?D:null]}
 function dayPanel(){
-  const box=el('div','day'),n=new Date,[hr,t,A,Z,N,u,v]=legal();if(!hr)return box;
+  const box=el('div','day'),n=new Date,[hr,t,A,Z,N,u,v,who,nat,L]=legal();if(!hr)return box;const rl=mode==='hunt'&&dep()&&!far()?(R.chasse.dep[depCode()]?.regles||[]).filter(HR):[];
   const mid=(mn(u)+mn(v))/2,X=m=>(m/1440*340).toFixed(1),Y=m=>(52-34*Math.cos((m-mid)/720*Math.PI)).toFixed(1),path=(p,q)=>{let d='';for(let m=p;m<=q;m+=10)d+=(d?'L':'M')+X(m)+' '+Y(m);return d+'L'+X(q)+' '+Y(q)};
   const s=el('p','hrs');s.append(el('b','',hr),el('span','',t));
   const g=el('div');g.innerHTML='<svg viewBox="0 0 340 92" aria-hidden="true"><path class="nx" d="'+path(0,1440)+'"/><path class="lx" d="'+path(A,Z)+'"/><path class="hz" d="M0 '+Y(mn(u))+'H340"/><circle cx="'+X(N)+'" cy="'+Y(N)+'" r="8" class="'+(N>=mn(u)&&N<=mn(v)?'su':'mo')+'"/></svg>';
   const mo=moon(n);
-  box.append(el('p','ttl',mode==='hunt'?'Heures légales de chasse':'Heures légales de pêche'),s,g.firstChild,el('p','sml','Soleil de '+hm(u)+' à '+hm(v)+'. '+mo+'. '+(mode==='hunt'?'Règle nationale : votre arrêté peut être plus strict.':'Règle nationale en rivière : des exceptions existent.')));
-  return box}
+  box.append(el('p','ttl',mode==='hunt'?'Heures légales de chasse':'Heures légales de pêche'),s,g.firstChild,el('p','sml','Soleil de '+hm(u)+' à '+hm(v)+'. '+mo+'. '+(mode==='hunt'?(L?'Règle nationale : '+nat+'. Votre département est plus strict pour certaines chasses.':'Règle nationale : votre arrêté peut être plus strict.'):'Règle nationale en rivière : des exceptions existent.')));
+  if(who&&L)s.append(el('span','who',who+', dans ce département'));
+  if(!rl.length)return box;const all=el('div');all.append(box);for(const r of rl)all.append(el('p','note',r));return all}
 // phase de la lune : âge depuis la nouvelle lune du 6 janvier 2000
 const moon=d=>{const x=((d/864e5-10962.76)%29.530588+29.530588)%29.530588;return ['Nouvelle lune','Premier croissant','Premier quartier','Lune presque pleine','Pleine lune','Lune qui diminue','Dernier quartier','Dernier croissant'][Math.round(x/29.530588*8)%8]};
 
