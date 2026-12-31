@@ -191,6 +191,8 @@ function draw(){
   const duo=el('div','duo'),w=el('button'),H=el('button','day'),[hr,left]=legal();w.id='wx';w.onclick=weatherPage;
   H.append(el('span','','Heures légales'),el('b','',hr),el('span','lf',left));H.onclick=()=>{const b=el('div','in'),h=el('h2','','Heures légales');h.id='dt';b.append(h,el('p','',$('place').textContent),dayPanel());open(b)};if(hr)duo.append(H);duo.append(w);out.append(duo);wxBox();
   if(dep()&&!far())out.append(nextCard());
+  // dire dès le premier écran quand le département n'est pas vérifié
+  if(mode==='hunt'&&dep()&&!far()&&!oldHunt()&&!R.chasse.dep[depCode()])out.append(el('p','note','Attention : '+dep()+' n\'est pas encore vérifié. Seules les dates nationales des oiseaux sont dans l\'appli. Pour le sanglier, le chevreuil, le lièvre et les autres, demandez à votre fédération des chasseurs.'));
   if(!(sea&&hunt))out.append(tiles());
   if(sea&&hunt)out.append(el('p','note','Ce point est en mer ou hors de France. Appuyez sur Pêche, ou touchez la terre.'));
   const keys=()=>{if(dep())out.append(rules());if(!hunt){const w=el('button','go alt','Niveau des rivières');w.onclick=waterPage;out.append(w)}const t=el('button','tipc');t.id='day1';t.onclick=()=>tipPage(dayTip()[0]);out.append(t);tipBox()};let first=1;if(!rows.length)keys();
@@ -536,14 +538,14 @@ async function studyCoin(c,date){
 let satNear=null,hub=null; // satNear : chercher autour d'un endroit au lieu de comparer mes coins
 // l'endroit, puis six points à 15 km ; la mer et l'étranger n'ont pas de commune
 async function around(c){const P=[[0,0],...[0,60,120,180,240,300].map(d=>[15/111.2*Math.cos(d*Math.PI/180),15/111.2*Math.sin(d*Math.PI/180)/Math.cos(c.a*Math.PI/180)])];
-  const R=await Promise.all(P.map(async([y,x],k)=>{const a=c.a+y,o=c.o+x,t=(await get('https://geo.api.gouv.fr/communes?lat='+a.toFixed(5)+'&lon='+o.toFixed(5)+'&fields=nom,code,departement').catch(()=>0))?.[0];return t&&{n:t.nom,a,o,km:k?15:0}}));
+  const R=await Promise.all(P.map(async([y,x],k)=>{const a=c.a+y,o=c.o+x,t=(await get('https://geo.api.gouv.fr/communes?lat='+a.toFixed(5)+'&lon='+o.toFixed(5)+'&fields=nom,code,departement,centre').catch(()=>0))?.[0],m=t?.centre?.coordinates;return t&&{n:t.nom,a,o,km:k?Math.max(1,Math.round(m?L.latLng(c.a,c.o).distanceTo([m[1],m[0]])/1e3:15)):0}}));
   return R.filter((r,i)=>r&&R.findIndex(x=>x&&x.n===r.n)===i)}
 function satPage(back){
   const box=el('div','in'),h=el('h2','','Où aller ?');h.id='dt';let date=nextDay(6),turn=0;let C=coins();const hunt=mode==='hunt',out=el('div');out.setAttribute('aria-live','polite');
   box.append(h,el('p','',(hunt?'Pour la chasse.':'Pour la pêche.')+' L\'appli compare des endroits et en conseille un.'),full());
   if(satNear==null||!C.length&&back!==1)satNear=!C.length;if(back!==1)hub=null;
   const M=el('div','pickd');for(const [n,v] of [['Mes coins',false],['Chercher autour',true]]){const b=el('button','',n);b.setAttribute('aria-pressed',satNear===v);b.onclick=()=>{satNear=v;satPage(1)};M.append(b)}box.append(M);
-  if(satNear){const g=el('p','note','');hub??=pt&&{a:pt.lat,o:pt.lng,n:commune?.nom||$('place').textContent};box.append(townBox('Chercher autour de quelle commune ?',c=>{hub=c;satPage(1)}));g.textContent=hub?'Je cherche à 15 km autour de '+hub.n+'.':'Écrivez une commune.';box.append(g);if(!hub)return back===1?$('body').replaceChildren(box):open(box)}
+  if(satNear){const g=el('p','note','');hub??=pt&&{a:pt.lat,o:pt.lng,n:commune?.nom||$('place').textContent};box.append(townBox('Chercher autour de quelle commune ?',c=>{hub=c;satPage(1)}));g.textContent=hub?'Je cherche dans un rayon d\'environ 15 km autour de '+hub.n+'.':'Écrivez une commune.';box.append(g);if(!hub)return back===1?$('body').replaceChildren(box):open(box)}
   else 
 if(!C.length){const b=el('button','go','Ouvrir Mes coins');b.onclick=()=>coinsPage();box.append(el('p','note','Il me faut au moins un coin gardé, et deux pour comparer. Cherchez une commune ou touchez la carte, puis « Mes coins » et « Garder l\'endroit affiché ».'),b);box.again=()=>coins().length&&satPage(1);return back===1?$('body').replaceChildren(box):open(box)}
   const T=el('div','pickd');for(const [n,w] of [['Samedi',6],['Dimanche',0]]){const b=el('button','',n),k=nextDay(w);b.append(el('span','',day(k)));b.setAttribute('aria-pressed',w===6);b.onclick=()=>{date=k;for(const o of T.children)o.setAttribute('aria-pressed',o===b);go()};T.append(b)}
@@ -562,7 +564,7 @@ if(!C.length){const b=el('button','go','Ouvrir Mes coins');b.onclick=()=>coinsPa
       const b=el('button','go','Voir ce coin');b.onclick=()=>{history.back();setTimeout(()=>pick([best.a,best.o]),60)};d.append(b)}
     else d.append(el('span','',cap(N)),el('b','',best?'Rien de bon ce jour-là':'Aucun coin conseillé'),el('p','',best?'Le moins mauvais : '+best.n+'. '+cap(best.bad.join(', '))+'.':'Regardez pourquoi ci-dessous.'));
     out.append(d);if(satNear)out.append(el('p','note','Attention : l\'appli ne sait pas à qui est le terrain. '+(hunt?'Vérifiez que vous avez le droit d\'y chasser.':'Vérifiez votre carte de pêche et l\'accord du propriétaire.')));out.append(el('h3','',satNear?'Endroits comparés':'Vos coins'));
-    for(const r of A.sort((a,b)=>!!a.stop-!!b.stop||b.pts-a.pts)){const e=el('div','row');e.append(el('b','',r.n+(satNear?r.km?', à '+r.km+' km':'':r.com&&r.com.nom!==r.n?' ('+r.com.nom+')':'')));
+    for(const r of A.sort((a,b)=>!!a.stop-!!b.stop||b.pts-a.pts)){const e=el('div','row');e.append(el('b','',r.n+(satNear?r.km?', à environ '+r.km+' km':'':r.com&&r.com.nom!==r.n?' ('+r.com.nom+')':'')));
       if(r.stop)e.append(flag(['Non : '+r.stop,0]));
       e.append(el('span','',r.open==null?'Ouvert ou fermé : inconnu ici':r.open?r.open+(hunt?' gibier':' poisson')+(r.open>1?'s':'')+' en période ouverte':'Rien d\'ouvert parmi '+(hunt?'le gibier vu':'les poissons vus')+' ici'));
       if(r.open!=null&&!r.checked)e.append(el('span','small',r.proj?'Dates du projet de la préfecture, pas encore signé : demandez à la fédération de pêche.':'Dates nationales : l\'arrêté du département n\'est pas vérifié pour ce jour.'));
