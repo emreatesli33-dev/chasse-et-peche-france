@@ -575,7 +575,7 @@ if(!C.length){const b=el('button','go','Ouvrir Mes coins');b.onclick=()=>coinsPa
   go()}
 
 // --- affichage : jour, nuit, plein soleil, taille du texte
-let look={c:'auto',z:'1'};try{look={...look,...JSON.parse(localStorage.getItem('cp-look'))}}catch{}
+let look={c:'auto',z:'.85'};try{look={...look,...JSON.parse(localStorage.getItem('cp-look'))}}catch{}
 const dark=matchMedia('(prefers-color-scheme:dark)');
 function applyLook(){const n=look.c==='night'||look.c==='auto'&&dark.matches,b=document.body;b.classList.toggle('night',n);b.classList.toggle('bright',look.c==='bright');b.style.setProperty('--z',look.z);b.classList.toggle('mini',+look.z<1);
   document.querySelector('[name=theme-color]').content=n?'#121d17':look.c==='bright'?'#000000':'#1f3a2a';snap(at)}
